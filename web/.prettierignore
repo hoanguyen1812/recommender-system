@@ -1,0 +1,9 @@
+.next
+node_modules
+next-env.d.ts
+src/lib/api/schema.d.ts
+src/lib/api/openapi.json
+src/test/golden/responses.json
+src/test/golden/preview-catalog.json
+scripts/db-import/preview-sample-ids.json
+drizzle/

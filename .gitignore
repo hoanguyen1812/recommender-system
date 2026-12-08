@@ -46,3 +46,18 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# project
+node_modules/
+/data/
+*.zip
+
+web/.next/
+web/out/
+web/coverage/
+web/test-results/
+web/playwright-report/
+
+/Requirements/all_recipe.csv
+/Requirements/*.pdf
+/course-map.html

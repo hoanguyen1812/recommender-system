@@ -1,0 +1,98 @@
+[
+  {
+    "name": "health",
+    "firstCallMs": 4.47,
+    "p50Ms": 0.29,
+    "p95Ms": 0.54
+  },
+  {
+    "name": "stats",
+    "firstCallMs": 2.75,
+    "p50Ms": 1.69,
+    "p95Ms": 1.99
+  },
+  {
+    "name": "algorithms:pantry",
+    "firstCallMs": 0.53,
+    "p50Ms": 0.07,
+    "p95Ms": 0.12
+  },
+  {
+    "name": "ingredients:chick:10",
+    "firstCallMs": 0.96,
+    "p50Ms": 0.14,
+    "p95Ms": 0.27
+  },
+  {
+    "name": "resolve:0",
+    "firstCallMs": 1.19,
+    "p50Ms": 0.14,
+    "p95Ms": 0.24
+  },
+  {
+    "name": "recipe:3821",
+    "firstCallMs": 1.36,
+    "p50Ms": 0.7,
+    "p95Ms": 0.82
+  },
+  {
+    "name": "recipes:soup:relevance:",
+    "firstCallMs": 2.18,
+    "p50Ms": 0.98,
+    "p95Ms": 1.11
+  },
+  {
+    "name": "recipes::name:",
+    "firstCallMs": 0.79,
+    "p50Ms": 0.96,
+    "p95Ms": 1.25
+  },
+  {
+    "name": "recipes:paging:15",
+    "firstCallMs": 1.27,
+    "p50Ms": 1.11,
+    "p95Ms": 1.29
+  },
+  {
+    "name": "fridge:1:defaults",
+    "firstCallMs": 6.34,
+    "p50Ms": 2.18,
+    "p95Ms": 3.2
+  },
+  {
+    "name": "fridge:2:vegetarian-30min",
+    "firstCallMs": 9.21,
+    "p50Ms": 2.59,
+    "p95Ms": 3.06
+  },
+  {
+    "name": "pantry:hybrid:0:none",
+    "firstCallMs": 2.59,
+    "p50Ms": 0.78,
+    "p95Ms": 1.14
+  },
+  {
+    "name": "similar:content_based:3821",
+    "firstCallMs": 3.69,
+    "p50Ms": 1.14,
+    "p95Ms": 1.51
+  },
+  {
+    "name": "constraints:knowledge_based:protein-mains",
+    "firstCallMs": 5.77,
+    "p50Ms": 3.48,
+    "p95Ms": 4.57
+  },
+  {
+    "name": "weekly:quick-light:null",
+    "firstCallMs": 3.97,
+    "p50Ms": 2.3,
+    "p95Ms": 2.73
+  },
+  {
+    "name": "group:protein-mains:least_misery",
+    "firstCallMs": 2.67,
+    "p50Ms": 1.08,
+    "p95Ms": 1.98
+  }
+]

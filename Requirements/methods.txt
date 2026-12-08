@@ -1,0 +1,4 @@
+Recommend:
+Collaborative Filtering, Content-based, Knowledge-based, Hybrid
+
+The next step for you is to integrate a database backbone in your project. E.g. you could use sqlite for sql or mongodb or exist for non-sql databases. You should be able to store logs for interactions of users with items, user preferences, item features, knowledge bases and what else you will need for your project (eventually, you will find this out only later in the term). For the moment, it is enough if you can store what you can enter in your interface.

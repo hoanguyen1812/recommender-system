@@ -1,0 +1,2571 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Recipe Recommender API",
+    "description": "Knowledge-based, content-based and hybrid recipe recommendations.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": ["catalog"],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stats": {
+      "get": {
+        "tags": ["catalog"],
+        "summary": "Stats",
+        "operationId": "stats_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogStats"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ingredients": {
+      "get": {
+        "tags": ["catalog"],
+        "summary": "Ingredients",
+        "operationId": "ingredients_ingredients_get",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 60,
+              "default": "",
+              "title": "Search"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/IngredientSuggestion"
+                  },
+                  "title": "Response Ingredients Ingredients Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/algorithms": {
+      "get": {
+        "tags": ["catalog"],
+        "summary": "Algorithms",
+        "operationId": "algorithms_algorithms_get",
+        "parameters": [
+          {
+            "name": "useCase",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/UseCase"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Usecase"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AlgorithmSchema"
+                  },
+                  "title": "Response Algorithms Algorithms Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recipes": {
+      "get": {
+        "tags": ["recipes"],
+        "summary": "List Recipes",
+        "operationId": "list_recipes_recipes_get",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "default": "",
+              "title": "Search"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/RecipeSort",
+              "default": "relevance"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Pagesize"
+            }
+          },
+          {
+            "name": "portionGrams",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1000,
+                  "minimum": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Portiongrams"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecipePage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recipes/{recipe_id}": {
+      "get": {
+        "tags": ["recipes"],
+        "summary": "Recipe Detail",
+        "operationId": "recipe_detail_recipes__recipe_id__get",
+        "parameters": [
+          {
+            "name": "recipe_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Recipe Id"
+            }
+          },
+          {
+            "name": "portionGrams",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1000,
+                  "minimum": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Portiongrams"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecipeDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recipes/{recipe_id}/similar": {
+      "get": {
+        "tags": ["recipes"],
+        "summary": "Similar Recipes",
+        "operationId": "similar_recipes_recipes__recipe_id__similar_get",
+        "parameters": [
+          {
+            "name": "recipe_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Recipe Id"
+            }
+          },
+          {
+            "name": "algorithm",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "content_based",
+              "title": "Algorithm"
+            }
+          },
+          {
+            "name": "k",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 10,
+              "title": "K"
+            }
+          },
+          {
+            "name": "portionGrams",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1000,
+                  "minimum": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Portiongrams"
+            }
+          },
+          {
+            "name": "maxDurationMinutes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1440,
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Maxdurationminutes"
+            }
+          },
+          {
+            "name": "maxKcal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Maxkcal"
+            }
+          },
+          {
+            "name": "minProtein",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Minprotein"
+            }
+          },
+          {
+            "name": "exclude",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "maxItems": 30,
+              "title": "Exclude"
+            }
+          },
+          {
+            "name": "categories",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Categories"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimilarResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recommendations/pantry": {
+      "post": {
+        "tags": ["recommendations"],
+        "summary": "Pantry",
+        "operationId": "pantry_recommendations_pantry_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PantryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PantryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recommendations/constraints": {
+      "post": {
+        "tags": ["recommendations"],
+        "summary": "Constraints",
+        "operationId": "constraints_recommendations_constraints_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConstraintSearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConstraintSearchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/plans/weekly": {
+      "post": {
+        "tags": ["plans"],
+        "summary": "Weekly Plan",
+        "operationId": "weekly_plan_plans_weekly_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WeeklyPlanBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeeklyPlanResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/plans/group": {
+      "post": {
+        "tags": ["plans"],
+        "summary": "Group Plan",
+        "operationId": "group_plan_plans_group_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupPlanBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupPlanResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/evaluation": {
+      "get": {
+        "tags": ["evaluation"],
+        "summary": "Evaluation",
+        "operationId": "evaluation_evaluation_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Evaluation Evaluation Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ingredients/resolve": {
+      "post": {
+        "tags": ["catalog"],
+        "summary": "Resolve ingredients",
+        "operationId": "resolve_ingredients_ingredients_resolve_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IngredientResolveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngredientResolution"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fridge/recommendations": {
+      "post": {
+        "tags": ["recommendations"],
+        "summary": "Fridge",
+        "operationId": "fridge_recommendations_fridge_recommendations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FridgeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FridgeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AlgorithmFamily": {
+        "type": "string",
+        "enum": ["baseline", "knowledge_based", "content_based", "hybrid"],
+        "title": "AlgorithmFamily"
+      },
+      "AlgorithmSchema": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "family": {
+            "$ref": "#/components/schemas/AlgorithmFamily"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "useCases": {
+            "items": {
+              "$ref": "#/components/schemas/UseCase"
+            },
+            "type": "array",
+            "title": "Usecases"
+          }
+        },
+        "type": "object",
+        "required": ["id", "name", "family", "description", "useCases"],
+        "title": "AlgorithmSchema"
+      },
+      "AppliedConstraints": {
+        "properties": {
+          "values": {
+            "$ref": "#/components/schemas/ConstraintsSchema"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Labels"
+          }
+        },
+        "type": "object",
+        "required": ["values", "labels"],
+        "title": "AppliedConstraints"
+      },
+      "CatalogKpis": {
+        "properties": {
+          "recipes": {
+            "type": "integer",
+            "title": "Recipes"
+          },
+          "ingredients": {
+            "type": "integer",
+            "title": "Ingredients"
+          },
+          "ratedShare": {
+            "type": "number",
+            "title": "Ratedshare"
+          },
+          "meanRating": {
+            "type": "number",
+            "title": "Meanrating"
+          },
+          "durationKnownShare": {
+            "type": "number",
+            "title": "Durationknownshare"
+          },
+          "medianDurationMinutes": {
+            "type": "number",
+            "title": "Mediandurationminutes"
+          },
+          "medianKcalPerHundredGrams": {
+            "type": "number",
+            "title": "Mediankcalperhundredgrams"
+          },
+          "categories": {
+            "type": "integer",
+            "title": "Categories"
+          }
+        },
+        "type": "object",
+        "required": [
+          "recipes",
+          "ingredients",
+          "ratedShare",
+          "meanRating",
+          "durationKnownShare",
+          "medianDurationMinutes",
+          "medianKcalPerHundredGrams",
+          "categories"
+        ],
+        "title": "CatalogKpis"
+      },
+      "CatalogStats": {
+        "properties": {
+          "kpis": {
+            "$ref": "#/components/schemas/CatalogKpis"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CountBucket"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "ratings": {
+            "items": {
+              "$ref": "#/components/schemas/CountBucket"
+            },
+            "type": "array",
+            "title": "Ratings"
+          },
+          "kcalPerHundredGrams": {
+            "items": {
+              "$ref": "#/components/schemas/CountBucket"
+            },
+            "type": "array",
+            "title": "Kcalperhundredgrams"
+          },
+          "durations": {
+            "items": {
+              "$ref": "#/components/schemas/CountBucket"
+            },
+            "type": "array",
+            "title": "Durations"
+          },
+          "topIngredients": {
+            "items": {
+              "$ref": "#/components/schemas/CountBucket"
+            },
+            "type": "array",
+            "title": "Topingredients"
+          }
+        },
+        "type": "object",
+        "required": ["kpis", "categories", "ratings", "kcalPerHundredGrams", "durations", "topIngredients"],
+        "title": "CatalogStats"
+      },
+      "ConstraintSearchRequest": {
+        "properties": {
+          "constraints": {
+            "$ref": "#/components/schemas/ConstraintsSchema",
+            "default": {
+              "kcal": {},
+              "protein": {},
+              "carbohydrates": {},
+              "fat": {},
+              "excludedIngredients": []
+            }
+          },
+          "targets": {
+            "$ref": "#/components/schemas/TargetsSchema",
+            "default": {}
+          },
+          "weights": {
+            "$ref": "#/components/schemas/WeightsSchema",
+            "default": {
+              "kcal": 1,
+              "protein": 1,
+              "carbohydrates": 1,
+              "fat": 1,
+              "duration": 1
+            }
+          },
+          "k": {
+            "type": "integer",
+            "maximum": 50,
+            "minimum": 1,
+            "title": "K",
+            "default": 10
+          },
+          "algorithm": {
+            "type": "string",
+            "title": "Algorithm",
+            "default": "knowledge_based"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ConstraintSearchRequest"
+      },
+      "ConstraintSearchResponse": {
+        "properties": {
+          "algorithm": {
+            "type": "string",
+            "title": "Algorithm"
+          },
+          "feasibleCount": {
+            "type": "integer",
+            "title": "Feasiblecount"
+          },
+          "applied": {
+            "$ref": "#/components/schemas/AppliedConstraints"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RecommendationItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "relaxations": {
+            "items": {
+              "$ref": "#/components/schemas/RelaxationSchema"
+            },
+            "type": "array",
+            "title": "Relaxations"
+          }
+        },
+        "type": "object",
+        "required": ["algorithm", "feasibleCount", "applied", "items", "relaxations"],
+        "title": "ConstraintSearchResponse"
+      },
+      "ConstraintsSchema": {
+        "properties": {
+          "portionGrams": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000,
+                "minimum": 50
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portiongrams",
+            "description": "Grams per portion; the server default if empty."
+          },
+          "maxDurationMinutes": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1440,
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxdurationminutes"
+          },
+          "kcal": {
+            "$ref": "#/components/schemas/RangeSchema",
+            "default": {}
+          },
+          "protein": {
+            "$ref": "#/components/schemas/RangeSchema",
+            "default": {}
+          },
+          "carbohydrates": {
+            "$ref": "#/components/schemas/RangeSchema",
+            "default": {}
+          },
+          "fat": {
+            "$ref": "#/components/schemas/RangeSchema",
+            "default": {}
+          },
+          "excludedIngredients": {
+            "items": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Excludedingredients"
+          },
+          "categories": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Categories",
+            "description": "Allowed categories. Empty means any; missing means the endpoint default."
+          },
+          "minServings": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100,
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minservings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ConstraintsSchema"
+      },
+      "CountBucket": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": ["label", "count"],
+        "title": "CountBucket"
+      },
+      "GroupAggregation": {
+        "type": "string",
+        "enum": ["least_misery", "average"],
+        "title": "GroupAggregation"
+      },
+      "GroupDishSchema": {
+        "properties": {
+          "recipe": {
+            "$ref": "#/components/schemas/RecipeSummary"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "memberScores": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Memberscores"
+          },
+          "servingsScale": {
+            "type": "integer",
+            "title": "Servingsscale"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          }
+        },
+        "type": "object",
+        "required": ["recipe", "score", "memberScores", "servingsScale", "reasons"],
+        "title": "GroupDishSchema"
+      },
+      "GroupMemberSchema": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "excludedIngredients": {
+            "items": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Excludedingredients"
+          },
+          "likedRecipeId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Likedrecipeid"
+          },
+          "likedIngredient": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 60,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Likedingredient"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": ["name"],
+        "title": "GroupMemberSchema"
+      },
+      "GroupPlanBody": {
+        "properties": {
+          "members": {
+            "items": {
+              "$ref": "#/components/schemas/GroupMemberSchema"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Members"
+          },
+          "groupSize": {
+            "type": "integer",
+            "maximum": 30,
+            "minimum": 1,
+            "title": "Groupsize"
+          },
+          "constraints": {
+            "$ref": "#/components/schemas/ConstraintsSchema",
+            "default": {
+              "kcal": {},
+              "protein": {},
+              "carbohydrates": {},
+              "fat": {},
+              "excludedIngredients": []
+            }
+          },
+          "dishes": {
+            "type": "integer",
+            "maximum": 7,
+            "minimum": 1,
+            "title": "Dishes",
+            "default": 3
+          },
+          "aggregation": {
+            "$ref": "#/components/schemas/GroupAggregation",
+            "default": "least_misery"
+          },
+          "ratingWeight": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1,
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ratingweight"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": ["members", "groupSize"],
+        "title": "GroupPlanBody"
+      },
+      "GroupPlanResponse": {
+        "properties": {
+          "dishes": {
+            "items": {
+              "$ref": "#/components/schemas/GroupDishSchema"
+            },
+            "type": "array",
+            "title": "Dishes"
+          },
+          "combinedExclusions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Combinedexclusions"
+          },
+          "shoppingList": {
+            "items": {
+              "$ref": "#/components/schemas/ShoppingItemSchema"
+            },
+            "type": "array",
+            "title": "Shoppinglist"
+          },
+          "feasibleCount": {
+            "type": "integer",
+            "title": "Feasiblecount"
+          },
+          "applied": {
+            "$ref": "#/components/schemas/AppliedConstraints"
+          },
+          "relaxations": {
+            "items": {
+              "$ref": "#/components/schemas/RelaxationSchema"
+            },
+            "type": "array",
+            "title": "Relaxations"
+          }
+        },
+        "type": "object",
+        "required": ["dishes", "combinedExclusions", "shoppingList", "feasibleCount", "applied", "relaxations"],
+        "title": "GroupPlanResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "recipes": {
+            "type": "integer",
+            "title": "Recipes"
+          },
+          "algorithms": {
+            "type": "integer",
+            "title": "Algorithms"
+          },
+          "evaluationAvailable": {
+            "type": "boolean",
+            "title": "Evaluationavailable"
+          }
+        },
+        "type": "object",
+        "required": ["status", "recipes", "algorithms", "evaluationAvailable"],
+        "title": "Health"
+      },
+      "IngredientSuggestion": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "recipeCount": {
+            "type": "integer",
+            "title": "Recipecount"
+          },
+          "alias": {
+            "type": "string",
+            "title": "Alias"
+          }
+        },
+        "type": "object",
+        "required": ["name", "recipeCount"],
+        "title": "IngredientSuggestion"
+      },
+      "Nutrition": {
+        "properties": {
+          "kcal": {
+            "type": "number",
+            "title": "Kcal"
+          },
+          "protein": {
+            "type": "number",
+            "title": "Protein"
+          },
+          "carbohydrates": {
+            "type": "number",
+            "title": "Carbohydrates"
+          },
+          "fat": {
+            "type": "number",
+            "title": "Fat"
+          }
+        },
+        "type": "object",
+        "required": ["kcal", "protein", "carbohydrates", "fat"],
+        "title": "Nutrition"
+      },
+      "PantryItem": {
+        "properties": {
+          "recipe": {
+            "$ref": "#/components/schemas/RecipeSummary"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "breakdown": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Breakdown"
+          },
+          "matchedIngredients": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Matchedingredients"
+          },
+          "missingIngredients": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missingingredients"
+          }
+        },
+        "type": "object",
+        "required": ["recipe", "score", "reasons", "breakdown", "matchedIngredients", "missingIngredients"],
+        "title": "PantryItem"
+      },
+      "PantryRequest": {
+        "properties": {
+          "ingredients": {
+            "items": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 30,
+            "minItems": 1,
+            "title": "Ingredients"
+          },
+          "k": {
+            "type": "integer",
+            "maximum": 50,
+            "minimum": 1,
+            "title": "K",
+            "default": 10
+          },
+          "algorithm": {
+            "type": "string",
+            "title": "Algorithm",
+            "default": "content_based"
+          },
+          "constraints": {
+            "$ref": "#/components/schemas/ConstraintsSchema",
+            "default": {
+              "kcal": {},
+              "protein": {},
+              "carbohydrates": {},
+              "fat": {},
+              "excludedIngredients": []
+            }
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": ["ingredients"],
+        "title": "PantryRequest"
+      },
+      "PantryResponse": {
+        "properties": {
+          "algorithm": {
+            "type": "string",
+            "title": "Algorithm"
+          },
+          "resolvedIngredients": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Resolvedingredients"
+          },
+          "unknownIngredients": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unknowningredients"
+          },
+          "ignoredStaples": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ignoredstaples"
+          },
+          "applied": {
+            "$ref": "#/components/schemas/AppliedConstraints"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PantryItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": ["algorithm", "resolvedIngredients", "unknownIngredients", "ignoredStaples", "applied", "items"],
+        "title": "PantryResponse"
+      },
+      "PlannedMealSchema": {
+        "properties": {
+          "recipe": {
+            "$ref": "#/components/schemas/RecipeSummary"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "utility": {
+            "type": "number",
+            "title": "Utility"
+          },
+          "sharedIngredients": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sharedingredients"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          }
+        },
+        "type": "object",
+        "required": ["recipe", "score", "utility", "sharedIngredients", "reasons"],
+        "title": "PlannedMealSchema"
+      },
+      "RangeSchema": {
+        "properties": {
+          "minimum": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum"
+          },
+          "maximum": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maximum"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RangeSchema"
+      },
+      "RecipeDetail": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "durationMinutes": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Durationminutes"
+          },
+          "servings": {
+            "type": "integer",
+            "title": "Servings"
+          },
+          "ingredientCount": {
+            "type": "integer",
+            "title": "Ingredientcount"
+          },
+          "portionGrams": {
+            "type": "number",
+            "title": "Portiongrams"
+          },
+          "perPortion": {
+            "$ref": "#/components/schemas/Nutrition"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "directions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Directions"
+          },
+          "ingredients": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ingredients"
+          },
+          "preparationSteps": {
+            "type": "integer",
+            "title": "Preparationsteps"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "perHundredGrams": {
+            "$ref": "#/components/schemas/Nutrition"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "rating",
+          "durationMinutes",
+          "servings",
+          "ingredientCount",
+          "portionGrams",
+          "perPortion",
+          "description",
+          "directions",
+          "ingredients",
+          "preparationSteps",
+          "url",
+          "perHundredGrams"
+        ],
+        "title": "RecipeDetail"
+      },
+      "RecipePage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RecipeSummary"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "pageSize": {
+            "type": "integer",
+            "title": "Pagesize"
+          }
+        },
+        "type": "object",
+        "required": ["items", "total", "page", "pageSize"],
+        "title": "RecipePage"
+      },
+      "RecipeSort": {
+        "type": "string",
+        "enum": ["relevance", "rating", "name", "duration"],
+        "title": "RecipeSort"
+      },
+      "RecipeSummary": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "durationMinutes": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Durationminutes"
+          },
+          "servings": {
+            "type": "integer",
+            "title": "Servings"
+          },
+          "ingredientCount": {
+            "type": "integer",
+            "title": "Ingredientcount"
+          },
+          "portionGrams": {
+            "type": "number",
+            "title": "Portiongrams"
+          },
+          "perPortion": {
+            "$ref": "#/components/schemas/Nutrition"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "rating",
+          "durationMinutes",
+          "servings",
+          "ingredientCount",
+          "portionGrams",
+          "perPortion"
+        ],
+        "title": "RecipeSummary"
+      },
+      "RecommendationItem": {
+        "properties": {
+          "recipe": {
+            "$ref": "#/components/schemas/RecipeSummary"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "breakdown": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Breakdown"
+          }
+        },
+        "type": "object",
+        "required": ["recipe", "score", "reasons", "breakdown"],
+        "title": "RecommendationItem"
+      },
+      "RelaxationSchema": {
+        "properties": {
+          "changes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Changes"
+          },
+          "resultCount": {
+            "type": "integer",
+            "title": "Resultcount"
+          },
+          "constraints": {
+            "$ref": "#/components/schemas/ConstraintsSchema"
+          }
+        },
+        "type": "object",
+        "required": ["changes", "resultCount", "constraints"],
+        "title": "RelaxationSchema"
+      },
+      "ShoppingItemSchema": {
+        "properties": {
+          "ingredient": {
+            "type": "string",
+            "title": "Ingredient"
+          },
+          "recipeIds": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Recipeids"
+          }
+        },
+        "type": "object",
+        "required": ["ingredient", "recipeIds"],
+        "title": "ShoppingItemSchema"
+      },
+      "SimilarItem": {
+        "properties": {
+          "recipe": {
+            "$ref": "#/components/schemas/RecipeSummary"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "breakdown": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Breakdown"
+          },
+          "sharedIngredients": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sharedingredients"
+          }
+        },
+        "type": "object",
+        "required": ["recipe", "score", "reasons", "breakdown", "sharedIngredients"],
+        "title": "SimilarItem"
+      },
+      "SimilarResponse": {
+        "properties": {
+          "algorithm": {
+            "type": "string",
+            "title": "Algorithm"
+          },
+          "seed": {
+            "$ref": "#/components/schemas/RecipeSummary"
+          },
+          "applied": {
+            "$ref": "#/components/schemas/AppliedConstraints"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SimilarItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": ["algorithm", "seed", "applied", "items"],
+        "title": "SimilarResponse"
+      },
+      "TargetsSchema": {
+        "properties": {
+          "kcal": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kcal"
+          },
+          "protein": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protein"
+          },
+          "carbohydrates": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carbohydrates"
+          },
+          "fat": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "TargetsSchema"
+      },
+      "UseCase": {
+        "type": "string",
+        "enum": ["weekly_plan", "pantry", "similar", "group", "constraints"],
+        "title": "UseCase"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": ["loc", "msg", "type"],
+        "title": "ValidationError"
+      },
+      "WeeklyPlanBody": {
+        "properties": {
+          "constraints": {
+            "$ref": "#/components/schemas/ConstraintsSchema",
+            "default": {
+              "kcal": {},
+              "protein": {},
+              "carbohydrates": {},
+              "fat": {},
+              "excludedIngredients": []
+            }
+          },
+          "targets": {
+            "$ref": "#/components/schemas/TargetsSchema",
+            "default": {}
+          },
+          "weights": {
+            "$ref": "#/components/schemas/WeightsSchema",
+            "default": {
+              "kcal": 1,
+              "protein": 1,
+              "carbohydrates": 1,
+              "fat": 1,
+              "duration": 1
+            }
+          },
+          "meals": {
+            "type": "integer",
+            "maximum": 7,
+            "minimum": 1,
+            "title": "Meals",
+            "default": 5
+          },
+          "overlapWeight": {
+            "type": "number",
+            "maximum": 2,
+            "minimum": 0,
+            "title": "Overlapweight",
+            "default": 0.3
+          },
+          "ratingWeight": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1,
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ratingweight"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "WeeklyPlanBody"
+      },
+      "WeeklyPlanResponse": {
+        "properties": {
+          "meals": {
+            "items": {
+              "$ref": "#/components/schemas/PlannedMealSchema"
+            },
+            "type": "array",
+            "title": "Meals"
+          },
+          "shoppingList": {
+            "items": {
+              "$ref": "#/components/schemas/ShoppingItemSchema"
+            },
+            "type": "array",
+            "title": "Shoppinglist"
+          },
+          "sharedIngredientRatio": {
+            "type": "number",
+            "title": "Sharedingredientratio"
+          },
+          "feasibleCount": {
+            "type": "integer",
+            "title": "Feasiblecount"
+          },
+          "averagePerPortion": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Nutrition"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "applied": {
+            "$ref": "#/components/schemas/AppliedConstraints"
+          },
+          "relaxations": {
+            "items": {
+              "$ref": "#/components/schemas/RelaxationSchema"
+            },
+            "type": "array",
+            "title": "Relaxations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "meals",
+          "shoppingList",
+          "sharedIngredientRatio",
+          "feasibleCount",
+          "averagePerPortion",
+          "applied",
+          "relaxations"
+        ],
+        "title": "WeeklyPlanResponse"
+      },
+      "WeightsSchema": {
+        "properties": {
+          "kcal": {
+            "type": "number",
+            "maximum": 10,
+            "minimum": 0,
+            "title": "Kcal",
+            "default": 1
+          },
+          "protein": {
+            "type": "number",
+            "maximum": 10,
+            "minimum": 0,
+            "title": "Protein",
+            "default": 1
+          },
+          "carbohydrates": {
+            "type": "number",
+            "maximum": 10,
+            "minimum": 0,
+            "title": "Carbohydrates",
+            "default": 1
+          },
+          "fat": {
+            "type": "number",
+            "maximum": 10,
+            "minimum": 0,
+            "title": "Fat",
+            "default": 1
+          },
+          "duration": {
+            "type": "number",
+            "maximum": 10,
+            "minimum": 0,
+            "title": "Duration",
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "WeightsSchema"
+      },
+      "Diet": {
+        "type": "string",
+        "enum": ["vegetarian", "vegan"],
+        "title": "Diet"
+      },
+      "FridgeSort": {
+        "type": "string",
+        "enum": ["best", "fewest_missing", "quickest", "top_rated"],
+        "title": "FridgeSort"
+      },
+      "FridgeBucket": {
+        "type": "string",
+        "enum": ["cook_now", "almost_there", "shopping_needed"],
+        "title": "FridgeBucket"
+      },
+      "FridgeSuggestionKind": {
+        "type": "string",
+        "enum": ["allow_more_missing", "remove_filter", "remove_exclusion"],
+        "title": "FridgeSuggestionKind"
+      },
+      "ResolvedTerm": {
+        "properties": {
+          "input": {
+            "type": "string",
+            "title": "Input"
+          },
+          "canonical": {
+            "type": "string",
+            "title": "Canonical"
+          }
+        },
+        "type": "object",
+        "required": ["input", "canonical"],
+        "title": "ResolvedTerm"
+      },
+      "IngredientResolveRequest": {
+        "properties": {
+          "terms": {
+            "items": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 40,
+            "minItems": 1,
+            "title": "Terms"
+          }
+        },
+        "type": "object",
+        "required": ["terms"],
+        "title": "IngredientResolveRequest"
+      },
+      "IngredientResolution": {
+        "properties": {
+          "resolved": {
+            "items": {
+              "$ref": "#/components/schemas/ResolvedTerm"
+            },
+            "type": "array",
+            "title": "Resolved"
+          },
+          "unknown": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unknown"
+          }
+        },
+        "type": "object",
+        "required": ["resolved", "unknown"],
+        "title": "IngredientResolution"
+      },
+      "FridgeFilters": {
+        "properties": {
+          "diet": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Diet"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diet"
+          },
+          "maxDurationMinutes": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1440,
+                "minimum": 5
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxdurationminutes"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Categories",
+            "default": []
+          }
+        },
+        "type": "object",
+        "title": "FridgeFilters"
+      },
+      "FridgeRequest": {
+        "properties": {
+          "ingredients": {
+            "items": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 40,
+            "minItems": 1,
+            "title": "Ingredients"
+          },
+          "pantryStaples": {
+            "items": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 40,
+            "title": "Pantrystaples",
+            "description": "Ingredients the person always has. They never count as missing."
+          },
+          "exclude": {
+            "items": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Exclude",
+            "default": []
+          },
+          "filters": {
+            "$ref": "#/components/schemas/FridgeFilters"
+          },
+          "maxMissing": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2,
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxmissing"
+          },
+          "sort": {
+            "$ref": "#/components/schemas/FridgeSort",
+            "default": "best"
+          },
+          "count": {
+            "type": "integer",
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Count",
+            "default": 20
+          }
+        },
+        "type": "object",
+        "required": ["ingredients"],
+        "title": "FridgeRequest"
+      },
+      "FridgeWeights": {
+        "properties": {
+          "coverage": {
+            "type": "number",
+            "title": "Coverage"
+          },
+          "fridgeShare": {
+            "type": "number",
+            "title": "Fridgeshare"
+          },
+          "fewMissing": {
+            "type": "number",
+            "title": "Fewmissing"
+          },
+          "quality": {
+            "type": "number",
+            "title": "Quality"
+          }
+        },
+        "type": "object",
+        "required": ["coverage", "fridgeShare", "fewMissing", "quality"],
+        "title": "FridgeWeights"
+      },
+      "FridgeMatch": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "via": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Via"
+          }
+        },
+        "type": "object",
+        "required": ["name", "via"],
+        "title": "FridgeMatch"
+      },
+      "FridgeItem": {
+        "properties": {
+          "recipe": {
+            "$ref": "#/components/schemas/RecipeSummary"
+          },
+          "bucket": {
+            "$ref": "#/components/schemas/FridgeBucket"
+          },
+          "matched": {
+            "items": {
+              "$ref": "#/components/schemas/FridgeMatch"
+            },
+            "type": "array",
+            "title": "Matched"
+          },
+          "missing": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing"
+          },
+          "staplesUsed": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Staplesused"
+          },
+          "have": {
+            "type": "integer",
+            "title": "Have"
+          },
+          "need": {
+            "type": "integer",
+            "title": "Need"
+          },
+          "matchRatio": {
+            "type": "number",
+            "title": "Matchratio"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "breakdown": {
+            "$ref": "#/components/schemas/FridgeWeights"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "recipe",
+          "bucket",
+          "matched",
+          "missing",
+          "staplesUsed",
+          "have",
+          "need",
+          "matchRatio",
+          "score",
+          "breakdown",
+          "reasons"
+        ],
+        "title": "FridgeItem"
+      },
+      "FridgePatch": {
+        "properties": {
+          "maxMissing": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxmissing"
+          },
+          "maxDurationMinutes": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxdurationminutes"
+          },
+          "diet": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Diet"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diet"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "exclude": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Exclude"
+          }
+        },
+        "type": "object",
+        "title": "FridgePatch"
+      },
+      "FridgeSuggestion": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/FridgeSuggestionKind"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "resultCount": {
+            "type": "integer",
+            "title": "Resultcount"
+          },
+          "patch": {
+            "$ref": "#/components/schemas/FridgePatch"
+          }
+        },
+        "type": "object",
+        "required": ["kind", "label", "resultCount", "patch"],
+        "title": "FridgeSuggestion"
+      },
+      "FridgeResponse": {
+        "properties": {
+          "fridge": {
+            "properties": {
+              "resolved": {
+                "items": {
+                  "$ref": "#/components/schemas/ResolvedTerm"
+                },
+                "type": "array",
+                "title": "Resolved"
+              },
+              "unknown": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "title": "Unknown"
+              },
+              "staples": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "title": "Staples"
+              }
+            },
+            "type": "object",
+            "required": ["resolved", "unknown", "staples"],
+            "title": "Fridge"
+          },
+          "counts": {
+            "properties": {
+              "cookNow": {
+                "type": "integer",
+                "title": "Cooknow"
+              },
+              "almostThere": {
+                "type": "integer",
+                "title": "Almostthere"
+              },
+              "shoppingNeeded": {
+                "type": "integer",
+                "title": "Shoppingneeded"
+              }
+            },
+            "type": "object",
+            "required": ["cookNow", "almostThere", "shoppingNeeded"],
+            "title": "Counts"
+          },
+          "buckets": {
+            "properties": {
+              "cookNow": {
+                "items": {
+                  "$ref": "#/components/schemas/FridgeItem"
+                },
+                "type": "array",
+                "title": "Cooknow"
+              },
+              "almostThere": {
+                "items": {
+                  "$ref": "#/components/schemas/FridgeItem"
+                },
+                "type": "array",
+                "title": "Almostthere"
+              },
+              "shoppingNeeded": {
+                "items": {
+                  "$ref": "#/components/schemas/FridgeItem"
+                },
+                "type": "array",
+                "title": "Shoppingneeded"
+              }
+            },
+            "type": "object",
+            "required": ["cookNow", "almostThere", "shoppingNeeded"],
+            "title": "Buckets"
+          },
+          "applied": {
+            "$ref": "#/components/schemas/AppliedConstraints"
+          },
+          "suggestions": {
+            "items": {
+              "$ref": "#/components/schemas/FridgeSuggestion"
+            },
+            "type": "array",
+            "title": "Suggestions"
+          },
+          "scoring": {
+            "properties": {
+              "weights": {
+                "$ref": "#/components/schemas/FridgeWeights"
+              }
+            },
+            "type": "object",
+            "required": ["weights"],
+            "title": "Scoring"
+          }
+        },
+        "type": "object",
+        "required": ["fridge", "counts", "buckets", "applied", "suggestions", "scoring"],
+        "title": "FridgeResponse"
+      }
+    }
+  }
+}

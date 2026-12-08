@@ -1,0 +1,23 @@
+{
+  "name": "recipe-recommender-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Food recipes recommender demo (Phase 1 preview): a Next.js UI whose API answers from a sample of recipes read from SQLite.",
+  "scripts": {
+    "setup": "npm ci",
+    "postinstall": "npm ci --prefix web && npm ci --prefix tools/knowledge-map",
+    "db:import": "npm run db:import --prefix web",
+    "dev": "npm run dev --prefix web",
+    "build:web": "npm run build --prefix web",
+    "test": "npm test --prefix web",
+    "e2e": "npm run e2e --prefix web",
+    "lint": "npm run lint --prefix web && npm run typecheck --prefix web",
+    "check:knowledge-map": "npm run check --prefix tools/knowledge-map",
+    "docs:knowledge-map": "npm run docs --prefix tools/knowledge-map",
+    "export:course-map": "npm run docs --prefix tools/knowledge-map",
+    "screenshots:knowledge-map": "npm run screenshots --prefix tools/knowledge-map --",
+    "test:knowledge-map": "npm test --prefix tools/knowledge-map",
+    "typecheck:knowledge-map": "npm run typecheck --prefix tools/knowledge-map"
+  },
+  "type": "module"
+}

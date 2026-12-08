@@ -1,0 +1,19 @@
+{
+  "name": "knowledge-map-tools",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The knowledge map data, its checks and the generator for docs/course-map/.",
+  "type": "module",
+  "scripts": {
+    "check": "node --disable-warning=ExperimentalWarning cli/check-knowledge-map.ts",
+    "docs": "node --disable-warning=ExperimentalWarning cli/build-docs.ts",
+    "screenshots": "node --disable-warning=ExperimentalWarning cli/capture-screenshots.ts",
+    "test": "node --test \"tests/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  }
+}
