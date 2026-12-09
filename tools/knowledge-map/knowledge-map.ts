@@ -3888,11 +3888,18 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
       path: "web/src/lib/server/data/recipe-repository.ts",
     },
     {
-      id: "provider-dataset-import",
-      name: "Data set import (CSV to SQLite)",
+      id: "provider-data-cleaning",
+      name: "Data cleaning pipeline (Python)",
       kind: "provider",
       status: "done",
-      path: "web/scripts/db-import/import.ts",
+      path: "data-cleaning/src/recipe_cleaning/pipeline.py",
+    },
+    {
+      id: "provider-dataset-import",
+      name: "Data set import (Python, cleaned file to SQLite)",
+      kind: "provider",
+      status: "done",
+      path: "data-cleaning/src/recipe_cleaning/importer.py",
     },
     {
       id: "component-fridge-input",
@@ -4140,6 +4147,13 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
       feature: "provider-dataset-import",
       relation: "implements",
       note: "The import derives the dish type from the recipe name, because the source category column is always 'Recipes'.",
+    },
+    {
+      concept: "feature-engineering",
+      feature: "provider-data-cleaning",
+      relation: "implements",
+      note: "Before the import, ingredient names are merged into one canonical name each (spelling, plural and reviewed synonyms), so ingredient features compare like with like.",
+      inferred: true,
     },
     {
       concept: "feature-engineering",

@@ -1,6 +1,6 @@
 # CSV → SQLite plan
 
-**Status: built (2026-12-04).** Option A approved by the student; driver `better-sqlite3` with Drizzle; the Phase 2 note is in `PHASE2_PLAN.md`. Decisions D53–D55.
+**Status: built (2026-12-04); the import was rewritten in Python on 2026-12-09 (D67, `data-cleaning/`), so paths under `web/scripts/db-import/` below are historical.** Option A approved by the student; driver `better-sqlite3` with Drizzle; the Phase 2 note is in `PHASE2_PLAN.md`. Decisions D53–D55.
 
 ## Outcome
 

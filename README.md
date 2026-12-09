@@ -17,21 +17,21 @@ A hybrid (content + a small rating weight) and two yardsticks (random, highest r
 
 ## Quick start (Windows, PowerShell)
 
-Needs Node.js 22 or later. No Python is needed.
+Needs Node.js 22 or later and [uv](https://docs.astral.sh/uv/) (`winget install astral-sh.uv`). uv downloads Python 3.12 and the cleaning packages on first use.
 
 ```powershell
 npm install
 ```
 
 ```powershell
-npm run db:import
+npm run data:rebuild
 ```
 
 ```powershell
 npm run dev
 ```
 
-Then open <http://localhost:3000>. `npm install` installs the web dependencies and the knowledge map tools in `tools/knowledge-map/`. `db:import` reads `Requirements/all_recipe.csv` into `data/app.db` (about 15 s) and writes `data/import-report.json`. `dev` starts the Next.js app on :3000. Run `db:import` again whenever you want a fresh copy of the data set; it rebuilds only the `dataset_*` tables. If the import has not run, every API call answers 503 with a message that says to run it.
+Then open <http://localhost:3000>. `npm install` installs the web dependencies and the knowledge map tools in `tools/knowledge-map/`. `data:rebuild` backs up `data/app.db`, cleans `Requirements/all_recipe.csv` with the Python pipeline in `data-cleaning/` (about 1 minute) and imports the cleaned file into `data/app.db` (about 20 s). `dev` starts the Next.js app on :3000. Run `data:rebuild` again whenever you want a fresh copy of the data set; it rebuilds only the `dataset_*` tables. If the import has not run, every API call answers 503 with a message that says to run it.
 
 Behind a corporate proxy, point Node at your CA bundle with `$env:NODE_EXTRA_CA_CERTS = "C:\path\to\ca.pem"`. Leave HTTPS verification on.
 
@@ -45,18 +45,25 @@ flowchart LR
   repos --> sqlite[("SQLite data/app.db<br/>58,424 recipes; app reads the 728-recipe preview sample<br/>saved data, interaction log, knowledge base")]
   bff -->|"/api/me/*"| userstore["SqliteUserDataStore<br/>web/src/lib/server/user-data/"]
   userstore --> sqlite
-  csv[["Requirements/all_recipe.csv"]] -->|"npm run db:import"| sqlite
+  csv[["Requirements/all_recipe.csv"]] -->|"npm run data:clean (Python)"| clean[["data/clean/<br/>recipes.clean.jsonl"]]
+  clean -->|"npm run db:import (Python)"| sqlite
   bff -.->|"Phase 2"| api["Recommendation service<br/>FastAPI + SQLite"]
 ```
 
 - `web/`: Next.js 16 (App Router, TypeScript strict), Tailwind v4, shadcn/ui, Recharts. The browser only talks to `/api/*` on the same origin. All visible text lives in `web/src/content/`.
 - `web/src/lib/user-data/`: the `UserDataStore` interface for saved searches and plans per role, and `ApiUserDataStore`, which calls `/api/me/*`. `web/src/lib/server/user-data/`: `SqliteUserDataStore`, which keeps them in SQLite with an interaction log.
-- `web/src/lib/server/data/`: the Drizzle schema and the repositories that read the data set from SQLite (server-only; no SQL in routes or components). `web/scripts/db-import/`: the import.
+- `data-cleaning/`: all data tools, in Python: cleaning, backup, import and the golden diff, with the rule files in `data-cleaning/rules/`; see [`data-cleaning/README.md`](data-cleaning/README.md).
+- `web/src/lib/server/data/`: the Drizzle schema and the repositories that read the data set from SQLite (server-only; no SQL in routes or components). The `dataset_*` tables are defined here and created by the migrations in `web/drizzle/dataset/`, which the Python import runs.
 - `web/src/lib/server/preview/`: the preview engine. It follows the API contract in `web/src/lib/api/openapi.json` and gives the same reasons and change suggestions as the full service, so Phase 2 can swap it out without touching the pages.
 
 ## Data in SQLite
 
-`npm run db:import` streams the CSV, checks every row with Zod, cleans it with the same rules as the archived Python pipeline (wrapping quotes, `<br>` steps, ingredient lists, durations over 24 h treated as unknown, the dish type derived from the name) and writes everything in one transaction. A failed import leaves the previous data in place. Rejected rows are listed in `data/import-report.json` with their line numbers and reasons; today there are none. Lossy cleaning keeps the raw value next to the clean one.
+Two steps, both in Python (`data-cleaning/`, D60 and D67; [`docs/DATA_CLEANING_PLAN.md`](docs/DATA_CLEANING_PLAN.md)):
+
+1. `npm run data:clean` (Python) reads the CSV and the rule files in `data-cleaning/rules/`, cleans the text, gives every ingredient one canonical name, marks duplicate recipes and flags doubtful values. It writes `data/clean/` (the cleaned recipes, the ingredient names and a manifest with SHA-256 fingerprints), `data/cleaning-report.json` and the review lists in `data/review/`. It never touches the database. Rejected rows are listed with their line numbers and reasons; today there are none.
+2. `npm run db:import` backs up `data/app.db` to `data/backups/`, reads the cleaned files back with the same pydantic models, and writes everything in one transaction. It refuses to run if the cleaned files were made from another CSV or other rules, or were edited by hand (SHA-256 checks). A failed import leaves the previous data in place, and the import stops if it would change any `app_*` or `kb_*` table or orphan a saved recipe. The dish type is derived from the name here, and names are ranked with the Unicode Collation Algorithm, the same order as the app's `localeCompare`.
+
+Lossy cleaning keeps the raw value next to the clean one, and every raw ingredient entry is kept in `dataset_recipe_ingredient_sources`.
 
 ```mermaid
 erDiagram
@@ -64,6 +71,9 @@ erDiagram
   dataset_ingredients ||--o{ dataset_recipe_ingredients : "used in"
   dataset_recipes ||--o{ dataset_recipe_directions : has
   dataset_recipes ||--o| dataset_preview_sample : "in preview"
+  dataset_ingredients ||--o{ dataset_ingredient_aliases : "known as"
+  dataset_recipes ||--o{ dataset_recipe_ingredient_sources : "raw entries"
+  dataset_recipes ||--o{ dataset_recipe_quality_flags : flagged
   dataset_recipes {
     integer id PK "CSV index column"
     text url UK "CSV recipe_id"
@@ -72,6 +82,7 @@ erDiagram
     real avg_rating "null when unrated"
     real duration_minutes "null when unknown"
     real kcal "per 100 g, also protein, carbohydrates, fat"
+    integer duplicate_of "lowest ID of an exact or renamed copy"
   }
   dataset_ingredients {
     integer id PK
@@ -91,20 +102,43 @@ erDiagram
   dataset_preview_sample {
     integer recipe_id PK, FK
   }
+  dataset_ingredient_aliases {
+    text alias_name PK "every raw name"
+    integer ingredient_id FK "canonical ingredient"
+    text rule "I1 to I9"
+  }
+  dataset_recipe_ingredient_sources {
+    integer recipe_id PK, FK
+    integer source_position PK
+    text raw_name
+    text merge_rule
+  }
+  dataset_recipe_quality_flags {
+    integer recipe_id PK, FK
+    text flag PK
+    text field PK
+    text detail
+  }
   dataset_import_runs {
     integer id PK
     text source_sha256
+    text cleaning_version
     integer rows_imported
     integer rows_rejected
   }
 ```
 
+Rows after a fresh `data:rebuild` (cleaning 1.0.0, before any review answers):
+
 | Table | Rows |
 |---|---|
 | `dataset_recipes` | 58,424 |
-| `dataset_ingredients` | 3,322 |
-| `dataset_recipe_ingredients` | 511,458 |
+| `dataset_ingredients` | 3,190 (3,322 raw names) |
+| `dataset_ingredient_aliases` | 3,322 |
+| `dataset_recipe_ingredients` | 511,454 |
+| `dataset_recipe_ingredient_sources` | 526,922 |
 | `dataset_recipe_directions` | 190,968 |
+| `dataset_recipe_quality_flags` | 5,863 |
 | `dataset_preview_sample` | 728 |
 
 Every dataset table starts with `dataset_`; the other tables never do, so `db:import` never touches them. The full schema, column mapping and checks are in [`docs/CSV_TO_SQLITE_PLAN.md`](docs/CSV_TO_SQLITE_PLAN.md).
@@ -186,14 +220,18 @@ Decisions: D56–D59 in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 | Command | What it runs |
 |---|---|
-| `npm test` | Vitest: components, copy, the preview engine, the API routes, the import, and data checks on `data/app.db` (run `npm run db:import` first): integrity (counts, foreign keys, no orphans) and parity (559 API calls answer exactly as they did before the move to SQLite). The saved-data contract (17 tests) runs against the browser store, the SQLite store and the `/api/me` routes; the `/api/admin` routes are checked for status codes, paging and filters; the knowledge-base tables are checked against the code rules |
+| `npm test` | Vitest: components, copy, the preview engine, the API routes, the knowledge-base synonym groups against the false-friend list and the dataset dictionary, and data checks on `data/app.db` (run `npm run data:rebuild` first): integrity (counts, foreign keys, no orphans) and parity (559 API calls answer exactly as they did before the move to SQLite). The saved-data contract (17 tests) runs against the browser store, the SQLite store and the `/api/me` routes; the `/api/admin` routes are checked for status codes, paging and filters; the knowledge-base tables are checked against the code rules |
 | `npm run lint` | ESLint, Prettier and TypeScript |
+| `npm run golden:diff` | After a re-import: compares fresh golden answers (captured into `data/parity/after/`) with the committed snapshots and writes `data/parity-diff.md`, naming the cleaning rule behind every change. Unexplained changes come first |
+| `npm run test:cleaning` | pytest for the Python data tools: the import (user tables untouched, rollback on failure, the preview sample), reading the cleaned files back, the golden diff, every text and ingredient rule on real examples, the false-friend guard, idempotence (Hypothesis), the rule files, duplicates, the review files and the contract with the import |
+| `npm run lint:cleaning` | Ruff for the Python code |
 | `npm run e2e` | Playwright in Microsoft Edge: the fridge smoke test (add 3 ingredients, see results, open a recipe), the planner smoke test, the saved-data flow (User and Guest roles), the Admin Stored data page (every tab) and an axe accessibility check of every page (light/dark, desktop/mobile) |
 
 ## Documents
 
 - `docs/REQUIREMENTS_SUMMARY.md`: requirements checklist, data profile, assumptions
 - `docs/DECISIONS.md`: every design decision, with the reason
+- `docs/DATA_CLEANING_PLAN.md`: the cleaning rules, the review process and the re-import plan
 - `docs/UX_AUDIT.md`: the plain-language and accessibility pass, with before/after screenshots
 - `docs/DEMO_SCRIPT.md`: a 5-minute walkthrough
 - `docs/PHASE1_PLAN.md`: what Phase 1 covered
