@@ -34,7 +34,7 @@ describe("ingredient matching", () => {
     const { resolved, unknown } = resolveTerms([
       "2 cups Tomatoes",
       "scallions",
-      "coriander",
+      "fresh coriander",
       "chickpeas",
       "fresh basil",
       "quark",

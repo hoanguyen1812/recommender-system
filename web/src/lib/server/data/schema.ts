@@ -1,5 +1,15 @@
 import { sql } from "drizzle-orm";
-import { check, index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import {
+  check,
+  index,
+  integer,
+  primaryKey,
+  real,
+  sqliteTable,
+  text,
+  uniqueIndex,
+  type AnySQLiteColumn,
+} from "drizzle-orm/sqlite-core";
 
 export const DATASET_TABLE_PREFIX = "dataset_";
 
@@ -30,6 +40,8 @@ export const datasetRecipes = sqliteTable(
     ingredientCount: integer("ingredient_count").notNull(),
     ingredientCountRaw: integer("ingredient_count_raw").notNull(),
     avgRating: real("avg_rating"),
+    duplicateGroupId: integer("duplicate_group_id"),
+    duplicateOf: integer("duplicate_of").references((): AnySQLiteColumn => datasetRecipes.id),
   },
   (table) => [
     index("dataset_recipes_category_rating").on(table.category, table.avgRating, table.id),
@@ -37,6 +49,7 @@ export const datasetRecipes = sqliteTable(
     index("dataset_recipes_duration").on(table.durationMinutes, table.id),
     uniqueIndex("dataset_recipes_name_sort_rank").on(table.nameSortRank),
     check("dataset_recipes_rating_range", sql`${table.avgRating} is null or ${table.avgRating} between 1 and 5`),
+    index("dataset_recipes_duplicate_group").on(table.duplicateGroupId),
   ],
 );
 
@@ -44,6 +57,22 @@ export const datasetIngredients = sqliteTable("dataset_ingredients", {
   id: integer("id").primaryKey(),
   name: text("name").notNull().unique(),
 });
+
+export const datasetIngredientAliases = sqliteTable(
+  "dataset_ingredient_aliases",
+  {
+    aliasName: text("alias_name").primaryKey(),
+    ingredientId: integer("ingredient_id")
+      .notNull()
+      .references(() => datasetIngredients.id),
+    matchType: text("match_type").notNull(),
+    confidence: real("confidence").notNull(),
+    rule: text("rule").notNull(),
+    source: text("source").notNull(),
+    recipeUses: integer("recipe_uses").notNull(),
+  },
+  (table) => [index("dataset_ingredient_aliases_ingredient").on(table.ingredientId)],
+);
 
 export const datasetRecipeIngredients = sqliteTable(
   "dataset_recipe_ingredients",
@@ -61,6 +90,40 @@ export const datasetRecipeIngredients = sqliteTable(
     primaryKey({ columns: [table.recipeId, table.position] }),
     uniqueIndex("dataset_recipe_ingredients_recipe_ingredient").on(table.recipeId, table.ingredientId),
     index("dataset_recipe_ingredients_ingredient").on(table.ingredientId),
+  ],
+);
+
+export const datasetRecipeIngredientSources = sqliteTable(
+  "dataset_recipe_ingredient_sources",
+  {
+    recipeId: integer("recipe_id")
+      .notNull()
+      .references(() => datasetRecipes.id),
+    sourcePosition: integer("source_position").notNull(),
+    rawName: text("raw_name").notNull(),
+    aliasName: text("alias_name").references(() => datasetIngredientAliases.aliasName),
+    position: integer("position"),
+    mergeRule: text("merge_rule"),
+  },
+  (table) => [
+    primaryKey({ columns: [table.recipeId, table.sourcePosition] }),
+    index("dataset_recipe_ingredient_sources_alias").on(table.aliasName),
+  ],
+);
+
+export const datasetRecipeQualityFlags = sqliteTable(
+  "dataset_recipe_quality_flags",
+  {
+    recipeId: integer("recipe_id")
+      .notNull()
+      .references(() => datasetRecipes.id),
+    flag: text("flag").notNull(),
+    field: text("field").notNull(),
+    detail: text("detail").notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.recipeId, table.flag, table.field] }),
+    index("dataset_recipe_quality_flags_flag").on(table.flag),
   ],
 );
 
@@ -92,5 +155,9 @@ export const datasetImportRuns = sqliteTable("dataset_import_runs", {
   rowsImported: integer("rows_imported").notNull(),
   rowsRejected: integer("rows_rejected").notNull(),
   mergedIngredientEntries: integer("merged_ingredient_entries").notNull(),
+  cleaningVersion: text("cleaning_version"),
+  cleanArtifactSha256: text("clean_artifact_sha256"),
+  dictionarySha256: text("dictionary_sha256"),
+  reviewPending: integer("review_pending"),
   report: text("report").notNull(),
 });

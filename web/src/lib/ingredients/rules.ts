@@ -97,7 +97,7 @@ export const IRREGULAR_PLURALS: ReadonlyMap<string, string> = new Map([
 
 export const SYNONYM_GROUPS: readonly (readonly string[])[] = [
   ["green onion", "scallion", "spring onion"],
-  ["cilantro", "coriander", "fresh cilantro", "cilantro leaf", "fresh cilantro leaf", "coriander leaf"],
+  ["cilantro", "fresh cilantro", "cilantro leaf", "fresh cilantro leaf", "coriander leaf", "fresh coriander"],
   ["garbanzo bean", "chickpea"],
   ["zucchini", "courgette"],
   ["eggplant", "aubergine"],
