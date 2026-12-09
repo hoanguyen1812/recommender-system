@@ -1,0 +1,36 @@
+[project]
+name = "recipe-cleaning"
+version = "1.0.0"
+description = "Cleans Requirements/all_recipe.csv before it is imported into SQLite."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "inflect==7.6.0",
+    "pydantic==2.14.4",
+    "pyspellchecker==0.9.1",
+    "pyuca==1.2",
+    "rapidfuzz==3.14.7",
+]
+
+[project.scripts]
+recipe-clean = "recipe_cleaning.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "hypothesis==6.170.35",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "N", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

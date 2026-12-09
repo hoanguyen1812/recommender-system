@@ -1,0 +1,11 @@
+basil
+chive
+cilantro
+dill
+ginger
+mint
+oregano
+parsley
+rosemary
+sage
+thyme

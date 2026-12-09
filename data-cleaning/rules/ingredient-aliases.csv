@@ -1,0 +1,9 @@
+raw_name,canonical_name,match_type,confidence,rule,evidence,approved,note
+buter,butter,spelling,0.9,I7,rare misspelling (3 recipes),yes,approved with the plan
+calamata olive,kalamata olive,spelling,0.9,I7,rare misspelling (5 recipes),yes,approved with the plan
+chedder,cheddar cheese,spelling,0.9,I7,rare misspelling (2 recipes),yes,approved with the plan
+cummin,cumin,spelling,0.9,I7,rare misspelling (5 recipes),yes,approved with the plan
+ground tumeric,ground turmeric,spelling,0.9,I7,rare misspelling (2 recipes),yes,approved with the plan
+haas avocado,hass avocado,spelling,0.9,I7,rare misspelling (5 recipes),yes,approved with the plan
+parlsey,parsley,spelling,0.9,I7,rare misspelling (1 recipe),yes,approved with the plan
+parsely,parsley,spelling,0.9,I7,rare misspelling (2 recipes),yes,approved with the plan

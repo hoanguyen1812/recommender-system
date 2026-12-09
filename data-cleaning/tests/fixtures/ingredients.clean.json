@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "aliases": [
+    {
+      "aliasName": "broccoli",
+      "canonicalName": "broccoli",
+      "matchType": "exact",
+      "confidence": 1.0,
+      "rule": "I1",
+      "source": "rule",
+      "recipeUses": 1
+    },
+    {
+      "aliasName": "cake",
+      "canonicalName": "cake",
+      "matchType": "exact",
+      "confidence": 1.0,
+      "rule": "I1",
+      "source": "rule",
+      "recipeUses": 1
+    },
+    {
+      "aliasName": "cheddar cheese",
+      "canonicalName": "cheddar cheese",
+      "matchType": "exact",
+      "confidence": 1.0,
+      "rule": "I1",
+      "source": "rule",
+      "recipeUses": 1
+    },
+    {
+      "aliasName": "egg",
+      "canonicalName": "egg",
+      "matchType": "exact",
+      "confidence": 1.0,
+      "rule": "I1",
+      "source": "rule",
+      "recipeUses": 3
+    },
+    {
+      "aliasName": "ham",
+      "canonicalName": "ham",
+      "matchType": "exact",
+      "confidence": 1.0,
+      "rule": "I1",
+      "source": "rule",
+      "recipeUses": 1
+    },
+    {
+      "aliasName": "mayonnaise",
+      "canonicalName": "mayonnaise",
+      "matchType": "exact",
+      "confidence": 1.0,
+      "rule": "I1",
+      "source": "rule",
+      "recipeUses": 3
+    },
+    {
+      "aliasName": "molass",
+      "canonicalName": "molasses",
+      "matchType": "plural",
+      "confidence": 0.95,
+      "rule": "I5",
+      "source": "rule",
+      "recipeUses": 1
+    },
+    {
+      "aliasName": "parsely",
+      "canonicalName": "parsley",
+      "matchType": "spelling",
+      "confidence": 0.9,
+      "rule": "I7",
+      "source": "dictionary",
+      "recipeUses": 1
+    },
+    {
+      "aliasName": "parsley",
+      "canonicalName": "parsley",
+      "matchType": "exact",
+      "confidence": 1.0,
+      "rule": "I1",
+      "source": "rule",
+      "recipeUses": 1
+    },
+    {
+      "aliasName": "sea salt",
+      "canonicalName": "sea salt",
+      "matchType": "exact",
+      "confidence": 1.0,
+      "rule": "I1",
+      "source": "rule",
+      "recipeUses": 1
+    }
+  ]
+}

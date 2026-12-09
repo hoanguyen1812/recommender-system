@@ -1,0 +1,7 @@
+,recipe_id,recipe_description,cook_id,kcal,protein,carbohydrates,fat,duration,preperation_steps,servings,ingredients,avg_rating,recipe_name,recipe_directions,recipe_category_name,ingredients_list
+1,http://example.test/1,'Serve this casserole over hot potatoes &amp; enjoy.',,100,1,1,1,25.0,1,2,3,5.0,1-2-3 Cheddar Broccoli Casserole,"Preheat oven to 350 degrees F.<br>Combine sauce , broccoli and cheese.<br>Bake 20 minutes.",Recipes,"['Broccoli', 'cheddar cheese', 'broccoli ']"
+3,http://example.test/3,'Sweetened with SPLENDA® Granulated.',http://example.test/cook/1,100,1,1,1,,1,2,4,,Cherry Poke Cake,Stir.<br>Pierce cake.,Recipes,"['cake', 'molass', 'parsely', 'parsley']"
+5,http://example.test/5,'Cook it slowly.',,0,1,1,1,2000.0,1,120,2,4.0,Slow Ham,Cook on low.,Recipes,"['ham', 'sea salt']"
+8,http://example.test/8,'A simple dish.',,100,1,1,1,10.0,1,2,2,4.0,Easy Egg Salad,Chop eggs.<br>Mix with mayonnaise.,Recipes,"['egg', 'mayonnaise']"
+9,http://example.test/9,'A simple dish.',,100,1,1,1,10.0,1,2,2,4.0,easy egg salad,Chop eggs.<br>Mix with mayonnaise.,Recipes,"['egg', 'mayonnaise']"
+12,http://example.test/12,.,,100,1,1,1,10.0,1,2,2,4.0,Egg Salad Sandwich,Chop eggs.<br>Mix with mayonnaise.,Recipes,"['Egg', 'mayonnaise']"

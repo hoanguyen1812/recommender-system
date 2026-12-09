@@ -1,0 +1,36 @@
+name_a,name_b,reason
+cilantro,coriander,leaf versus seed spice
+cilantro,ground coriander,leaf versus seed spice
+cilantro,coriander seed,leaf versus seed spice
+fresh cilantro,coriander,leaf versus seed spice
+fresh coriander,coriander,fresh leaf versus seed spice
+baking soda,baking powder,different leaveners
+chili powder,chile powder,spice blend versus ground chiles
+garlic,garlic powder,fresh versus dried
+garlic,garlic salt,fresh versus seasoned salt
+garlic,granulated garlic,fresh versus dried
+onion,onion powder,fresh versus dried
+ginger,ground ginger,fresh versus dried
+basil,fresh basil,bare name is often dried; both appear in one recipe
+ginger,fresh ginger,bare name is often ground; both appear in one recipe
+cornstarch,corn flour,US corn flour is ground corn
+cornstarch,cornflour,UK cornflour is cornstarch but US corn flour is not
+cornstarch,cornmeal,different products
+corn flour,cornmeal,different grind
+sweet potato,yam,different plants
+unsalted butter,salted butter,different products
+butter,bitter,similar spelling only
+tomato,potato,similar spelling only
+mustard,custard,similar spelling only
+mustard powder,custard powder,similar spelling only
+pasta,pastina,similar spelling only
+broccoli,broccolini,different vegetables
+shallot,scallion,different onions
+shallot,scallop,similar spelling only
+chive,chile,similar spelling only
+mustard,dry mustard,condiment versus powder
+mustard,mustard seed,condiment versus seed
+dry mustard,mustard seed,powder versus seed
+evaporated milk,sweetened condensed milk,different products
+evaporated milk,milk,different products
+sweetened condensed milk,milk,different products
