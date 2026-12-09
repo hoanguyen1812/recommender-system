@@ -31,7 +31,7 @@ npm run data:rebuild
 npm run dev
 ```
 
-Then open <http://localhost:3000>. `npm install` installs the web dependencies and the knowledge map tools in `tools/knowledge-map/`. `data:rebuild` backs up `data/app.db`, cleans `Requirements/all_recipe.csv` with the Python pipeline in `data-cleaning/` (about 1 minute) and imports the cleaned file into `data/app.db` (about 20 s). `dev` starts the Next.js app on :3000. Run `data:rebuild` again whenever you want a fresh copy of the data set; it rebuilds only the `dataset_*` tables. If the import has not run, every API call answers 503 with a message that says to run it.
+Then open <http://localhost:3000>. `npm install` installs the web dependencies and the knowledge map tools in `tools/knowledge-map/`. `data:rebuild` backs up `data/app.db`, cleans `Requirements/all_recipe.csv` with the Python pipeline in `data-cleaning/` (about 1 minute) and imports the cleaned file into `data/app.db` (about 30 s). `dev` starts the Next.js app on :3000. Run `data:rebuild` again whenever you want a fresh copy of the data set; it rebuilds only the `dataset_*` tables. If the import has not run, every API call answers 503 with a message that says to run it.
 
 Behind a corporate proxy, point Node at your CA bundle with `$env:NODE_EXTRA_CA_CERTS = "C:\path\to\ca.pem"`. Leave HTTPS verification on.
 
@@ -220,9 +220,9 @@ Decisions: D56–D59 in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 | Command | What it runs |
 |---|---|
-| `npm test` | Vitest: components, copy, the preview engine, the API routes, the knowledge-base synonym groups against the false-friend list and the dataset dictionary, and data checks on `data/app.db` (run `npm run data:rebuild` first): integrity (counts, foreign keys, no orphans) and parity (559 API calls answer exactly as they did before the move to SQLite). The saved-data contract (17 tests) runs against the browser store, the SQLite store and the `/api/me` routes; the `/api/admin` routes are checked for status codes, paging and filters; the knowledge-base tables are checked against the code rules |
+| `npm test` | Vitest: components, copy, the preview engine, the API routes, the knowledge-base synonym groups against the false-friend list and the dataset dictionary, and data checks on `data/app.db` (run `npm run data:rebuild` first): integrity (counts, foreign keys, no orphans) and parity (559 API calls answer exactly as the approved snapshots in `web/src/test/golden/`, recorded again after the cleaning, D66). The saved-data contract (17 tests) runs against the browser store, the SQLite store and the `/api/me` routes; the `/api/admin` routes are checked for status codes, paging and filters; the knowledge-base tables are checked against the code rules |
 | `npm run lint` | ESLint, Prettier and TypeScript |
-| `npm run golden:diff` | After a re-import: compares fresh golden answers (captured into `data/parity/after/`) with the committed snapshots and writes `data/parity-diff.md`, naming the cleaning rule behind every change. Unexplained changes come first |
+| `npm run golden:diff` | After a re-import: compares fresh golden answers (captured into `data/parity/after/` with the command in [`data-cleaning/README.md`](data-cleaning/README.md#golden-diff)) with the committed snapshots and writes `data/parity-diff.md`, naming the cleaning rule behind every change. Unexplained changes come first |
 | `npm run test:cleaning` | pytest for the Python data tools: the import (user tables untouched, rollback on failure, the preview sample), reading the cleaned files back, the golden diff, every text and ingredient rule on real examples, the false-friend guard, idempotence (Hypothesis), the rule files, duplicates, the review files and the contract with the import |
 | `npm run lint:cleaning` | Ruff for the Python code |
 | `npm run e2e` | Playwright in Microsoft Edge: the fridge smoke test (add 3 ingredients, see results, open a recipe), the planner smoke test, the saved-data flow (User and Guest roles), the Admin Stored data page (every tab) and an axe accessibility check of every page (light/dark, desktop/mobile) |
@@ -232,6 +232,7 @@ Decisions: D56–D59 in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 - `docs/REQUIREMENTS_SUMMARY.md`: requirements checklist, data profile, assumptions
 - `docs/DECISIONS.md`: every design decision, with the reason
 - `docs/DATA_CLEANING_PLAN.md`: the cleaning rules, the review process and the re-import plan
+- `docs/PARITY_DIFF_2026-12-09.md`: the approved golden diff after the cleaned re-import
 - `docs/UX_AUDIT.md`: the plain-language and accessibility pass, with before/after screenshots
 - `docs/DEMO_SCRIPT.md`: a 5-minute walkthrough
 - `docs/PHASE1_PLAN.md`: what Phase 1 covered
