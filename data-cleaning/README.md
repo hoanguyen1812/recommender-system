@@ -52,60 +52,26 @@ flowchart LR
   rules --> vocab
 ```
 
-| Step | File | What it does | Libraries |
+| Step | File | What it does |
+|---|---|---|
+| 1 | `parse.py`, `models.py` | Reads the CSV, checks every row with Pydantic (numbers, ratings 1–5, the ingredient list), and lists bad rows with their line number. |
+| 2 | `text_rules.py` | Runs rules T1–T17 on names, descriptions and directions. Each rule is one small function in a table, so the report can say which rule changed what. |
+| 3 | `dictionary.py`, `ingredient_rules.py`, `candidates.py` | Gives every raw ingredient name one canonical name (I1–I11) and lists the doubtful ones for review. |
+| 4 | `pipeline.py` | When two entries of one recipe now have the same name, keeps one ingredient row and remembers both raw entries. |
+| 5 | `duplicates.py` | Marks exact copies (D1), renamed copies (D2) and near copies (D3). Nothing is deleted. |
+| 6 | `artefact.py`, `report.py`, `review.py` | Writes the outputs above. |
+| 7 | `importer.py`, `database.py`, `clean_files.py`, `database_safety.py`, `categories.py` | Reads the files back and writes the database (see below). |
+
+### Main cleaning libraries
+
+| Library | Step | Function | What it does in the cleaning |
 |---|---|---|---|
-| 1 | `parse.py`, `models.py` | Reads the CSV, checks every row with Pydantic (numbers, ratings 1–5, the ingredient list), and lists bad rows with their line number. | pydantic, `csv`, `ast` |
-| 2 | `text_rules.py` | Runs rules T1–T17 on names, descriptions and directions. Each rule is one small function in a table, so the report can say which rule changed what. | `re`, `unicodedata`, pyspellchecker (flags only) |
-| 3 | `dictionary.py`, `ingredient_rules.py`, `candidates.py` | Gives every raw ingredient name one canonical name (I1–I11) and lists the doubtful ones for review. | inflect, rapidfuzz, pyspellchecker |
-| 4 | `pipeline.py` | When two entries of one recipe now have the same name, keeps one ingredient row and remembers both raw entries. | standard library only |
-| 5 | `duplicates.py` | Marks exact copies (D1), renamed copies (D2) and near copies (D3). Nothing is deleted. | standard library only |
-| 6 | `artefact.py`, `report.py`, `review.py` | Writes the outputs above. | pydantic, `hashlib`, `json`, `csv` |
-| 7 | `importer.py`, `database.py`, `clean_files.py`, `database_safety.py`, `categories.py` | Reads the files back and writes the database (see below). | pydantic, `sqlite3`, pyuca, `hashlib` |
+| pydantic 2.14.4 | 1 | `RawRecipe` (`models.py`), `read_source` (`parse.py`) | Checks every row and turns text into numbers. A bad value, such as a negative calorie count or a rating outside 1–5, rejects the row with its line number. |
+| pyspellchecker 0.9.1 | 2, 3 | `SpellingCheck.unknown_words` (`spelling.py`), `CandidateFinder.similarity_suggestion` (`candidates.py`) | Finds words that are not in its English word list (food words, brands and ingredient names are added to the list first) and suggests a fix for rare ones (`cinamon` → `cinnamon`). It only flags; nothing changes until you approve it in the review list. |
+| inflect 7.6.0 | 3 | `singular_name` (`ingredient_rules.py`), used by `merge_plurals` | Turns plurals into singulars so they merge (`kiwis` → `kiwi`, rule I6). Words on the uncountable list (`molasses`, `hummus`) are skipped, because inflect would break them. |
+| rapidfuzz 3.14.7 | 3 | `CandidateFinder.from_similar_spelling` (`candidates.py`) | Finds ingredient names that differ by at most 2 typing edits (`parsely` / `parsley`) and sends them to review. |
 
-### Libraries used in each step
-
-The five installed libraries are pinned in `pyproject.toml` and `uv.lock`. The names in `code` style come with Python 3.12.
-
-**Step 1, read and check**
-- **pydantic 2.14.4.** `RawRecipe` in `models.py` describes one CSV row. Its `BeforeValidator`s turn text into numbers (`number_from_text`, `whole_number_from_text`), and its `AfterValidator`s reject bad values (`not_negative`, `rating_or_missing` for 1–5). `read_source` in `parse.py` calls `RawRecipe.model_validate` on every row; a `ValidationError` becomes a rejected row with its line number.
-- **`csv`.** `read_source` reads `all_recipe.csv` with `csv.reader`, which handles the quoted fields with commas inside.
-- **`ast`.** `read_ingredient_entries` reads the ingredient column, a Python list such as `['butter', 'white sugar']`, with `ast.literal_eval`. It reads the list safely and never runs code.
-
-**Step 2, clean the text**
-- **`re`.** Every text rule is a regular expression in `text_rules.py`, for example `SPACE_BEFORE_PUNCTUATION` (T7) and `SPACED_ELLIPSIS` (T9). The number and unit checks (`numbers_in`, `unit_words_in`) use them too.
-- **`unicodedata`.** `normalise_unicode` (T2) puts accented letters into one standard form (NFC) and replaces non-breaking spaces.
-- **pyspellchecker 0.9.1.** Spelling is only flagged, never changed (T14). `SpellingCheck.unknown_words` in `spelling.py` asks `SpellChecker().unknown(...)` which words are not in its English word list. Food words (`rules/food-words.txt`), brand names and the words of every ingredient name are added to that list first, so `tahini` or `Splenda` is not flagged. For rare words, `SpellChecker(distance=1).correction(...)` suggests a fix for `data/review/spelling.review.csv`. It works offline.
-
-**Step 3, one name per ingredient**
-- **inflect 7.6.0.** `singular_name` in `ingredient_rules.py` calls `singular_noun` on the last word (`kiwis` → `kiwi`). `VocabularyResolver.merge_plurals` uses it for rule I6, but only after the uncountable list (`molasses`, `hummus`) and the bad-form table, because inflect would turn `molasses` into `molass`.
-- **rapidfuzz 3.14.7.** `CandidateFinder.from_similar_spelling` in `candidates.py` uses `process.extract` with the `DamerauLevenshtein.distance` scorer. It finds pairs of names of 5 letters or more that differ by at most 2 typing edits (`parsely` / `parsley`). The pairs go to review as I7 candidates; they never merge by themselves.
-- **pyspellchecker.** `CandidateFinder.similarity_suggestion` pre-fills the review answer: it suggests "merge" when the rarer word is unknown and the common word is a real English word.
-
-**Steps 4 and 5** use only the standard library: `collections.Counter` and `defaultdict` count and group names and recipes, and `dataclasses` hold the results.
-
-**Step 6, write the outputs**
-- **pydantic.** `CleanRecipe`, `IngredientsFile` and `CleanManifest` in `models.py` describe the output files. `to_camel` gives the JSON keys their camelCase names, and `extra="forbid"` refuses unknown fields. `write_recipes`, `write_ingredients` and `write_manifest` in `artefact.py` save them with `model_dump`.
-- **`hashlib`.** `file_sha256` and `rules_sha256` in `artefact.py` compute the SHA-256 fingerprints in the manifest.
-- **`json`** writes the report (`report.py`), and **`csv`** writes the review lists and copies answers into the rules (`write_csv`, `append_csv_rows` in `review.py`, `read_rows` in `rules_files.py`).
-
-**Step 7, import into SQLite**
-- **pydantic.** `read_manifest`, `read_recipe_lines` and `read_ingredient_aliases` in `clean_files.py` read the files back with `model_validate_json`, the same models that wrote them.
-- **`sqlite3`.** `rebuild_dataset_tables` in `database.py` opens one transaction, runs the migrations and inserts the rows with `executemany`. `backup_database` in `database_safety.py` copies the database with SQLite's own `backup`. `build_golden_diff` in `golden_diff.py` opens it read-only.
-- **pyuca 1.2.** `name_sort_ranks` in `database.py` sorts recipe names with `Collator().sort_key`, the Unicode Collation Algorithm. This gives the same order as JavaScript's `localeCompare` in the web app, which plain Python sorting does not.
-- **`hashlib`.** `fingerprint_table` in `database_safety.py` fingerprints every `app_*` and `kb_*` table before and after the import, to prove nothing changed.
-- **`re`, `json`, `functools.cache`.** `load_category_rules` in `categories.py` reads `reference/category-keywords.json` once and turns each keyword into a pattern for `derive_category`.
-
-**Around the steps**
-- `argparse`, `sys` and `time` run the command line in `__main__.py`.
-- `os` and `pathlib` find the folders and read `RECSYS_DATA_DIR`, `RECSYS_DB_PATH` and `RECSYS_SOURCE_CSV` (`paths.py`).
-- `datetime` stamps backups and reports.
-- `urllib.parse` reads the search text of each case in the golden diff (`search_texts`).
-
-**Tests and tooling (not installed with the pipeline)**
-- **uv** installs Python 3.12 and the exact versions in `uv.lock`.
-- **pytest 9.2.0** runs every file in `tests/`.
-- **hypothesis 6.170.35** creates hundreds of random recipe texts in `test_idempotence.py` to prove that cleaning twice gives the same result as cleaning once.
-- **ruff 0.17.6** formats and lints the code.
+All four are pinned in `pyproject.toml` and `uv.lock`.
 
 `__main__.py` is the command line.
 
