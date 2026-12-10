@@ -151,14 +151,18 @@ def run_rebuild(allow_rejects: bool) -> int:
     return run_database_import()
 
 
-def run_golden_diff(before: Path | None, after: Path | None, output: Path | None) -> int:
+def run_golden_diff(
+    before: Path | None, after: Path | None, before_database: Path | None, output: Path | None
+) -> int:
     paths = output_paths()
     after_folder = after or paths.data_folder / "parity" / "after"
     if not (after_folder / "responses.json").exists():
         print(f"{after_folder} has no capture yet. In PowerShell, run:", file=sys.stderr)
         print(f"  {CAPTURE_COMMAND}", file=sys.stderr)
         return 1
-    sources = DiffSources(before or GOLDEN_FOLDER, after_folder, database_path(paths))
+    sources = DiffSources(
+        before or GOLDEN_FOLDER, after_folder, database_path(paths), before_database
+    )
     diff = build_golden_diff(sources, TextCleaner(load_rules()))
     markdown_path, json_path = write_golden_diff(diff, output or paths.data_folder / "parity-diff")
     summary = diff.as_json()
@@ -182,7 +186,9 @@ def run_command(arguments: argparse.Namespace) -> int:
     if arguments.command == "import":
         return run_database_import()
     if arguments.command == "golden-diff":
-        return run_golden_diff(arguments.before, arguments.after, arguments.output)
+        return run_golden_diff(
+            arguments.before, arguments.after, arguments.before_database, arguments.output
+        )
     return run_rebuild(arguments.allow_rejects)
 
 
@@ -208,6 +214,11 @@ def main() -> None:
         "--before", type=Path, help="folder with responses.json and preview-catalog.json"
     )
     golden.add_argument("--after", type=Path, help="folder captured with GOLDEN_OUTPUT_FOLDER")
+    golden.add_argument(
+        "--before-database",
+        type=Path,
+        help="backup of the database the before answers came from; explains rankings that moved",
+    )
     golden.add_argument("--output", type=Path, help="report path without extension")
     arguments = parser.parse_args()
     try:
