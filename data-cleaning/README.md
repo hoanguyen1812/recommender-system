@@ -121,7 +121,7 @@ Two guards stop wrong merges:
 - **False friends** (`rules/false-friends.csv`): `cilantro` is not `coriander`, `baking soda` is not `baking powder`, `dried X` is not `X`. If an approved row would join them, the run stops.
 - **Listed together**: if two names appear in the same recipe (`sea salt` and `sea-salt` in 7 recipes), they are probably different there, so the merge goes to review.
 
-The default is "keep separate". Result today: 3,322 raw names become 3,190 ingredients.
+The default is "keep separate". Result today, with the review answers of 2026-12-10 (D68): 3,322 raw names become 3,055 ingredients (3,190 before the answers).
 
 ## The review loop
 
@@ -166,7 +166,8 @@ Rule files are committed, so every answer is visible in the git history.
 | `test_clean_files.py` | The import refuses a missing manifest, another CSV, changed rules, a hand-edited file and unknown fields |
 | `test_import.py` | Only `dataset_*` tables change, twice in a row; a failed import leaves the old data; an import that would orphan a saved plan is refused; the report and backup are written |
 | `test_categories.py` | Dish types from recipe names |
-| `test_golden_diff.py` | Each kind of change is traced to its rule, and an unrelated change stays unexplained |
+| `test_golden_diff.py` | Each kind of change is traced to its rule or to a merge in the same answer, and an unrelated change stays unexplained |
+| `test_dataset_changes.py` | Comparing two databases finds the recipes and names a new merge touched |
 
 If you change a rule on purpose and `test_artefact.py` fails, look at the difference, then refresh the shared fixture:
 
@@ -183,7 +184,7 @@ $env:CAPTURE_GOLDEN = "1"; $env:GOLDEN_OUTPUT_FOLDER = "../data/parity/after"; n
 ```
 
 ```powershell
-npm run golden:diff
+npm run golden:diff -- --before-database data/backups/<the backup the import made>.db
 ```
 
-`golden_diff.py` compares the two captures value by value. For each change it tries, in order: the ingredient dictionary (`non-fat milk` → `nonfat milk` is I4), the text rules (`Boursin®` → `Boursin` is T4), both together, and finally "follows from other changes" for counts in an answer that already has an explained change. Anything left is listed first in `data/parity-diff.md` as a possible bug. The recorded answers are replaced only after a person approves that report.
+`golden_diff.py` compares the two captures value by value. For each change it tries, in order: the ingredient dictionary (`non-fat milk` → `nonfat milk` is I4), the text rules (`Boursin®` → `Boursin` is T4), both together, and "follows from other changes" for counts in an answer that already has an explained change. With `--before-database` it also compares the `dataset_*` tables of the backup with the new database: a value "follows from the merges" only if its answer involves a recipe whose ingredients merged, or an ingredient name whose recipe count changed (a ranking that moved, a count, an entry pushed down a list). Those values are counted apart from the rules. Anything left is listed first in `data/parity-diff.md` as a possible bug. The recorded answers are replaced only after a person approves that report.

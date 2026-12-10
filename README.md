@@ -128,17 +128,17 @@ erDiagram
   }
 ```
 
-Rows after a fresh `data:rebuild` (cleaning 1.0.0, before any review answers):
+Rows after a fresh `data:rebuild` (cleaning 1.0.0, with the review answers of 2026-12-10, D68):
 
 | Table | Rows |
 |---|---|
 | `dataset_recipes` | 58,424 |
-| `dataset_ingredients` | 3,190 (3,322 raw names) |
+| `dataset_ingredients` | 3,055 (3,322 raw names) |
 | `dataset_ingredient_aliases` | 3,322 |
-| `dataset_recipe_ingredients` | 511,454 |
+| `dataset_recipe_ingredients` | 511,394 |
 | `dataset_recipe_ingredient_sources` | 526,922 |
 | `dataset_recipe_directions` | 190,968 |
-| `dataset_recipe_quality_flags` | 5,863 |
+| `dataset_recipe_quality_flags` | 5,866 |
 | `dataset_preview_sample` | 728 |
 
 Every dataset table starts with `dataset_`; the other tables never do, so `db:import` never touches them. The full schema, column mapping and checks are in [`docs/CSV_TO_SQLITE_PLAN.md`](docs/CSV_TO_SQLITE_PLAN.md).
@@ -222,7 +222,7 @@ Decisions: D56–D59 in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 |---|---|
 | `npm test` | Vitest: components, copy, the preview engine, the API routes, the knowledge-base synonym groups against the false-friend list and the dataset dictionary, and data checks on `data/app.db` (run `npm run data:rebuild` first): integrity (counts, foreign keys, no orphans) and parity (559 API calls answer exactly as the approved snapshots in `web/src/test/golden/`, recorded again after the cleaning, D66). The saved-data contract (17 tests) runs against the browser store, the SQLite store and the `/api/me` routes; the `/api/admin` routes are checked for status codes, paging and filters; the knowledge-base tables are checked against the code rules |
 | `npm run lint` | ESLint, Prettier and TypeScript |
-| `npm run golden:diff` | After a re-import: compares fresh golden answers (captured into `data/parity/after/` with the command in [`data-cleaning/README.md`](data-cleaning/README.md#golden-diff)) with the committed snapshots and writes `data/parity-diff.md`, naming the cleaning rule behind every change. Unexplained changes come first |
+| `npm run golden:diff` | After a re-import: compares fresh golden answers (captured into `data/parity/after/` with the command in [`data-cleaning/README.md`](data-cleaning/README.md#golden-diff)) with the committed snapshots and writes `data/parity-diff.md`, naming the cleaning rule behind every change. With `-- --before-database <backup>` it also explains rankings that moved because of the merges. Unexplained changes come first |
 | `npm run test:cleaning` | pytest for the Python data tools: the import (user tables untouched, rollback on failure, the preview sample), reading the cleaned files back, the golden diff, every text and ingredient rule on real examples, the false-friend guard, idempotence (Hypothesis), the rule files, duplicates, the review files and the contract with the import |
 | `npm run lint:cleaning` | Ruff for the Python code |
 | `npm run e2e` | Playwright in Microsoft Edge: the fridge smoke test (add 3 ingredients, see results, open a recipe), the planner smoke test, the saved-data flow (User and Guest roles), the Admin Stored data page (every tab) and an axe accessibility check of every page (light/dark, desktop/mobile) |
@@ -233,6 +233,7 @@ Decisions: D56–D59 in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 - `docs/DECISIONS.md`: every design decision, with the reason
 - `docs/DATA_CLEANING_PLAN.md`: the cleaning rules, the review process and the re-import plan
 - `docs/PARITY_DIFF_2026-12-09.md`: the approved golden diff after the cleaned re-import
+- `docs/PARITY_DIFF_2026-12-10.md`: the approved golden diff after the review answers (D68)
 - `docs/UX_AUDIT.md`: the plain-language and accessibility pass, with before/after screenshots
 - `docs/DEMO_SCRIPT.md`: a 5-minute walkthrough
 - `docs/PHASE1_PLAN.md`: what Phase 1 covered

@@ -10,7 +10,7 @@
 | Cleaning port | Equal to the archived `recipes.parquet` on every field of all 58,424 recipes (one-off check with the archive's Python), and to all 728 `catalog.json` recipes (`integrity.test.ts`) |
 | Parity | 559 golden API responses captured from the `catalog.json` build; all identical after the switch (`web/src/test/golden/parity.test.ts`) |
 | Integrity | Row counts equal the report, no foreign key problems, no orphans or unused ingredients, merged entries accounted for (`web/src/lib/server/data/integrity.test.ts`) |
-| Re-import | Rebuilds only `dataset_*` tables; an app table survives two imports; a failed import leaves the previous data (`web/scripts/db-import/import.test.ts`) |
+| Re-import | Rebuilds only `dataset_*` tables; an app table survives two imports; a failed import leaves the previous data (historical: `web/scripts/db-import/import.test.ts`; now `data-cleaning/tests/test_import.py`) |
 | Speed | Every timed call under 2 ms in process (§12) |
 | Pages | Playwright: 46 tests pass against the SQLite build (fridge, planner, saved data, axe on every page, desktop and mobile) |
 
@@ -165,7 +165,7 @@ Indexes: `(category, avg_rating DESC, id)`, `(avg_rating DESC, id)`, `(duration_
 
 **`dataset_recipe_directions`**: `recipe_id`, `step_number` (1-based), `text`. Primary key `(recipe_id, step_number)`.
 
-**`dataset_preview_sample`**: `recipe_id` PRIMARY KEY → `dataset_recipes.id`. Filled from a committed list of the 728 ids (`web/scripts/db-import/preview-sample-ids.json`, extracted once from `catalog.json`).
+**`dataset_preview_sample`**: `recipe_id` PRIMARY KEY → `dataset_recipes.id`. Filled from a committed list of the 728 ids (historical: `web/scripts/db-import/preview-sample-ids.json`; now `data-cleaning/reference/preview-sample-ids.json`, extracted once from `catalog.json`).
 
 **`dataset_import_runs`**: one row per import: start and finish time, source path, SHA-256 of the CSV, rows read / imported / rejected, merged ingredient entries, and the report JSON.
 
@@ -194,7 +194,7 @@ Foreign keys are declared and `PRAGMA foreign_keys = ON` is set on every connect
 
 ## 7. Cleaning and ingredient normalisation
 
-The cleaning that produced `catalog.json` lives only in the archived Python code. The import ports it to TypeScript, line for line, in `web/scripts/db-import/cleaning.ts`, `python-literals.ts` (the ingredient list literal) and `categories.ts`: quote stripping, direction splitting, the ingredient list rules and `derive_category` (head-noun rule, tie-break by last match then longest keyword). The keyword lists were exported unchanged from the archived `categories.py` into `category-keywords.json`. The Python code is not touched.
+The cleaning that produced `catalog.json` lives only in the archived Python code. The import ports it to TypeScript, line for line, in `web/scripts/db-import/cleaning.ts`, `python-literals.ts` (the ingredient list literal) and `categories.ts` (historical; since D67 the cleaning and `derive_category` live in `data-cleaning/src/recipe_cleaning/`, see `docs/DATA_CLEANING_PLAN.md`): quote stripping, direction splitting, the ingredient list rules and `derive_category` (head-noun rule, tie-break by last match then longest keyword). The keyword lists were exported unchanged from the archived `categories.py` into `category-keywords.json`. The Python code is not touched.
 
 **Ingredient normalisation.** The stored `name` is trim + lower-case, exactly what `catalog.json` holds today. The app's own `normaliseIngredient` (`web/src/lib/ingredients/normalise.ts`) is **not** applied at import, because the catalogue never had it applied: the engine calls `cleanIngredientText` and `canonicalCatalogName` on these names at runtime, and that code stays as it is. Applying it at import would change matches and results. The raw entry is kept in `raw_name`.
 
@@ -204,7 +204,7 @@ The cleaning that produced `catalog.json` lives only in the archived Python code
 
 ## 8. The import: `npm run db:import`
 
-- `web/scripts/db-import/import.ts`, run with Node type stripping (no build step), wired as `db:import` in `web/package.json` and the root `package.json`. Reads `Requirements/all_recipe.csv` (path overridable with `RECSYS_SOURCE_CSV`), writes `data/app.db` (`RECSYS_DB_PATH`, relative to `web/`).
+- Historical (replaced by `python -m recipe_cleaning import` in `data-cleaning/`, D67): `web/scripts/db-import/import.ts`, run with Node type stripping (no build step), wired as `db:import` in `web/package.json` and the root `package.json`. Reads `Requirements/all_recipe.csv` (path overridable with `RECSYS_SOURCE_CSV`), writes `data/app.db` (`RECSYS_DB_PATH`, relative to `web/`).
 - Streams the file with `csv-parse`, validates each row with a Zod schema (`csv-row.ts`: types, required fields, list literal parses, rating 1–5, positive servings, duplicate ids and URLs), cleans it, and inserts everything with prepared statements in one transaction. One transaction is both the fastest option in SQLite and what makes the rebuild atomic. It then runs `ANALYZE`, so queries start from the 728-row sample (D54).
 - **Idempotent:** one transaction drops and recreates only the `dataset_*` tables, then inserts. A failed import rolls back and leaves the previous dataset in place. Tables without the `dataset_` prefix are never touched; an integration test seeds a dummy app table and checks it survives two imports.
 - **Never drops data silently:** a rejected row is listed with its CSV line number, recipe id (when readable) and the reasons. Merged duplicate ingredient entries are counted per recipe in the report. The import exits non-zero if any row is rejected, unless `--allow-rejects` is passed.
@@ -286,7 +286,7 @@ Before `ANALYZE` was added, `/api/stats` took 78 ms and the Explore search 193 m
 
 - `README.md`: setup with `db:import`, the data section, the Mermaid ER diagram, and the architecture diagram's data store.
 - `docs/PHASE2_PLAN.md`: a short note that the data set now lives in `data/app.db` (`dataset_*` tables) and Phase 2 can read it instead of rebuilding it. The brief names `docs/PHASE2_HANDOFF.md`, which does not exist; the note goes in `PHASE2_PLAN.md` unless you want a separate file. Nothing else in the Phase 2 plan changes.
-- `knowledge-map.ts`: today it points at 7 engine files, which keep their paths. Add the data layer (`web/src/lib/server/data/*`) and the import (`tools/db-import/*`) to the features that read recipes, then `npm run check:knowledge-map` and `npm run docs:knowledge-map`. No screenshot changes, because no page changes.
+- `knowledge-map.ts`: today it points at 7 engine files, which keep their paths. Add the data layer (`web/src/lib/server/data/*`) and the import (historical: `tools/db-import/*`; now `data-cleaning/`) to the features that read recipes, then `npm run check:knowledge-map` and `npm run docs:knowledge-map`. No screenshot changes, because no page changes.
 
 ## 15. Order of work after approval
 

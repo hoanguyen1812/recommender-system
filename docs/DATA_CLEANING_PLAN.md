@@ -1,6 +1,6 @@
 # Data cleaning plan
 
-**Status: done (Steps 1–3).** Approved on 2026-12-09 with the recommended answers to Q1–Q14 (D60–D66). The same day, at your request, every data tool became Python (D67): cleaning, backup, import and the golden diff live in `data-cleaning/`, and the TypeScript import in `web/scripts/db-import/` is retired (§7 and §9 still describe it; read them with D67). `data/app.db` was backed up and re-imported: 58,424 recipes, 3,322 raw ingredient names → 3,190 ingredients, 526,922 raw entries kept, 0 rejected, all 10 `app_*`/`kb_*` tables unchanged. Golden diff (§11): the 559 answers still matched the old data under the new code; after the re-import 114 answers and 85 preview recipes changed (292 values), every one explained by a rule (`data/parity-diff.md`). Q4: `coriander` left the kb cilantro group and `fresh coriander` joined it; its own diff is empty because no recorded case or preview recipe uses bare coriander. You approved the diff on 2026-12-09; `responses.json` and `preview-catalog.json` were replaced from that capture, and the approved report is kept in `docs/PARITY_DIFF_2026-12-09.md`. Other differences from the text below: `dictionarySha256` is the fingerprint of the whole `rules/` folder; T9 also collapses longer runs of spaced dots so it is idempotent; `review --apply` also takes answers for spelling and brand spellings; the kb–dictionary test checks that every kb term the dictionary knows maps inside its own group.
+**Status: done.** Approved on 2026-12-09 with the recommended answers to Q1–Q14 (D60–D66). The same day, at your request, every data tool became Python (D67): cleaning, backup, import and the golden diff live in `data-cleaning/`, and the TypeScript import in `web/scripts/db-import/` is retired; §3, §8, §9 and §12 describe the Python import. On 2026-12-10 the ingredient, brand and spelling reviews were answered and applied (D68): 356 ingredient answers, 156 brand spellings, 863 capitalised phrases that are not brands, 835 allowed words and 6 misspelling fixes. `data/app.db` was backed up and re-imported: 58,424 recipes, 3,322 raw ingredient names → 3,055 ingredients (3,190 before the review answers), 526,922 raw entries kept, 0 rejected, all 728 preview recipes present, all 10 `app_*`/`kb_*` tables unchanged. Golden diff (§11): after the first re-import 114 answers and 85 preview recipes changed (292 values), every one explained by a rule, approved on 2026-12-09 (`docs/PARITY_DIFF_2026-12-09.md`). After the review answers 130 answers and 100 preview recipes changed (6,265 values): 3,855 follow from the merges (a recipe whose ingredients merged moves in a ranking, a merged name's recipe count changes), every other one is explained by a rule, 0 unexplained; approved on 2026-12-10 (`docs/PARITY_DIFF_2026-12-10.md`). Both times `responses.json` and `preview-catalog.json` were replaced from the approved capture, in a commit of their own. Q4: `coriander` left the kb cilantro group and `fresh coriander` joined it; its own diff is empty because no recorded case or preview recipe uses bare coriander. Still open: 280 text flags, 3 brand phrases and the spelling words used fewer than 5 times stay in `data/review/` for later. Other differences from the text below: `dictionarySha256` is the fingerprint of the whole `rules/` folder; T9 also collapses longer runs of spaced dots so it is idempotent; `review --apply` also takes answers for spelling and brand spellings; the kb–dictionary test checks that every kb term the dictionary knows maps inside its own group.
 
 Every number and example in this document comes from a full profile of `Requirements/all_recipe.csv` (58,424 rows, SHA-256 `1fe3cd68…2f39`), made on 2026-12-09 with throw-away scripts outside the repository. Where a number is an estimate for a step that is not built yet, it says so and says how it was estimated.
 
@@ -16,7 +16,7 @@ Every number and example in this document comes from a full profile of `Requirem
 - **Text has small mechanical faults.** Trademark symbols in 4,194 recipes, doubled words such as "the the" in 206, a space before punctuation in 384, and a dash lost as " ? " in 46.
 - **Some recipes are copies.** 348 groups (701 recipes) have the same name, ingredients and directions, but 322 of those groups have different ratings or nutrition, so they are separate pages.
 
-**What the pipeline will do.** A new Python program in `data-cleaning/`, run with `npm run data:clean`, reads the CSV and writes a cleaned file `data/clean/recipes.clean.jsonl`. It fixes only what is safe and mechanical, maps every raw ingredient name to a canonical ingredient through a reviewed dictionary, never merges two names unless a rule or a human said so, flags everything else for review, and keeps every raw value next to its clean value. The existing TypeScript `npm run db:import` then backs up the database, reads only the cleaned file and rebuilds the `dataset_*` tables. User data (`app_*`) and the knowledge base (`kb_*`) are not touched. Python is used for the cleaning because each rule becomes a short, readable function that is easy to explain in class (§3.1).
+**What the pipeline will do.** A new Python program in `data-cleaning/`, run with `npm run data:clean`, reads the CSV and writes a cleaned file `data/clean/recipes.clean.jsonl`. It fixes only what is safe and mechanical, maps every raw ingredient name to a canonical ingredient through a reviewed dictionary, never merges two names unless a rule or a human said so, flags everything else for review, and keeps every raw value next to its clean value. `npm run db:import`, part of the same Python program, then backs up the database, reads only the cleaned files and rebuilds the `dataset_*` tables. User data (`app_*`) and the knowledge base (`kb_*`) are not touched. Python is used for the cleaning because each rule becomes a short, readable function that is easy to explain in class (§3.1).
 
 **What changes for users.**
 - Ingredient names in recipes and in autocomplete look right (`molasses`, not `molass`).
@@ -128,7 +128,7 @@ flowchart LR
   E --> F["5 Deduplicate<br/>inside recipes, then mark copied recipes"]
   F --> G["6 Validate<br/>pydantic clean-recipe model + invariants"]
   G --> H["data/clean/recipes.clean.jsonl<br/>+ ingredients.clean.json"]
-  H --> I["7 Import (TypeScript)<br/>backup, Zod check, npm run db:import"]
+  H --> I["7 Import<br/>backup, pydantic check, npm run db:import"]
   I --> J[("data/app.db<br/>dataset_* only")]
   D -. candidates .-> R["data/review/*.review.csv"]
   E -. candidates .-> R
@@ -139,9 +139,7 @@ flowchart LR
   G --> L["data/cleaning-report.json"]
 ```
 
-| Stage | Input | Output | Module (new unless noted) | Automatic or review |
-|---|---|---|---|---|
-Modules 1–6 are Python files in `data-cleaning/src/recipe_cleaning/`; module 7 is the existing TypeScript import.
+All seven modules are Python files in `data-cleaning/src/recipe_cleaning/`.
 
 | Stage | Input | Output | Module (new unless noted) | Automatic or review |
 |---|---|---|---|---|
@@ -150,8 +148,8 @@ Modules 1–6 are Python files in `data-cleaning/src/recipe_cleaning/`; module 7
 | 3 Normalise ingredients | Raw ingredient names | Normalised name per raw entry + rule id | `ingredient_rules.py` (one function per I-rule) | Auto for spelling, bad-form and plural rules; modifier merges need review |
 | 4 Resolve synonyms | Normalised names | Canonical ingredient per raw entry, `match_type`, `confidence` | `dictionary.py`, `candidates.py` | Only dictionary rows with `approved = yes` or a rule confidence ≥ 0.9 merge; everything else stays separate and is listed in `ingredient-aliases.review.csv` |
 | 5 Deduplicate | Recipes with canonical ingredients | Merged ingredient lists with source positions; duplicate-recipe groups | `duplicates.py` | Automatic (marks only, never drops) |
-| 6 Validate | Clean recipes | Same, or rejections | `validate.py` (pydantic `CleanRecipe` + invariants N1–N4), then `artefact.py` and `report.py` write the files | Automatic; a rejected row is reported, never dropped silently |
-| 7 Import | Cleaned file | `dataset_*` tables | TypeScript: `web/scripts/db-import/import.ts`, `write-database.ts`, new `clean-artefact.ts` (Zod schema of one line) | Automatic |
+| 6 Validate | Clean recipes | Same, or rejections | `models.py` (pydantic `CleanRecipe`), the invariants N1–N4 in `text_rules.py`, then `artefact.py`, `report.py` and `review.py` write the files | Automatic; a rejected row is reported, never dropped silently |
+| 7 Import | Cleaned files and their manifest | `dataset_*` tables, `data/import-report.json` | `importer.py`, `clean_files.py` (reads the files back with the same pydantic models), `database.py`, `database_safety.py`, `categories.py` | Automatic |
 
 **Where the files live.**
 
@@ -159,8 +157,9 @@ Modules 1–6 are Python files in `data-cleaning/src/recipe_cleaning/`; module 7
 |---|---|---|
 | `data/clean/recipes.clean.jsonl` | No (`data/` is ignored) | One recipe per line, sorted by ID, every clean field next to its raw field |
 | `data/clean/ingredients.clean.json` | No | Canonical ingredients and every alias with `match_type`, `confidence`, rule id |
+| `data/clean/manifest.json` | No | SHA-256 of the CSV, of the `rules/` folder and of both cleaned files; the import checks them |
 | `data/cleaning-report.json` | No | §10 |
-| `data/review/ingredient-aliases.review.csv`, `data/review/text.review.csv`, `data/review/spelling.review.csv` | No | Candidates with an empty `approved` column for you to fill in |
+| `data/review/ingredient-aliases.review.csv`, `data/review/text.review.csv`, `data/review/spelling.review.csv`, `data/review/brands.review.csv` | No | Candidates with empty answer columns for you to fill in |
 | `data-cleaning/rules/*.csv`, `*.txt` | **Yes** | Approved aliases, bad-form repairs, misspellings, false friends, keep and strip words, uncountable words, food allow-list, brand list |
 
 **Properties.**
@@ -168,52 +167,11 @@ Modules 1–6 are Python files in `data-cleaning/src/recipe_cleaning/`; module 7
 - **Idempotent.** Running `data:clean` twice gives byte-identical files. Every text and ingredient rule satisfies `clean(clean(x)) = clean(x)` (tested, §12).
 - **Windows.** Python 3.12 through `uv`, which installs the exact versions in `uv.lock`; paths built with `pathlib`; files written as UTF-8 without BOM and with `\n` line endings (`newline="\n"`); no shell commands, no native build (every package has a Windows wheel), no network at run time.
 
-### 3.1 Two languages, one contract
+### 3.1 Python for the data, TypeScript for the app
 
-- **Python cleans the data.** Python reads almost like plain English, so each rule is a short function you can show in class. It also reads the source ingredient column natively: that column is a Python list literal, and the standard `ast.literal_eval` parses it. Measured on the full file: `ast.literal_eval` gives exactly the same list as the current TypeScript parser (`python-literals.ts`) for all 58,424 rows (58,424 identical, 0 different, 0 errors).
-- **TypeScript owns the database.** The Drizzle schema and migrations belong to the web app, so `npm run db:import` stays in `web/scripts/db-import/`. It stops cleaning: it checks each line of the cleaned file with a Zod schema, derives what it derives today (dish type from the name, the lower-case name), and writes the tables.
-- **The contract** between them is `data/clean/recipes.clean.jsonl`. Each line has a `schemaVersion`. pydantic checks a line before Python writes it; Zod checks it again before TypeScript imports it. A shared fixture file tests both sides (§12).
-
-**Project layout.**
-
-```text
-data-cleaning/
-  pyproject.toml          Python 3.12, pinned packages, ruff and pytest settings
-  uv.lock                 exact versions of every package
-  README.md               how to run it, for the class
-  rules/                  reviewed lists (committed)
-    bad-forms.csv  ingredient-aliases.csv  false-friends.csv  misspellings.csv
-    strip-words.txt  keep-words.txt  uncountable.txt  food-words.txt  brands.csv
-  src/recipe_cleaning/
-    __main__.py           commands: clean, review, review --apply
-    models.py             pydantic models: RawRecipe, CleanRecipe, Alias
-    parse.py              stage 1
-    text_rules.py         stage 2: T1–T17
-    spelling.py           stage 2: T14
-    ingredient_rules.py   stage 3: I1–I8
-    dictionary.py         stage 4: I9–I12
-    candidates.py         stage 4: finds pairs for review
-    duplicates.py         stage 5: D1–D3
-    validate.py           stage 6: N1–N4
-    artefact.py           writes data/clean/*
-    report.py             writes data/cleaning-report.json
-    review.py             writes and applies data/review/*.csv
-  tests/                  pytest, one file per module (§12)
-```
-
-**Packages.** Exact versions, checked on 2026-12-09.
-
-| Package | Version | Used for |
-|---|---|---|
-| Python | 3.12 (3.12.10 is installed; the archived Phase 2 project used 3.12 too) | Language |
-| `uv` | 0.13.12 (installed) | Creates the virtual environment and locks versions |
-| `pydantic` | 2.14.4 | Row and clean-recipe models; the Python version of Zod |
-| `inflect` | 7.6.0 | Plural detection (I6), with an exception list (§6.1) |
-| `pyspellchecker` | 0.9.1 | Offline spelling flags (T14, §5) |
-| `rapidfuzz` | 3.14.7 | String similarity for candidate pairs (§6.5) |
-| `pytest`, `hypothesis`, `ruff` (dev only) | 9.2.0, 6.170.35, 0.17.6 | Tests, property tests, lint and format |
-
-Everything else comes from the standard library: `csv`, `ast`, `html`, `unicodedata`, `re`, `json`, `hashlib`, `pathlib`.
+- **Python cleans and imports the data.** Python reads almost like plain English, so each rule is a short function you can show in class. It also reads the source ingredient column natively: that column is a Python list literal, and the standard `ast.literal_eval` parses it. Measured on the full file: `ast.literal_eval` gives exactly the same list as the TypeScript parser that the old import used (`python-literals.ts`, now removed) for all 58,424 rows (58,424 identical, 0 different, 0 errors).
+- **The web app owns the schema.** The Drizzle schema (`web/src/lib/server/data/schema.ts`) and its migrations stay with the web app, which reads the tables with Drizzle. The Python import creates the tables by running the migration SQL files in `web/drizzle/dataset/`, so the schema is defined once (D67).
+- **The contract** is the cleaned files and their manifest in `data/clean/`. Each recipe line has a `schemaVersion`. pydantic checks a line when the pipeline writes it and again when the import reads it back; the import refuses files made from another CSV or other rules, files edited by hand, and fields it does not know. A shared fixture file tests both directions (§12).
 
 ---
 
@@ -431,7 +389,7 @@ These pairs are written to `rules/false-friends.csv`. The guard (I10) refuses an
 ### 6.7 One source of truth for synonyms
 
 Today there are two layers:
-1. **Data names** in `dataset_ingredients` (3,322 raw names).
+1. **Data names** in `dataset_ingredients` (3,322 raw names before the cleaning; 3,055 canonical names now, with every raw name kept in `dataset_ingredient_aliases`).
 2. **`SYNONYM_GROUPS` and `INGREDIENT_FAMILIES`** in `web/src/lib/ingredients/rules.ts`, copied into `kb_ingredient_groups` at server start (D58). `ingredient-matching.ts` applies them at run time to both user input and data names (`canonicalCatalogName`, plus its own "fresh X → X" step).
 
 **Proposal.**
@@ -460,7 +418,9 @@ The extra merges were measured with a prototype of rules I3–I9 (§6.9). Real e
 | After automatic rules only (I1–I7) | about 3,180 |
 | After automatic rules and the likely approved reviews | about 3,090 – 3,130 |
 
-How estimated: a prototype of I1–I7 gave 3,182 names. A prototype of I1–I9 with a seed synonym list gave 3,089 names, remapping 273 names that are used 21,783 times; keeping `fresh` herbs separate (§6.4) adds back about 25–40. The exact numbers are in the first cleaning report.
+How estimated: a prototype of I1–I7 gave 3,182 names. A prototype of I1–I9 with a seed synonym list gave 3,089 names, remapping 273 names that are used 21,783 times; keeping `fresh` herbs separate (§6.4) adds back about 25–40.
+
+**Measured.** The first re-import (2026-12-09, automatic rules and the rows approved with this plan) gave **3,190** ingredients. After the review answers (2026-12-10, D68) there are **3,055**: 3,022 names map to themselves, 202 are spelling variants, 45 plurals, 26 modifier merges and 27 synonyms (`data/cleaning-report.json`, `vocabulary`).
 
 ---
 
@@ -480,6 +440,8 @@ How estimated: a prototype of I1–I7 gave 3,182 names. A prototype of I1–I9 w
 - Groups are found after ingredient cleaning, so D1/D2 can grow slightly (two copies that differed only by `scallion`/`green onion` now match). The report gives before and after counts.
 - What the app does with marked copies (hide them from lists, show "also published as") is a Phase 2 product decision. This plan only stores the marks.
 - The preview sample keeps all 728 recipes. 3 of them are in D1 groups (7719, 49149, 76902); one group has two sample members. Nothing changes for them except the marks.
+
+**Measured** (cleaning report of 2026-12-10, after the review answers): D1 349 groups (354 copies marked), D2 36 groups (36 copies marked), D3 82 groups (167 recipes flagged). As expected, the merges joined one more pair: 211368 and 211373 (*Slow Cooker Stuffing*) now have the same ingredients and became an exact copy.
 
 ---
 
@@ -561,7 +523,7 @@ erDiagram
 **Migration plan (Drizzle).**
 1. Edit `web/src/lib/server/data/schema.ts`.
 2. `npm run db:generate` writes `web/drizzle/dataset/0001_cleaning.sql` (additive; `0000` stays for history).
-3. `write-database.ts` already drops every `dataset_*` table and replays all migration files in order inside one transaction, so a re-import builds the new tables. No migration touches `app_*` or `kb_*`.
+3. The Python import (`data-cleaning/src/recipe_cleaning/database.py`) drops every `dataset_*` table and replays all migration files of `web/drizzle/dataset/` in order inside one transaction, so a re-import builds the new tables. No migration touches `app_*` or `kb_*`.
 
 ---
 
@@ -569,35 +531,40 @@ erDiagram
 
 ### 9.1 Steps
 
-`npm run data:rebuild` runs everything in this order. `db:import` always starts with a backup, so no import can run without one, and nothing is dropped before the backup succeeds.
+`npm run data:rebuild` runs the cleaning, then the import. The import always starts with a backup, so no import can run without one, and nothing is dropped before the backup succeeds. Every step is Python (`python -m recipe_cleaning`, in `data-cleaning/src/recipe_cleaning/`), except the integrity tests of the web app.
 
-| # | Step | Command | Language | Stops on failure? |
+| # | Step | Command | Module | Stops on failure? |
 |---|---|---|---|---|
-| 1 | Back up `data/app.db` with SQLite's online backup (`better-sqlite3` `backup()`), to `data/backups/app-<timestamp>.db`. If `npm run dev` holds a lock, stop and ask you to close it | `npm run db:backup` (also the first thing `db:import` does) | TypeScript | Yes |
-| 2 | Run the pipeline. It reads only the CSV and the `rules/` files, never the database | `npm run data:clean` | Python | Yes, if any row is rejected without `--allow-rejects` (as today) |
-| 3 | Fingerprint `app_*` and `kb_*`: row count and SHA-256 of all rows in primary-key order, per table | part of `db:import` | TypeScript | — |
-| 4 | Drop and rebuild all `dataset_*` tables, and only those, then import `data/clean/recipes.clean.jsonl` | `npm run db:import` | TypeScript | Yes; it is one transaction, so a failure rolls back and the old data stays |
-| 5 | Fingerprint again and compare with step 3 | part of `db:import` | TypeScript | Yes |
-| 6 | Every recipe ID used in `app_search_opened_recipes`, `app_meal_plan_items` and `app_interaction_events` exists in `dataset_recipes` | part of `db:import` | TypeScript | Yes |
-| 7 | All 728 IDs of `preview-sample-ids.json` exist (existing check) | part of `db:import` | TypeScript | Yes |
-| 8 | Integrity tests | `npm test -- integrity` | TypeScript | Yes |
+| 1 | Run the pipeline. It reads only the CSV and the `rules/` files, never the database, and writes `data/clean/` with its manifest | `npm run data:clean` | `pipeline.py`, `artefact.py`, `report.py`, `review.py` | Yes, if any row is rejected without `--allow-rejects` |
+| 2 | Back up `data/app.db` with SQLite's online backup (`sqlite3.Connection.backup`) to `data/backups/app-<UTC timestamp>.db` | `npm run db:backup` (also the first thing `db:import` does) | `database_safety.py` | Yes |
+| 3 | Read the cleaned files back with the pydantic models and check the manifest: the SHA-256 of the CSV, of the `rules/` folder and of both files. Any mismatch stops with "run npm run data:clean" | part of `db:import` | `clean_files.py` | Yes |
+| 4 | All 728 IDs of `data-cleaning/reference/preview-sample-ids.json` are in the cleaned file | part of `db:import` | `importer.py` | Yes, before anything is written |
+| 5 | Fingerprint `app_*` and `kb_*`: row count and SHA-256 of all rows in primary-key order, per table | part of `db:import` | `database_safety.py` | — |
+| 6 | In one transaction (`begin immediate`): drop all `dataset_*` tables, and only those, replay the migrations of `web/drizzle/dataset/`, then write recipes, ingredients, aliases, raw sources, directions, quality flags and the preview sample | part of `db:import` | `database.py` | Yes; a failure rolls back and the old data stays. If the dev server is writing at that moment, the transaction cannot start and nothing changes |
+| 7 | Inside the same transaction: no foreign-key problems; the fingerprints of step 5 are unchanged; every recipe ID used in `app_search_opened_recipes`, `app_meal_plan_items` and `app_interaction_events` exists in `dataset_recipes` | part of `db:import` | `database.py`, `database_safety.py` | Yes; the transaction rolls back |
+| 8 | Record the run in `dataset_import_runs` and write `data/import-report.json` | part of `db:import` | `importer.py` | — |
+| 9 | Integrity tests of the web app | `npm test` (`integrity.test.ts`) | TypeScript | Run by hand |
 
 ### 9.2 Proof that user data and the knowledge base survive
 
-- Step 3/5 fingerprints are written into the import report. Today's `app_*` contents: 2 users, 7 saved searches, 3 opened recipes, 1 meal plan with 5 items, 2 preference rows, 73 interaction events. All 3 opened recipe IDs are in the preview sample.
-- `kb_*` is reseeded from `rules.ts` at server start (D58); it changes only if Q4 is approved, and then on purpose.
-- `import.test.ts` already shows an app table survives two imports; it is extended with a fixture that has saved searches and plans pointing at recipe IDs, and a small fixture cleaned file, so the TypeScript tests do not need Python.
+- The fingerprints of steps 5 and 7 are written into the import report (`protectedTables`), and the import prints `Unchanged: 10 app_* and kb_* tables`. Contents on 2026-12-10: 2 users, 2 preference rows, 7 saved searches, 3 opened recipes, 1 meal plan with 5 items, 73 interaction events; 199 kb ingredient-group rows, 177 word-list rows and 14 word mappings. All 3 opened recipe IDs are in the preview sample.
+- `kb_*` is reseeded from `rules.ts` at server start (D58). It changed once on purpose, for Q4 (`coriander`), with its own diff.
+- `data-cleaning/tests/test_import.py` builds small databases and proves that a rebuild changes only the `dataset_*` tables, that a failed rebuild leaves the previous data set in place, that an import which would orphan a saved meal plan is refused, that the import backs up first and writes a report, and that it stops when the preview sample needs a missing recipe.
 
 ### 9.3 Scripts (in the root `package.json`)
 
-| Script | Runs | Does |
+Every data script runs `uv run --project data-cleaning python -m recipe_cleaning <command>`.
+
+| Script | Command | Does |
 |---|---|---|
-| `npm run data:clean` | `uv run --project data-cleaning python -m recipe_cleaning clean` | Stages 1–6 of §3; writes `data/clean/*`, `data/cleaning-report.json`, `data/review/*` |
-| `npm run data:review` | `uv run --project data-cleaning python -m recipe_cleaning review` | Rebuilds the review CSVs, keeping answers already filled in; `npm run data:review -- --apply` copies `approved = yes/no` rows into `data-cleaning/rules/` |
-| `npm run test:cleaning` | `uv run --project data-cleaning pytest` | The Python tests (§12) |
-| `npm run db:backup` | TypeScript (`web/scripts/db-import/`) | Step 1 of §9.1 |
-| `npm run db:import` | TypeScript, as today | Backup, then reads the cleaned file only. Refuses to run if the file is missing or was made from a different CSV or rules (SHA-256 check), with the message "run npm run data:clean" |
-| `npm run data:rebuild` | `npm run db:backup && npm run data:clean && npm run db:import` | Everything, in the order of §9.1 |
+| `npm run data:clean` | `clean` | Stages 1–6 of §3; writes `data/clean/*`, `data/cleaning-report.json`, `data/review/*` |
+| `npm run data:review` | `review` | Rebuilds the review CSVs, keeping answers already filled in. `npm run data:review -- --apply` copies the answers into `data-cleaning/rules/`: ingredient rows with `approved = yes/no`, brand spellings, phrases that are not brands, and spelling words to allow or fix |
+| `npm run db:backup` | `backup` | Step 2 of §9.1 |
+| `npm run db:import` | `import` | Steps 2–8 of §9.1. Reads the cleaned files only |
+| `npm run data:rebuild` | `rebuild` | `clean`, then `import` |
+| `npm run golden:diff` | `golden-diff` | §11. `npm run golden:diff -- --before-database <backup>` also explains rankings that moved because of the merges |
+| `npm run test:cleaning` | `uv run --directory data-cleaning pytest` | The Python tests (§12) |
+| `npm run lint:cleaning` | `uv run --directory data-cleaning ruff check src tests` | ruff |
 
 `uv` is the only new tool to install (`winget install astral-sh.uv`; version 0.13.12 is on this laptop). On first run it downloads Python 3.12 and the exact package versions in `data-cleaning/uv.lock`. All scripts work in PowerShell and in CI.
 
@@ -647,7 +614,7 @@ The current golden test (`web/src/test/golden/parity.test.ts`, 559 responses) an
 
 Process:
 1. **Before any change**, capture fresh golden responses and a fresh `preview-catalog.json` from the current build (`CAPTURE_GOLDEN=1`), and commit them as the baseline. (The existing files were captured on 2026-12-04; recapturing confirms they still match.)
-2. **After cleaning**, capture again into a separate folder and run a new `npm run golden:diff`. It writes `data/parity-diff.md` and `.json`: for each of the 559 cases, changed or not; for each change, the JSON path, old and new value, and the cleaning rule that caused it (found by tracing each changed ingredient name back through `dataset_ingredient_aliases`). Changes that no rule explains are listed first, as possible bugs.
+2. **After cleaning**, capture again into a separate folder and run a new `npm run golden:diff`. It writes `data/parity-diff.md` and `.json`: for each of the 559 cases, changed or not; for each change, the JSON path, old and new value, and the cleaning rule that caused it (found by tracing each changed ingredient name back through `dataset_ingredient_aliases`). Changes that no rule explains are listed first, as possible bugs. With `-- --before-database <backup>` it also compares the `dataset_*` tables of that backup with the new database, and marks a value as following from the merges only when the answer involves a recipe or an ingredient name the merges changed (a ranking that moved, a recipe count, a list entry pushed down by a merged name). Those values are counted apart from the rule changes.
 3. **You approve the diff.** Only then are `responses.json` and `preview-catalog.json` replaced, in their own commit that names the diff report.
 4. Snapshots are never updated just to make tests pass.
 5. Scoring code in `web/src/lib/server/preview/` is not changed. `rules.ts` changes only if Q4 is approved, and that change gets its own diff.
@@ -666,12 +633,12 @@ Python tests run with `npm run test:cleaning` (pytest). Table-driven tests use `
 | False friends | `data-cleaning/tests/test_false_friends.py` | Every pair in `false-friends.csv` stays separate through the whole pipeline: `cilantro`/`coriander`, `fresh coriander` → `cilantro`, `coriander` → itself, `baking soda`/`baking powder`, `chili powder`/`chile powder`, `dried apricot`/`apricot`, `garlic`/`garlic powder` |
 | Idempotence (property) | `data-cleaning/tests/test_idempotence.py` (`hypothesis`) | `clean(clean(x)) = clean(x)` for every rule and for the whole pipeline, on generated strings and on 2,000 real rows; running `data:clean` twice gives the same SHA-256 |
 | Dictionary integrity | `data-cleaning/tests/test_rules_files.py` | Every alias points to an existing canonical name; no cycles; no alias is also a canonical of another group; every approved row has a rule and confidence |
-| Contract | `data-cleaning/tests/test_artefact.py` and `web/scripts/db-import/clean-artefact.test.ts` | One shared fixture file (`data-cleaning/tests/fixtures/recipes.clean.jsonl`) passes the pydantic model and the Zod schema; a wrong `schemaVersion` fails on both sides |
+| Contract | `data-cleaning/tests/test_artefact.py` and `test_clean_files.py` | The pipeline still writes the shared fixture (`data-cleaning/tests/fixtures/recipes.clean.jsonl`) byte for byte; the import reads it back and refuses a missing manifest, another CSV, changed rules, a file edited by hand and fields it does not know |
 | Parse parity | `data-cleaning/tests/test_parse.py` | The Python parser reads the same rows, IDs and ingredient lists as today's import (checked once on the full file, kept as a test on a slice) |
 | kb consistency | `lib/server/data/knowledge-base.test.ts` (extended; reads `data-cleaning/rules/` files) | §6.7: kb synonym groups agree with the dataset dictionary and never join a false-friend pair |
 | Integrity (extended) | `lib/server/data/integrity.test.ts` | Row counts equal the report; no orphans; every recipe ingredient's sources add up to `ingredient_count_raw`; every alias points to an existing ingredient; every `duplicate_of` points to an existing recipe with a lower ID; 728 sample recipes present |
-| Re-import keeps user data | `db-import/import.test.ts` (extended) | A database with saved searches, plans and interactions keeps identical `app_*` and `kb_*` fingerprints after `db:import` of the fixture cleaned file, and every referenced recipe ID still exists |
-| Parity diff | `test/golden/` | §11 |
+| Re-import keeps user data | `data-cleaning/tests/test_import.py` | §9.2: a database with saved searches, plans and interactions keeps identical `app_*` and `kb_*` fingerprints after an import, every referenced recipe ID still exists, and a failed or refused import changes nothing |
+| Parity diff | `test/golden/`, `data-cleaning/tests/test_golden_diff.py`, `test_dataset_changes.py` | §11; the diff explains a change only by a rule or by a merge that touches the same answer |
 
 ---
 
@@ -705,7 +672,7 @@ Python tests run with `npm run test:cleaning` (pytest). Table-driven tests use `
 | Spelling noise | Flag only; allow-list; review by distinct word, not by row |
 | A text rule changes a quantity | Invariant N1 on every change; tests on real rows |
 | Database locked on Windows during import | `db:backup` checks the lock first and asks you to stop `npm run dev`; the import is one transaction |
-| Two languages drift apart | One cleaned-file contract with a `schemaVersion`, checked by pydantic and Zod against one shared fixture; Python never writes the database |
+| Two languages drift apart | The schema is defined once, in the web app, and the Python import runs its migrations (D67); the cleaned files carry a `schemaVersion` and are checked by the same pydantic models when written and when read |
 | Python is not set up on a machine | `uv` installs Python 3.12 and the locked packages on first run; the web app and `npm test` do not need Python, only `data:clean` does |
 | Dictionary drifts from kb synonyms | Consistency test (§6.7) |
 | Cleaned file out of date | `db:import` checks the SHA-256 of CSV and dictionary |
@@ -731,7 +698,7 @@ Python tests run with `npm run test:cleaning` (pytest). Table-driven tests use `
 
 Sizes: S ≈ up to half a day, M ≈ about a day, L ≈ two days or more.
 
-**Decisions to add to `docs/DECISIONS.md`:**
+**Decisions to add to `docs/DECISIONS.md`** (as proposed on 2026-12-09; D67 later moved the import to Python, and D68 records the review answers):
 
 | # | Decision |
 |---|---|

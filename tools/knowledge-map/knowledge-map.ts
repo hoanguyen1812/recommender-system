@@ -3902,6 +3902,13 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
       path: "data-cleaning/src/recipe_cleaning/importer.py",
     },
     {
+      id: "provider-golden-diff",
+      name: "Golden diff (Python, explains changed API answers)",
+      kind: "provider",
+      status: "done",
+      path: "data-cleaning/src/recipe_cleaning/golden_diff.py",
+    },
+    {
       id: "component-fridge-input",
       name: "My fridge input",
       kind: "component",
@@ -4153,6 +4160,13 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
       feature: "provider-data-cleaning",
       relation: "implements",
       note: "Before the import, ingredient names are merged into one canonical name each (spelling, plural and reviewed synonyms), so ingredient features compare like with like.",
+      inferred: true,
+    },
+    {
+      concept: "evaluation-validity-criteria",
+      feature: "provider-golden-diff",
+      relation: "evaluates",
+      note: "After a data change, the golden diff compares 559 recorded API answers and 728 preview recipes value by value, and accepts a change only when a cleaning rule or an ingredient merge in the same answer explains it; the snapshots are replaced only after a person approves the report.",
       inferred: true,
     },
     {
