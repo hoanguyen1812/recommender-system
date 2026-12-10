@@ -1,11 +1,14 @@
 basil
+bay leaf
 chive
 cilantro
 dill
 ginger
+marjoram
 mint
 oregano
 parsley
 rosemary
 sage
+tarragon
 thyme

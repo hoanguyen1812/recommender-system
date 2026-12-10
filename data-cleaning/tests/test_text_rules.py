@@ -20,7 +20,7 @@ NO_BREAK_SPACE = chr(0xA0)
         ("T1", "Mac &amp; Cheese &#38; more &#x27;yum&#x27;", "Mac & Cheese & more 'yum'"),
         ("T2", f"this{NO_BREAK_SPACE}quick chowder", "this quick chowder"),
         ("T3", "Use Jell-Ou00ae Gelatin.", "Use Jell-O Gelatin."),
-        ("T4", "Mix in SPLENDA® Granulated Sweetener.", "Mix in SPLENDA Granulated Sweetener."),
+        ("T4", "Mix in SPLENDA® Granulated Sweetener.", "Mix in Splenda Granulated Sweetener."),
         ("T5", "'Serve this hot.'", "Serve this hot."),
         (
             "T6",
@@ -119,9 +119,9 @@ def test_one_word_step_is_flagged(cleaner: TextCleaner):
     assert [flag.flag for flag in log.flags] == ["one_word_step"]
 
 
-def test_caps_phrases_are_collected_for_the_brand_review(cleaner: TextCleaner):
+def test_caps_phrases_are_collected_for_the_brand_review(unreviewed_rules):
     log = TextLog()
-    cleaner.clean_description("Top with COOL WHIP. Do NOT stir.", log)
+    TextCleaner(unreviewed_rules).clean_description("Top with COOL WHIP. Do NOT stir.", log)
     assert log.caps_phrases == ["COOL WHIP"]
 
 

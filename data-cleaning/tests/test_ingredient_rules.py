@@ -103,8 +103,8 @@ def test_approved_dictionary_rows_are_used(rules):
     assert (alias.canonical_name, alias.rule, alias.source) == ("parsley", "I7", "dictionary")
 
 
-def test_names_listed_together_in_a_recipe_are_held_back(rules):
-    resolution = resolve(rules, {"sea salt": {1, 2}, "sea-salt": {1}})
+def test_names_listed_together_in_a_recipe_are_held_back(unreviewed_rules):
+    resolution = resolve(unreviewed_rules, {"sea salt": {1, 2}, "sea-salt": {1}})
     assert resolution.canonical("sea-salt") == "sea-salt"
     assert [blocked.reason for blocked in resolution.blocked] == ["listed together in 1 recipes"]
 

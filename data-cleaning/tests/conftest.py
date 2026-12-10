@@ -2,6 +2,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 import pytest
+from review_state import without_review_answers
 from source_rows import write_source_csv
 
 from recipe_cleaning.parse import read_source
@@ -18,8 +19,23 @@ def rules() -> Rules:
 
 
 @pytest.fixture(scope="session")
+def unreviewed_rules(rules: Rules) -> Rules:
+    return without_review_answers(rules)
+
+
+@pytest.fixture(scope="session")
 def cleaner(rules: Rules) -> TextCleaner:
     return TextCleaner(rules)
+
+
+@pytest.fixture
+def clean_unreviewed(
+    source_csv: Callable[[list[dict[str, str]]], Path], unreviewed_rules: Rules
+) -> Callable[[list[dict[str, str]]], PipelineResult]:
+    def run(rows: list[dict[str, str]]) -> PipelineResult:
+        return run_pipeline(read_source(source_csv(rows)), unreviewed_rules)
+
+    return run
 
 
 @pytest.fixture

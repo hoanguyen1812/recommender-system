@@ -7,3 +7,359 @@ ground tumeric,ground turmeric,spelling,0.9,I7,rare misspelling (2 recipes),yes,
 haas avocado,hass avocado,spelling,0.9,I7,rare misspelling (5 recipes),yes,approved with the plan
 parlsey,parsley,spelling,0.9,I7,rare misspelling (1 recipe),yes,approved with the plan
 parsely,parsley,spelling,0.9,I7,rare misspelling (2 recipes),yes,approved with the plan
+shredded mozzarella cheese,mozzarella cheese,modifier,0.8,I8,preparation word only; listed together in 3 recipes,yes,"D68 (clear synonym): How it is cut, not what it is; 3 shared recipes use it twice"
+fresh mushroom,mushroom,modifier,0.8,I8,preparation word only; listed together in 4 recipes,yes,D68 (clear synonym): Bought fresh anyway; the dried form has its own name
+heavy whipping cream,heavy cream,synonym,0.9,I9,same fat level in the US; listed together in 8 recipes,yes,D68 (clear synonym): Same 36% cream in the US; the 8 shared recipes use it twice
+half n half,half and half,spelling,0.9,I9,informal spelling,yes,D68 (spelling variant): Informal spelling of the same product
+green chile pepper,green chile,synonym,0.9,I9,same chile,yes,D68 (clear synonym): Same chile; 'pepper' adds nothing
+barbeque sauce,barbecue sauce,spelling,0.9,I9,common spelling variant; listed together in 1 recipes,yes,D68 (spelling variant): Common spelling variant
+garbanzo bean,chickpea,synonym,0.9,I9,kb group,yes,D68 (clear synonym): Same kb synonym group
+semi sweet chocolate chip,semisweet chocolate chip,spelling,0.9,I4,automatic I4 merge held back: listed together in 3 recipes,yes,D68 (spelling variant): Spacing only
+powdered sugar,confectioners' sugar,synonym,0.9,I9,kb group,yes,D68 (clear synonym): Same kb synonym group
+crushed red pepper,red pepper flake,synonym,0.9,I9,same product; listed together in 1 recipes,yes,D68 (clear synonym): Same product: crushed red pepper flakes
+fresh jalapeno pepper,jalapeno pepper,modifier,0.8,I8,preparation word only; listed together in 3 recipes,yes,D68 (clear synonym): Jalapenos are fresh by default; pickled ones have their own name
+diced ham,ham,modifier,0.8,I8,preparation word only,yes,"D68 (clear synonym): How it is cut, not what it is"
+lemon peel,lemon zest,synonym,0.9,I9,grated peel is zest; listed together in 1 recipes,yes,D68 (clear synonym): Grated peel is zest; no candied-peel name in the data
+fresh cilantro leaf,fresh cilantro,synonym,0.9,I9,kb group; listed together in 3 recipes,yes,D68 (clear synonym): Same kb synonym group
+scallion,green onion,synonym,0.9,I9,kb group,yes,D68 (clear synonym): Same kb synonym group
+fresh tarragon,tarragon,modifier,0.8,I8,preparation word only; listed together in 1 recipes,no,"D68 (stay separate): Like basil: bare name often means dried, so keep 'fresh' (add to fresh-herbs.txt); dried tarragon is 171 recipes"
+cilantro leaf,cilantro,synonym,0.9,I9,kb group; listed together in 4 recipes,yes,D68 (clear synonym): Same kb synonym group
+semi sweet chocolate,semisweet chocolate,spelling,0.9,I4,automatic I4 merge held back: listed together in 3 recipes,yes,D68 (spelling variant): Spacing only
+sea-salt,sea salt,spelling,0.9,I3,automatic I3 merge held back: listed together in 7 recipes,yes,D68 (spelling variant): Hyphen only
+fresh bread crumb,bread crumb,modifier,0.8,I8,preparation word only,no,D68 (stay separate): Fresh crumbs and dry crumbs behave differently in a recipe
+shredded chicken,cooked chicken,modifier,0.8,I8,preparation word only,yes,D68 (unsure): Shredded chicken is cooked meat; 'cooked chicken' (212 recipes) fits better than raw 'chicken'
+fresh corn kernel,corn kernel,modifier,0.8,I8,preparation word only,yes,D68 (clear synonym): Bought fresh anyway; the dried form has its own name
+fresh mozzarella cheese,mozzarella cheese,modifier,0.8,I8,preparation word only,no,"D68 (stay separate): Fresh mozzarella is a soft cheese in brine, not low-moisture mozzarella"
+extra-virgin olive oil,extra virgin olive oil,spelling,0.9,I3,automatic I3 merge held back: listed together in 2 recipes,yes,D68 (spelling variant): Hyphen only; same kb group
+flat-leaf parsley,flat leaf parsley,spelling,0.9,I3,automatic I3 merge held back: listed together in 1 recipes,yes,D68 (spelling variant): Hyphen only
+pepper jack cheese,pepperjack cheese,spelling,0.9,I4,automatic I4 merge held back: listed together in 1 recipes,yes,D68 (spelling variant): Spacing only
+fresh corn,corn,modifier,0.8,I8,preparation word only,yes,D68 (clear synonym): Same vegetable; canned and frozen corn have their own names
+unsweetened shredded coconut,unsweetened coconut,modifier,0.8,I8,preparation word only; listed together in 1 recipes,yes,"D68 (clear synonym): How it is cut, not what it is"
+fresh bean sprout,bean sprout,modifier,0.8,I8,preparation word only,yes,D68 (clear synonym): Bought fresh anyway; the dried form has its own name
+kiwi fruit,kiwi,synonym,0.9,I9,same fruit,yes,D68 (clear synonym): Same fruit
+kiwis,kiwi,spelling,0.9,I6,automatic I6 merge held back: listed together in 1 recipes,yes,D68 (spelling variant): Plural only
+butter bean,lima bean,synonym,0.9,I9,often the same bean; listed together in some recipes; listed together in 7 recipes,no,"D68 (unsure): Same species, but listed together in 7 recipes, so cooks treat them as different sizes"
+fresh shiitake mushroom,shiitake mushroom,modifier,0.8,I8,preparation word only,yes,D68 (clear synonym): Bought fresh anyway; the dried form has its own name (dried shiitake: 25 recipes)
+fresh fig,fig,modifier,0.8,I8,preparation word only,yes,D68 (clear synonym): Bought fresh anyway; the dried form has its own name (dried fig: 48 recipes)
+fresh marjoram,marjoram,modifier,0.8,I8,preparation word only,no,"D68 (stay separate): Like basil: bare name often means dried, so keep 'fresh' (add to fresh-herbs.txt); dried marjoram is 216 recipes"
+prawn,shrimp,synonym,0.9,I9,kb group; UK and AU name; listed together in 1 recipes,yes,D68 (clear synonym): Same kb synonym group; UK and AU name
+low fat shredded mozzarella cheese,low fat mozzarella cheese,modifier,0.8,I8,preparation word only,yes,"D68 (clear synonym): How it is cut, not what it is"
+diced pimento,pimento,modifier,0.8,I8,preparation word only,yes,"D68 (clear synonym): How it is cut, not what it is"
+chili flake,red pepper flake,synonym,0.9,I9,same product,yes,D68 (clear synonym): Same product
+lemon rind,lemon zest,synonym,0.9,I9,grated rind is zest,yes,D68 (clear synonym): Grated rind is zest
+sweetened shredded coconut,sweetened coconut,modifier,0.8,I8,preparation word only,yes,"D68 (clear synonym): How it is cut, not what it is"
+tomato ketchup,ketchup,synonym,0.9,I9,same product,yes,D68 (clear synonym): Same product
+fresh pea,pea,modifier,0.8,I8,preparation word only,yes,D68 (clear synonym): Same vegetable
+process american cheese,processed american cheese,spelling,0.9,I9,missing letter,yes,D68 (spelling variant): Missing letter
+icing sugar,confectioners' sugar,synonym,0.9,I9,kb group; UK name,yes,D68 (clear synonym): Same kb synonym group; UK name
+fresh herb,herb,modifier,0.8,I8,preparation word only,no,D68 (stay separate): Bare 'herb' is often dried mixed herbs; same rule as basil
+fresh jalapeno,jalapeno,modifier,0.8,I8,preparation word only,yes,D68 (clear synonym): Jalapenos are fresh by default
+fresh mozzarella,mozzarella,modifier,0.8,I8,preparation word only,no,D68 (stay separate): Fresh mozzarella is a different style of cheese
+spring onion,green onion,synonym,0.9,I9,kb group; UK and AU name,yes,D68 (clear synonym): Same kb synonym group; UK and AU name
+chevre,goat cheese,spelling,0.9,I7,edit distance 2,yes,"D68 (clear synonym): Chevre is goat cheese; map to 'goat cheese' (229 recipes), not plain cheese"
+chevre,cherry,spelling,0.9,I7,edit distance 2,no,D68 (stay separate): Names only look alike
+chevre,chive,spelling,0.9,I7,edit distance 2; listed together in 1 recipes,no,D68 (stay separate): Names only look alike
+fresh tarragon leaf,tarragon leaf,modifier,0.8,I8,preparation word only,no,"D68 (stay separate): Like basil: bare name often means dried, so keep 'fresh' (add to fresh-herbs.txt)"
+spaghettini,spaghetti,spelling,0.9,I7,edit distance 2,no,D68 (stay separate): Thinner pasta; related but a different product
+fresh fruit,fruit,modifier,0.8,I8,preparation word only; listed together in 1 recipes,yes,D68 (clear synonym): Same thing
+fresh pasta,pasta,modifier,0.8,I8,preparation word only,no,D68 (stay separate): Fresh egg pasta cooks differently from dried pasta
+peeled tomato,tomato,modifier,0.8,I8,preparation word only,no,"D68 (unsure): In US recipes 'peeled tomatoes' usually means canned whole peeled tomatoes, not fresh"
+fresh coriander,cilantro,synonym,0.9,I9,leaf of the coriander plant; used as fresh herb,yes,D68 (clear synonym): Fresh coriander leaf is cilantro; already in the SYNONYM_GROUPS cilantro group
+85% lean ground beef,lean ground beef,modifier,0.8,I9,percentage fat level,yes,D68 (clear synonym): Fat percentage is a grade of lean ground beef
+aubergine,eggplant,synonym,0.9,I9,kb group; UK name,yes,D68 (clear synonym): Same kb synonym group; UK name
+diced pimiento,pimiento,modifier,0.8,I8,preparation word only,yes,"D68 (clear synonym): How it is cut, not what it is"
+bleu cheese,blue cheese,spelling,0.9,I7,edit distance 1,yes,D68 (spelling variant): French spelling
+chees,cheese,spelling,0.9,I7,edit distance 1,no,D68 (stay separate): 'chees' is the end of 'lychees' (5 of 6 recipes); see the unclear row
+soya sauce,soy sauce,spelling,0.9,I9,UK spelling,yes,D68 (spelling variant): UK spelling
+shredded pork,pulled pork,modifier,0.8,I8,preparation word only,yes,D68 (unsure): Shredded pork is cooked pulled pork; 'pulled pork' (11 recipes) fits better than raw 'pork'
+bleu cheese crumble,blue cheese crumble,spelling,0.9,I7,edit distance 1,yes,D68 (spelling variant): French spelling
+catsup,ketchup,synonym,0.9,I9,US spelling variant,yes,D68 (spelling variant): US spelling variant
+caulifloweret,cauliflower floret,spelling,0.9,I7,edit distance 2,yes,D68 (spelling variant): 'Cauliflowerets' are florets; map to 'cauliflower floret' (78 recipes)
+fettucine,fettuccine,spelling,0.9,I7,edit distance 1,yes,D68 (spelling variant): Misspelling
+93% lean ground turkey meat,lean ground turkey,modifier,0.8,I9,percentage fat level,yes,D68 (clear synonym): Fat percentage is a grade of lean ground turkey
+bailey',barley,spelling,0.9,I7,edit distance 2,no,"D68 (stay separate): 'bailey'' comes from walleye recipes, not barley"
+fettuccini,fettuccine,spelling,0.9,I7,edit distance 1,yes,D68 (spelling variant): Misspelling
+fresh bay leaf,bay leaf,modifier,0.8,I8,preparation word only,no,D68 (stay separate): Bay leaves are normally dried; fresh ones are much stronger
+red chili flake,red pepper flake,synonym,0.9,I9,same product,yes,D68 (clear synonym): Same product
+shredded mozzarella,mozzarella,modifier,0.8,I8,preparation word only,yes,"D68 (clear synonym): How it is cut, not what it is"
+90% lean ground beef,lean ground beef,modifier,0.8,I9,percentage fat level,yes,D68 (clear synonym): Fat percentage is a grade of lean ground beef
+cheese),cheese,spelling,0.9,I7,edit distance 1,yes,D68 (spelling variant): Stray bracket from parsing
+fresh nutmeg,nutmeg,modifier,0.8,I8,preparation word only,yes,D68 (clear synonym): Freshly grated whole nutmeg is nutmeg
+fresh ricotta cheese,ricotta cheese,modifier,0.8,I8,preparation word only,yes,D68 (clear synonym): Ricotta is a fresh cheese anyway
+garbanzo,chickpea,synonym,0.9,I9,kb group,yes,D68 (clear synonym): Same kb synonym group
+red food colouring,red food coloring,spelling,0.9,I7,edit distance 1,yes,D68 (spelling variant): UK spelling
+rocket,arugula,synonym,0.9,I9,UK name,yes,D68 (clear synonym): UK name
+sazon,salmon,spelling,0.9,I7,edit distance 2,no,D68 (stay separate): Sazon is a seasoning blend
+sazon,season,spelling,0.9,I7,edit distance 2,no,D68 (stay separate): Sazon is a seasoning blend
+0% fat greek yogurt,nonfat greek yogurt,modifier,0.8,I9,percentage fat level,yes,D68 (clear synonym): 0% fat is nonfat
+bleu cheese dressing,blue cheese dressing,spelling,0.9,I7,edit distance 1,yes,D68 (spelling variant): French spelling
+courgette,zucchini,synonym,0.9,I9,kb group; UK name,yes,D68 (clear synonym): Same kb synonym group; UK name
+food colouring,food coloring,spelling,0.9,I7,edit distance 1,yes,D68 (spelling variant): UK spelling
+fresh horseradish,horseradish,modifier,0.8,I8,preparation word only,no,D68 (stay separate): Bare 'horseradish' usually means the prepared jar
+hard boiled egg,hard-boiled egg,spelling,0.9,I3,automatic I3 merge held back: listed together in 1 recipes,yes,D68 (spelling variant): Hyphen only
+linguica,linguine,spelling,0.9,I7,edit distance 2,no,D68 (stay separate): Linguica is a Portuguese sausage
+linguica,linguini,spelling,0.9,I7,edit distance 2,no,D68 (stay separate): Linguica is a Portuguese sausage
+alo drink,,spelling,0.5,review,broken or unclear name; fill in what it means,no,D68 (stay separate): Unclear: used in drinks and a risotto; keep as it is
+chees,lychee,spelling,0.5,review,broken or unclear name; fill in what it means,yes,"D68 (unsure): 5 of 6 recipes are lychee recipes, but recipe 58691 means kimchee"
+bailey',walleye,spelling,0.5,review,broken or unclear name; fill in what it means,yes,D68 (spelling variant): All 3 recipes are walleye recipes
+ange,tangelo,spelling,0.5,review,broken or unclear name; fill in what it means,yes,D68 (spelling variant): Both recipes use tangelos
+basel,,spelling,0.5,review,broken or unclear name; fill in what it means,no,D68 (stay separate): Unclear: a bass recipe and an ice cream; neither basil nor bagel fits
+parley,,spelling,0.5,review,broken or unclear name; fill in what it means,no,D68 (stay separate): Unclear: two punch recipes; not parsley or barley
+marg,margarita mix,spelling,0.5,review,broken or unclear name; fill in what it means,yes,D68 (unsure): One margarita Jell-O recipe; probably margarita mix
+peach,pecan,spelling,0.5,I7,edit distance 2; listed together in 25 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 25 recipes
+white rice,white wine,spelling,0.5,I7,edit distance 2; listed together in 6 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 6 recipes
+hot sauce,soy sauce,spelling,0.5,I7,edit distance 2; listed together in 23 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 23 recipes
+caper,water,spelling,0.5,I7,edit distance 2; listed together in 26 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 26 recipes
+cream,bread,spelling,0.5,I7,edit distance 2; listed together in 4 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 4 recipes
+graham cracker crust,graham cracker crumb,spelling,0.5,I7,edit distance 2; listed together in 2 recipes,no,D68 (stay separate): Ready crust versus crumbs
+coconut oil,coconut milk,spelling,0.5,I7,edit distance 2; listed together in 16 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 16 recipes
+salmon,almond,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+white pepper,chile pepper,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different spices
+dried onion,red onion,spelling,0.5,I7,edit distance 2; listed together in 1 recipes,no,D68 (stay separate): Opposite versions of the product
+barbecue sauce,barbeque sauce,spelling,0.5,I7,edit distance 1; listed together in 1 recipes,no,D68 (stay separate): Wrong direction; the reverse row merges them
+cherry,sherry,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Different foods; the names only look alike
+pesto,pasta,spelling,0.5,I7,edit distance 2; listed together in 6 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 6 recipes
+cereal,cream,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+chickpea,chicken,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+slaw dressing,salad dressing,spelling,0.5,I7,edit distance 2; listed together in 2 recipes,no,D68 (stay separate): Coleslaw dressing is a specific dressing
+beef steak,beef stock,spelling,0.5,I7,edit distance 2; listed together in 5 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 5 recipes
+new potato,red potato,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different potatoes
+berry,cherry,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+berry,sherry,spelling,0.5,I7,edit distance 2; listed together in 1 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 1 recipes
+crispy rice cereal,crisp rice cereal,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): Same cereal
+celery stalk,celery salt,spelling,0.5,I7,edit distance 2; listed together in 2 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 2 recipes
+brie cheese,blue cheese,spelling,0.5,I7,edit distance 2; listed together in 1 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 1 recipes
+chive,olive,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+chili,chile,spelling,0.5,I7,edit distance 1; listed together in 1 recipes,no,D68 (stay separate): Bare 'chili' often means the dish (canned chili)
+chili,chive,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+white bean,white bread,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+green pea,green bean,spelling,0.5,I7,edit distance 2; listed together in 4 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 4 recipes
+ground sage,ground mace,spelling,0.5,I7,edit distance 2; listed together in 2 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 2 recipes
+barley,parsley,spelling,0.5,I7,edit distance 2; listed together in 2 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 2 recipes
+scallop,scallion,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+rice flour,rye flour,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+cremini mushroom,crimini mushroom,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): Two spellings of one mushroom
+tart shell,taco shell,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+unsweetened coconut,sweetened coconut,spelling,0.5,I7,edit distance 2; listed together in 2 recipes,no,D68 (stay separate): Opposite versions of the product
+nilla wafer,vanilla wafer,spelling,0.5,I7,edit distance 2,yes,D68 (clear synonym): Nilla is the brand name for vanilla wafers
+spiced rum,spice rub,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+half and half,half n half,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Wrong direction; the reverse row merges them
+sour milk,soy milk,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+matzo,mango,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+peanut butter cup,peanut butter chip,spelling,0.5,I7,edit distance 2; listed together in 2 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 2 recipes
+chili garlic sauce,chile garlic sauce,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): chili/chile spelling of the same chile
+gravy,grape,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+pesto sauce,pasta sauce,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+corn flake cereal,cornflakes cereal,spelling,0.5,I7,edit distance 2,yes,D68 (spelling variant): Same cereal
+elk sausage,bulk sausage,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+wine vinegar,rice vinegar,spelling,0.5,I7,edit distance 2; listed together in 1 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 1 recipes
+wine vinegar,white vinegar,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+bagel,basil,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+unpopped popcorn,popped popcorn,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Opposite versions of the product
+vegetable mix,vegetable oil,spelling,0.5,I7,edit distance 2; listed together in 4 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 4 recipes
+boned,honey,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+liver,olive,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+maple,apple,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+smoked ham,cooked ham,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+pectin,pecan,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+tamarind,tamari,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Fruit paste versus soy sauce
+fava bean,navy bean,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+file powder,chile powder,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): File powder is ground sassafras
+file powder,milk powder,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): File powder is ground sassafras
+fish stock,fish stick,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Different foods; the names only look alike
+pork link,pork loin,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+unsalted peanut,salted peanut,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Opposite versions of the product
+chili paste,chile paste,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): chili/chile spelling of the same chile
+chocolate mint,chocolate milk,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+salad mix,salad oil,spelling,0.5,I7,edit distance 2; listed together in 1 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 1 recipes
+dried lentil,red lentil,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Opposite versions of the product
+french dressing,ranch dressing,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+lobster,oyster,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+sweetened shredded coconut,unsweetened shredded coconut,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Opposite versions of the product
+wax bean,yam bean,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+pot roast,pork roast,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Pot roast is a beef cut
+stock,steak,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+beef base,beef bone,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+chili pepper,chile pepper,spelling,0.5,I7,edit distance 1; listed together in 2 recipes,yes,D68 (spelling variant): chili/chile spelling of the same chile; 2 shared recipes use two kinds
+rice milk,rice mix,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+thai chili,thai chile,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): chili/chile spelling of the same chile
+chipotle pepper in adobo,chipotle peppers in adobo,spelling,0.5,I7,edit distance 1; listed together in 6 recipes,yes,D68 (spelling variant): Plural only
+ground ham,ground lamb,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+guava,gravy,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+plain lowfat yogurt,plain nonfat yogurt,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different fat levels
+toast,yeast,spelling,0.5,I7,edit distance 2; listed together in 1 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 1 recipes
+whisky,whiskey,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): Scotch spelling of the same spirit
+crawfish,catfish,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+farro,carrot,spelling,0.5,I7,edit distance 2; listed together in 3 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 3 recipes
+anchovy filet,anchovy fillet,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): Two spellings of fillet
+butter flavored shortening,butter flavor shortening,spelling,0.5,I7,edit distance 2,yes,D68 (spelling variant): Same product
+clove,chive,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+clove,olive,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+bacon fat,bacon bit,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+black tea,black bean,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+buttery spread,butter spread,spelling,0.5,I7,edit distance 1,no,"D68 (unsure): Both are margarine-style spreads, but one may contain butter"
+crepe,cream,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+crepe,grape,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+dried apple,red apple,spelling,0.5,I7,edit distance 2; listed together in 1 recipes,no,D68 (stay separate): Opposite versions of the product
+sunflower oil,safflower oil,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+sorbet,sherbet,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Sherbet has dairy; sorbet does not
+red beet,red bean,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+roast chicken,roasted chicken,spelling,0.5,I7,edit distance 2; listed together in 1 recipes,yes,D68 (spelling variant): Same thing
+spice,juice,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+strawberry jelly,strawberry jell-o,spelling,0.5,I7,edit distance 2; listed together in 1 recipes,no,D68 (stay separate): Jam-like jelly versus gelatin dessert
+sumac,sugar,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+beef frank,beef shank,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+brine,prune,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+chipotle chilies in adobo,chipotle chile in adobo,spelling,0.5,I7,edit distance 2,yes,D68 (spelling variant): Plural only
+macaroni and cheese,macaroni n cheese,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Wrong direction; Step 3 adds 'macaroni n cheese -> macaroni and cheese'
+marshmallow cream,marshmallow creme,spelling,0.5,I7,edit distance 2,yes,D68 (spelling variant): Same product
+panko,mango,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+chipotle chiles in adobo,chipotle chile in adobo,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): Plural only
+chipotle chiles in adobo,chipotle chilies in adobo,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Covered by the row to 'chipotle chile in adobo'
+greek olive,green olive,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Different olives
+soy oil,soy milk,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+chile oil,chili oil,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): chili/chile spelling of the same chile
+lager,bagel,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+lager,caper,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+lager,liver,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+lager,water,spelling,0.5,I7,edit distance 2; listed together in 2 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 2 recipes
+quince,juice,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+quince,quinoa,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+taco cheese,jack cheese,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+taco cheese,nacho cheese,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+diced pimiento,diced pimento,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Covered by 'diced pimiento -> pimiento -> pimento'
+melon,lemon,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+penne,fennel,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+penne,prune,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+salmon filet,salmon fillet,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): Two spellings of fillet
+snap pea,snow pea,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different pea pods
+sweetened coconut flake,unsweetened coconut flake,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Opposite versions of the product
+bleached flour,unbleached flour,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Opposite versions of the product
+lasagne noodle,lasagna noodle,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): UK spelling
+layer,caper,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+layer,lager,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Different foods; the names only look alike
+layer,liver,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+layer,water,spelling,0.5,I7,edit distance 2; listed together in 2 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 2 recipes
+portabella mushroom,portobello mushroom,spelling,0.5,I7,edit distance 2,yes,D68 (spelling variant): Two spellings of one mushroom
+canned chicken,canned chickpea,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+dutch process cocoa,dutch processed cocoa,spelling,0.5,I7,edit distance 2,yes,D68 (spelling variant): Same cocoa
+pimiento,pimento,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): Two spellings of one pepper
+portabella mushroom cap,portobello mushroom cap,spelling,0.5,I7,edit distance 2,yes,D68 (spelling variant): Two spellings of one mushroom
+romano,romaine,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+romano,tomato,spelling,0.5,I7,edit distance 2; listed together in 1 recipes,no,D68 (stay separate): Different foods that look alike; listed together in 1 recipes
+rose wine,rice wine,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+sprout,trout,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+white peppercorn,whole peppercorn,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+almond oil,almond milk,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+beef fillet,beef filet,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): Two spellings of fillet
+celery stick,celery stalk,spelling,0.5,I7,edit distance 2,yes,D68 (clear synonym): Same thing
+ear corn,ears corn,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): Plural only (ears of corn)
+green tea,green bean,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+green tea,green pea,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Different foods; the names only look alike
+ground chipotle chili pepper,ground chipotle chile pepper,spelling,0.5,I7,edit distance 1; listed together in 1 recipes,yes,D68 (spelling variant): chili/chile spelling of the same chile
+lamb bone,ham bone,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+linguini,linguine,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): Two spellings
+mexican cheese,american cheese,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+pear nectar,peach nectar,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+pork skin,pork loin,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+pork stock,pork hock,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+red chili pepper,red chile pepper,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): chili/chile spelling of the same chile
+shark,chard,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+slaw mix,salad mix,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Coleslaw cabbage versus salad greens
+snapper,snap pea,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+spice mix,rice mix,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+thai chili pepper,thai chile pepper,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): chili/chile spelling of the same chile
+ancho chili powder,ancho chile powder,spelling,0.5,I7,edit distance 1,yes,"D68 (spelling variant): chili/chile spelling of the same chile; pure ancho, not a chili powder blend"
+campari,tamari,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+dried chile,dried chive,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Different foods
+dried chile,red chile,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Dried versus fresh chile
+fettuccini,fettucine,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Covered by the row to 'fettuccine'
+flat bread,flat bean,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+ground meat,ground veal,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+merlot,melon,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+mini chocolate chip,milk chocolate chip,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+pork rind,pork link,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+pork rind,pork rib,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+puff pastry sheet,puff pastry shell,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Sheets versus ready shells
+ramekin,ramen,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+serrano chili,serrano chile,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): chili/chile spelling of the same chile
+stir fry mix,stir fry oil,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+unseasoned bread crumb,seasoned bread crumb,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Opposite versions of the product
+90% lean ground beef,85% lean ground beef,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different fat levels; both go to lean ground beef instead
+bacon salt,bacon fat,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+basel,bagel,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Different foods; the names only look alike
+basel,basil,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Different foods; the names only look alike
+cacao powder,cocoa powder,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Raw cacao versus roasted cocoa
+cheese),chees,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+chicken bone,chicken base,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+cob corn,cobs corn,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): Plural only
+cookie crust,cookie crumb,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Ready crust versus crumbs
+craisin,dried cranberry,spelling,0.5,I7,edit distance 1,yes,"D68 (unsure): Craisins are sweetened dried cranberries, not raisins; one of 2 recipes is a sausage"
+crisped rice cereal,crisp rice cereal,spelling,0.5,I7,edit distance 2,yes,D68 (spelling variant): Same cereal
+crisped rice cereal,crispy rice cereal,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Covered by the row to 'crisp rice cereal'
+dried kidney bean,red kidney bean,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Opposite versions of the product
+fried onion,dried onion,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Opposite versions of the product
+fried onion,red onion,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+half and half cream,half and half,spelling,0.5,I7,edit distance 2,yes,D68 (clear synonym): It is half and half; Step 3 also adds 'half n half cream -> half and half'
+italian bean,italian bread,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+lasagne pasta,lasagna pasta,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): UK spelling
+mexican cream,mexican crema,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): Missing letter
+parley,barley,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Different foods; the names only look alike
+parley,parsley,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Different foods; the names only look alike
+pearled barley,pearl barley,spelling,0.5,I7,edit distance 2,yes,D68 (spelling variant): Same barley
+pork n bean,pork and bean,spelling,0.5,I7,edit distance 2,yes,D68 (spelling variant): Informal spelling
+pork rub,pork rib,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Different foods; the names only look alike
+quark,shark,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+sazon,bacon,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+serrano chili pepper,serrano chile pepper,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): chili/chile spelling of the same chile
+stout,sprout,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+stout,stock,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+stout,trout,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+unseasoned rice vinegar,seasoned rice vinegar,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Opposite versions of the product
+anaheim chili,anaheim chile,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): chili/chile spelling of the same chile
+ancho chili pepper,ancho chile pepper,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): chili/chile spelling of the same chile
+aniseed,anise seed,spelling,0.5,I7,edit distance 2,yes,D68 (clear synonym): Aniseed is anise seed (72 recipes); star anise stays separate
+black eye pea,black eyed pea,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): Missing letter
+buffalo wings sauce,buffalo wing sauce,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): Plural only
+canned bean,canned beet,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+canned bean,canned pea,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+canned fruit,candied fruit,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+cannelini bean,cannellini bean,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): Missing letter
+caster sugar,castor sugar,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Wrong direction; caster is standard and in the kb sugar group. Step 3 adds 'castor sugar -> caster sugar'
+chicken fat,chicken meat,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+chicken fat,chicken part,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+chile flake,chili flake,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): chili/chile spelling of the same chile; ends at red pepper flake
+cream corn,creamed corn,spelling,0.5,I7,edit distance 2,yes,D68 (spelling variant): Same product
+dried chili flake,red chili flake,spelling,0.5,I7,edit distance 2,yes,D68 (clear synonym): Same product; ends at red pepper flake
+dry milk,dairy milk,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Milk powder versus liquid milk
+dry milk,soy milk,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Milk powder versus soy milk
+dutch processed cocoa powder,dutch process cocoa powder,spelling,0.5,I7,edit distance 2,yes,D68 (spelling variant): Same cocoa
+farmer cheese,farmers cheese,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): Same cheese
+frito,fruit,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+frito,grits,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+frito,sofrito,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+gelatine,gelatin,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): UK spelling
+golden potato,gold potato,spelling,0.5,I7,edit distance 2,yes,D68 (spelling variant): Same potato
+green chili pepper,green chile pepper,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): chili/chile spelling of the same chile; ends at green chile
+hershey's cocoa,hershey cocoa,spelling,0.5,I7,edit distance 2,yes,D68 (spelling variant): Same product
+liquor,liqueur,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Spirit versus sweet liqueur
+mocha,cocoa,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+orange flavored gelatin,orange flavor gelatin,spelling,0.5,I7,edit distance 2,yes,D68 (spelling variant): Same product
+ounce,juice,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+ounce,quince,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+portabello mushroom,portabella mushroom,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Covered by the row to 'portobello mushroom'
+portabello mushroom,portobello mushroom,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): Misspelling
+soft cheese,goat cheese,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+soft cheese,soy cheese,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+spelt,shell,spelling,0.5,I7,edit distance 2,no,D68 (stay separate): Different foods; the names only look alike
+sweet chilli sauce,sweet chili sauce,spelling,0.5,I7,edit distance 1,yes,D68 (spelling variant): UK spelling
+thai chilli,thai chile,spelling,0.5,I7,edit distance 2,yes,D68 (spelling variant): chili/chile spelling of the same chile
+thai chilli,thai chili,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Covered by the row to 'thai chile'
+toffee,coffee,spelling,0.5,I7,edit distance 1,no,D68 (stay separate): Different foods; the names only look alike
+half n half cream,half and half,spelling,0.9,review,informal spelling; reverse of a review row,yes,D68 (clear synonym): half and half cream is half and half
+macaroni n cheese,macaroni and cheese,spelling,0.9,review,informal spelling; reverse of a review row,yes,D68 (spelling variant): informal spelling
+castor sugar,caster sugar,spelling,0.9,review,edit distance 1; reverse of a review row,yes,D68 (spelling variant): caster is the standard spelling and is in the kb sugar group
+semi-sweet chocolate,semisweet chocolate,spelling,0.9,I4,automatic I4 merge held back: listed together in 2 recipes,yes,"D68 (spelling variant): hyphen and spacing only, like 'semi sweet chocolate'"
+kiwifruit,kiwi,synonym,0.9,I9,same fruit,yes,"D68 (clear synonym): same fruit, like 'kiwi fruit'"
+chicken,chickpea,spelling,0.5,I7,edit distance 2; listed together in 2 recipes,no,D68 (stay separate): different foods; the names only look alike
+chili-garlic sauce,chile garlic sauce,spelling,0.5,I7,edit distance 2,yes,D68 (spelling variant): chili/chile spelling of the same sauce
