@@ -21,7 +21,7 @@ You do not install Python yourself: on the first run, `uv` downloads Python 3.12
 
 ### Where to run it
 
-Open PowerShell (the Terminal panel in your editor, or a PowerShell window) and go to the **repo root**, the folder that holds `package.json`. Running from `data-cleaning/` or `web/` does not find the commands.
+Open PowerShell (the Terminal panel in your editor, or a PowerShell window) and go to the **repo root**, the folder that holds `package.json`. The commands also work from `data-cleaning/`, because npm looks for `package.json` in the parent folders, but not from `web/`, which has its own `package.json` without them.
 
 ```powershell
 cd D:\Projects\recommender-system
