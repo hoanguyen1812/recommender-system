@@ -318,3 +318,4 @@ Each entry records the decision, the alternatives considered and why this one wa
 - **Alternatives:** one file per step (moves most of the code and every test import); all code in one 4,300-line file.
 - **Why:** the student presents the pipeline in class; one command and one file that reads like the steps are easier to show than six commands and 22 files. The detail stays one click away.
 - **Outcome:** on the real CSV, the new code writes byte-identical clean files, manifest, cleaning report and review lists, except the spelling suggestions for rare words: pyspellchecker picks among equally likely corrections in a different order on every run, with the old code too.
+- **Update 2026-12-14:** fixed. `best_correction` in `spelling.py` takes the most common suggestion and breaks ties alphabetically, so `spelling.review.csv` is the same on every run (`test_spelling.py` checks three hash seeds).

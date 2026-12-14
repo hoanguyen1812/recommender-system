@@ -106,7 +106,7 @@ The small helpers at the bottom of the file each do one thing:
 |---|---|---|---|
 | pydantic 2.14.4 | 1 | `RawRecipe` (`models.py`), `read_source` (`parse.py`) | Checks every row and turns text into numbers. A bad value, such as a negative calorie count or a rating outside 1–5, rejects the row with its line number. |
 | inflect 7.6.0 | 3 | `singular_name` (`ingredient_rules.py`), used by `merge_plurals` | Turns plurals into singulars so they merge (`kiwis` → `kiwi`, rule I6). Words on the uncountable list (`molasses`, `hummus`) are skipped, because inflect would break them. |
-| pyspellchecker 0.9.1 | 6 | `SpellingCheck.unknown_words` (`spelling.py`), `CandidateFinder.similarity_suggestion` (`candidates.py`) | Finds words that are not in its English word list (food words, brands and ingredient names are added to the list first) and suggests a fix for rare ones (`cinamon` → `cinnamon`). It only flags; nothing changes until you approve it in the review list. |
+| pyspellchecker 0.9.1 | 6 | `SpellingCheck.unknown_words`, `best_correction` (`spelling.py`), `CandidateFinder.similarity_suggestion` (`candidates.py`) | Finds words that are not in its English word list (food words, brands and ingredient names are added to the list first) and suggests a fix for rare ones (`cinamon` → `cinnamon`). It only flags; nothing changes until you approve it in the review list. `best_correction` picks the most common suggestion and breaks ties alphabetically, so the list is the same on every run; the library's own `correction` breaks ties in a random order. |
 | rapidfuzz 3.14.7 | 6 | `CandidateFinder.from_similar_spelling` (`candidates.py`) | Finds ingredient names that differ by at most 2 typing edits (`parsely` / `parsley`) and sends them to review. |
 
 All four are pinned in `pyproject.toml` and `uv.lock`.
@@ -197,6 +197,7 @@ Rule files are committed, so every answer is visible in the git history.
 | `test_rules_files.py` | The rule files are valid and agree with each other |
 | `test_duplicates.py` | D1–D3 and the number flags |
 | `test_parse.py` | Bad rows are listed with their line and reason |
+| `test_spelling.py` | Spelling suggestions break ties alphabetically and are the same in every run, even with a different hash seed |
 | `test_review.py` | Answers survive a rebuild and `--apply` turns them into merges |
 | `test_artefact.py` | The output matches `tests/fixtures/`, which the import tests read |
 | `test_clean_files.py` | The import refuses a missing manifest, another CSV, changed rules, a hand-edited file and unknown fields |

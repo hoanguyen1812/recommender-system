@@ -1,3 +1,4 @@
+import unicodedata
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
@@ -28,6 +29,23 @@ class UnknownWord:
 
 def is_checked_word(word: str) -> bool:
     return not (len(word) > 1 and word.isupper())
+
+
+def without_accents(word: str) -> str:
+    decomposed = unicodedata.normalize("NFKD", word)
+    return "".join(letter for letter in decomposed if not unicodedata.combining(letter))
+
+
+def best_correction(suggester: SpellChecker, word: str) -> str:
+    # SpellChecker.correction breaks ties in set order, which changes on every run.
+    candidates = suggester.candidates(word)
+    if not candidates:
+        return ""
+    same_letters = [
+        candidate for candidate in candidates if without_accents(candidate) == without_accents(word)
+    ]
+    choices = same_letters or candidates
+    return min(choices, key=lambda candidate: (-suggester[candidate], candidate))
 
 
 class SpellingCheck:
@@ -62,7 +80,7 @@ class SpellingCheck:
             use = self.uses[word]
             suggestion = ""
             if use.count <= RARE_WORD_LIMIT:
-                suggestion = self.suggester.correction(word) or ""
+                suggestion = best_correction(self.suggester, word)
             words.append(
                 UnknownWord(word, use.count, sorted(use.fields), use.recipe_ids, suggestion)
             )
