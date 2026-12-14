@@ -45,23 +45,23 @@ flowchart LR
   repos --> sqlite[("SQLite data/app.db<br/>58,424 recipes; app reads the 728-recipe preview sample<br/>saved data, interaction log, knowledge base")]
   bff -->|"/api/me/*"| userstore["SqliteUserDataStore<br/>web/src/lib/server/user-data/"]
   userstore --> sqlite
-  csv[["Requirements/all_recipe.csv"]] -->|"npm run data:clean (Python)"| clean[["data/clean/<br/>recipes.clean.jsonl"]]
-  clean -->|"npm run db:import (Python)"| sqlite
+  csv[["Requirements/all_recipe.csv"]] -->|"npm run data:rebuild (Python): clean"| clean[["data/clean/<br/>recipes.clean.jsonl"]]
+  clean -->|"npm run data:rebuild (Python): back up and import"| sqlite
   bff -.->|"Phase 2"| api["Recommendation service<br/>FastAPI + SQLite"]
 ```
 
 - `web/`: Next.js 16 (App Router, TypeScript strict), Tailwind v4, shadcn/ui, Recharts. The browser only talks to `/api/*` on the same origin. All visible text lives in `web/src/content/`.
 - `web/src/lib/user-data/`: the `UserDataStore` interface for saved searches and plans per role, and `ApiUserDataStore`, which calls `/api/me/*`. `web/src/lib/server/user-data/`: `SqliteUserDataStore`, which keeps them in SQLite with an interaction log.
-- `data-cleaning/`: all data tools, in Python: cleaning, backup, import and the golden diff, with the rule files in `data-cleaning/rules/`; see [`data-cleaning/README.md`](data-cleaning/README.md).
+- `data-cleaning/`: all data tools, in Python: cleaning, backup and import in one command (`npm run data:rebuild`, steps in `clean_and_import.py`), plus the review loop and the golden diff, with the rule files in `data-cleaning/rules/`; see [`data-cleaning/README.md`](data-cleaning/README.md).
 - `web/src/lib/server/data/`: the Drizzle schema and the repositories that read the data set from SQLite (server-only; no SQL in routes or components). The `dataset_*` tables are defined here and created by the migrations in `web/drizzle/dataset/`, which the Python import runs.
 - `web/src/lib/server/preview/`: the preview engine. It follows the API contract in `web/src/lib/api/openapi.json` and gives the same reasons and change suggestions as the full service, so Phase 2 can swap it out without touching the pages.
 
 ## Data in SQLite
 
-Two steps, both in Python (`data-cleaning/`, D60 and D67; [`docs/DATA_CLEANING_PLAN.md`](docs/DATA_CLEANING_PLAN.md)):
+One command, `npm run data:rebuild`, runs the whole pipeline in Python (`data-cleaning/`, D60, D67 and D69; [`docs/DATA_CLEANING_PLAN.md`](docs/DATA_CLEANING_PLAN.md)). Its eight steps are in one file, [`data-cleaning/src/recipe_cleaning/clean_and_import.py`](data-cleaning/src/recipe_cleaning/clean_and_import.py), and fall into two parts:
 
-1. `npm run data:clean` (Python) reads the CSV and the rule files in `data-cleaning/rules/`, cleans the text, gives every ingredient one canonical name, marks duplicate recipes and flags doubtful values. It writes `data/clean/` (the cleaned recipes, the ingredient names and a manifest with SHA-256 fingerprints), `data/cleaning-report.json` and the review lists in `data/review/`. It never touches the database. Rejected rows are listed with their line numbers and reasons; today there are none.
-2. `npm run db:import` backs up `data/app.db` to `data/backups/`, reads the cleaned files back with the same pydantic models, and writes everything in one transaction. It refuses to run if the cleaned files were made from another CSV or other rules, or were edited by hand (SHA-256 checks). A failed import leaves the previous data in place, and the import stops if it would change any `app_*` or `kb_*` table or orphan a saved recipe. The dish type is derived from the name here, and names are ranked with the Unicode Collation Algorithm, the same order as the app's `localeCompare`.
+1. **Clean (steps 1–7)** reads the CSV and the rule files in `data-cleaning/rules/`, cleans the text, gives every ingredient one canonical name, marks duplicate recipes and flags doubtful values. It writes `data/clean/` (the cleaned recipes, the ingredient names and a manifest with SHA-256 fingerprints), `data/cleaning-report.json` and the review lists in `data/review/`. It never touches the database. Rejected rows are listed with their line numbers and reasons; today there are none.
+2. **Back up and import (step 8)** backs up `data/app.db` to `data/backups/`, reads the cleaned files back with the same pydantic models, and writes everything in one transaction. It refuses to run if the cleaned files were made from another CSV or other rules, or were edited by hand (SHA-256 checks). A failed import leaves the previous data in place, and the import stops if it would change any `app_*` or `kb_*` table or orphan a saved recipe. The dish type is derived from the name here, and names are ranked with the Unicode Collation Algorithm, the same order as the app's `localeCompare`.
 
 Lossy cleaning keeps the raw value next to the clean one, and every raw ingredient entry is kept in `dataset_recipe_ingredient_sources`.
 
@@ -141,7 +141,7 @@ Rows after a fresh `data:rebuild` (cleaning 1.0.0, with the review answers of 20
 | `dataset_recipe_quality_flags` | 5,866 |
 | `dataset_preview_sample` | 728 |
 
-Every dataset table starts with `dataset_`; the other tables never do, so `db:import` never touches them. The full schema, column mapping and checks are in [`docs/CSV_TO_SQLITE_PLAN.md`](docs/CSV_TO_SQLITE_PLAN.md).
+Every dataset table starts with `dataset_`; the other tables never do, so the import never touches them. The full schema, column mapping and checks are in [`docs/CSV_TO_SQLITE_PLAN.md`](docs/CSV_TO_SQLITE_PLAN.md).
 
 ## Saved data, interaction log and knowledge base
 

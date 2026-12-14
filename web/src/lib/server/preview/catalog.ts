@@ -11,7 +11,7 @@ const HIGHEST_RATING = 5;
 export const DEFAULT_PORTION_GRAMS = 300;
 export const MEAL_CATEGORIES = ["Main", "Soup & Stew", "Salad"];
 export const DATA_NOT_LOADED_MESSAGE =
-  "The recipe data is not loaded. Run npm run db:import, then restart npm run dev.";
+  "The recipe data is not loaded. Run npm run data:rebuild, then restart npm run dev.";
 
 export { PREVIEW_ALGORITHMS };
 

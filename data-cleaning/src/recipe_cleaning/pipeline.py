@@ -1,11 +1,9 @@
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
-from pydantic import ValidationError
-
-from recipe_cleaning.candidates import Candidate, CandidateFinder
-from recipe_cleaning.dictionary import Resolution, VocabularyResolver
-from recipe_cleaning.duplicates import DuplicateMarks, RecipeShape, find_duplicates
+from recipe_cleaning.candidates import Candidate
+from recipe_cleaning.dictionary import Resolution
+from recipe_cleaning.duplicates import DuplicateMarks, RecipeShape
 from recipe_cleaning.ingredient_rules import normalise_name
 from recipe_cleaning.models import (
     CleanRecipe,
@@ -14,7 +12,7 @@ from recipe_cleaning.models import (
     RawRecipe,
     RecipeIngredient,
 )
-from recipe_cleaning.parse import Rejection, SourceFile, SourceRecipe
+from recipe_cleaning.parse import Rejection, SourceRecipe
 from recipe_cleaning.rules_files import Rules
 from recipe_cleaning.spelling import SpellingCheck, UnknownWord
 from recipe_cleaning.text_rules import DESCRIPTION, DIRECTIONS, NAME, TextCleaner, TextLog
@@ -270,70 +268,3 @@ def uses_in_kept_recipes(
     kept_ids = {recipe.source.raw.id for recipe in kept}
     uses = {alias: len(recipe_ids & kept_ids) for alias, recipe_ids in alias_recipes.items()}
     return {alias: count for alias, count in uses.items() if count}
-
-
-def run_pipeline(source_file: SourceFile, rules: Rules) -> PipelineResult:
-    cleaner = TextCleaner(rules)
-    prepared = [prepare_recipe(source, cleaner) for source in source_file.recipes]
-    alias_recipes = recipes_by_alias(prepared)
-    resolution = VocabularyResolver(rules, alias_recipes).resolve()
-
-    merged_by_id: dict[int, MergedIngredients] = {}
-    rejections = list(source_file.rejections)
-    kept: list[PreparedRecipe] = []
-    for recipe in prepared:
-        merged = merge_ingredients(recipe, resolution)
-        problems = cleaning_problems(recipe, merged)
-        if problems:
-            rejections.append(Rejection(recipe.source.line, str(recipe.source.raw.id), problems))
-            continue
-        merged_by_id[recipe.source.raw.id] = merged
-        kept.append(recipe)
-
-    canonical_recipes: dict[str, set[int]] = defaultdict(set)
-    for recipe_id, merged in merged_by_id.items():
-        for ingredient in merged.ingredients:
-            canonical_recipes[ingredient.name].add(recipe_id)
-    candidates = CandidateFinder(rules, resolution, canonical_recipes).find()
-
-    spelling = check_spelling(rules, kept, resolution)
-    unknown_words = spelling.unknown_words()
-    rare_words_by_recipe = spelling.rare_unknown_by_recipe(unknown_words)
-
-    marks = find_duplicates(
-        [recipe_shape(recipe, merged_by_id[recipe.source.raw.id]) for recipe in kept]
-    )
-
-    recipes = []
-    merges_by_rule: Counter[str] = Counter()
-    recipes_with_new_merges = 0
-    for recipe in kept:
-        recipe_id = recipe.source.raw.id
-        merged = merged_by_id[recipe_id]
-        merges_by_rule.update(merged.merges_by_rule)
-        new_merges = set(merged.merges_by_rule) - {BLANK_ENTRY, REPEATED_ENTRY}
-        recipes_with_new_merges += bool(new_merges)
-        flags = [*number_flags(recipe.source.raw), *text_flags(recipe)]
-        if recipe_id in rare_words_by_recipe:
-            flags.append(spelling_flags(rare_words_by_recipe[recipe_id]))
-        try:
-            recipes.append(build_clean_recipe(recipe, merged, flags, marks))
-        except ValidationError as error:
-            rejections.append(Rejection(recipe.source.line, str(recipe_id), [str(error)]))
-
-    recipes.sort(key=lambda recipe: recipe.id)
-    rejections.sort(key=lambda rejection: rejection.line)
-    alias_uses = uses_in_kept_recipes(alias_recipes, kept)
-    return PipelineResult(
-        rows_read=source_file.rows_read,
-        recipes=recipes,
-        rejections=rejections,
-        prepared=kept,
-        resolution=resolution,
-        alias_uses=alias_uses,
-        candidates=candidates,
-        unknown_words=unknown_words,
-        duplicates=marks,
-        merges_by_rule=merges_by_rule,
-        recipes_with_new_merges=recipes_with_new_merges,
-    )

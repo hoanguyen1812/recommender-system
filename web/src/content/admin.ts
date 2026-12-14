@@ -22,7 +22,7 @@ export const ADMIN_COPY = {
     columns: { table: "Table", group: "Kind", rows: "Rows" },
     groups: { dataset: "Recipe data", app: "Saved data and log", knowledge: "Knowledge base" },
     importTitle: "Last recipe import",
-    importNone: "The recipe data has not been imported yet. Run npm run db:import.",
+    importNone: "The recipe data has not been imported yet. Run npm run data:rebuild.",
     importSummary: "{imported} of {read} rows imported, {rejected} rejected, on {date}",
     eventsTitle: "Activity by type",
     eventsEmpty: "No activity yet. Switch to User and run a fridge search.",

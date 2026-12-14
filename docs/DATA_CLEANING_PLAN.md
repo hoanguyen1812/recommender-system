@@ -555,6 +555,8 @@ erDiagram
 
 Every data script runs `uv run --project data-cleaning python -m recipe_cleaning <command>`.
 
+> **Update 2026-12-14 (D69):** `data:clean`, `db:backup` and `db:import` are now one command, `npm run data:rebuild`; the steps are in `data-cleaning/src/recipe_cleaning/clean_and_import.py`. The table below is the original design.
+
 | Script | Command | Does |
 |---|---|---|
 | `npm run data:clean` | `clean` | Stages 1–6 of §3; writes `data/clean/*`, `data/cleaning-report.json`, `data/review/*` |

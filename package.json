@@ -6,10 +6,7 @@
   "scripts": {
     "setup": "npm ci",
     "postinstall": "npm ci --prefix web && npm ci --prefix tools/knowledge-map",
-    "db:backup": "uv run --project data-cleaning python -m recipe_cleaning backup",
-    "data:clean": "uv run --project data-cleaning python -m recipe_cleaning clean",
     "data:review": "uv run --project data-cleaning python -m recipe_cleaning review",
-    "db:import": "uv run --project data-cleaning python -m recipe_cleaning import",
     "data:rebuild": "uv run --project data-cleaning python -m recipe_cleaning rebuild",
     "golden:diff": "uv run --project data-cleaning python -m recipe_cleaning golden-diff",
     "dev": "npm run dev --prefix web",

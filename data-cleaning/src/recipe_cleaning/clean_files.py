@@ -7,7 +7,7 @@ from pydantic import ValidationError
 from recipe_cleaning.artefact import file_sha256, rules_sha256
 from recipe_cleaning.models import CleanManifest, CleanRecipe, IngredientAlias, IngredientsFile
 
-RERUN_HINT = "run npm run data:clean"
+RERUN_HINT = "run npm run data:rebuild"
 MANIFEST_FILE = "manifest.json"
 
 

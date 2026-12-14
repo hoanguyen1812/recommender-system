@@ -6,26 +6,21 @@ The full design, with every rule and the reasons, is in [`docs/DATA_CLEANING_PLA
 
 ## Run it
 
-From the repo root, in PowerShell:
+From the repo root, in PowerShell, one command does everything: it cleans the CSV, backs up the database and imports the clean data.
 
 ```powershell
 npm run data:rebuild
 ```
 
-```powershell
-npm run test:cleaning
-```
+`uv` downloads Python 3.12 and the pinned packages (`uv.lock`) on first use. The run takes about 90 seconds: one minute to clean all 58,424 recipes and 30 seconds to import them. It prints one line per step, so you can follow it live.
 
-`uv` downloads Python 3.12 and the pinned packages (`uv.lock`) on first use. `data:rebuild` cleans all 58,424 recipes (about one minute), backs up the database and imports (about 30 s). Each part also runs on its own:
+Three more commands are for later, after the first run:
 
-| Command | Python | What it does |
-|---|---|---|
-| `npm run data:clean` | `python -m recipe_cleaning clean` | Clean the CSV into `data/clean/` |
-| `npm run db:backup` | `python -m recipe_cleaning backup` | Copy `data/app.db` to `data/backups/` |
-| `npm run db:import` | `python -m recipe_cleaning import` | Back up, then load `data/clean/` into the `dataset_*` tables |
-| `npm run data:rebuild` | `python -m recipe_cleaning rebuild` | `clean`, then `import` |
-| `npm run data:review` | `python -m recipe_cleaning review` | Rebuild the review lists (see "The review loop") |
-| `npm run golden:diff` | `python -m recipe_cleaning golden-diff` | Explain how the app's answers changed (see "Golden diff") |
+| Command | When you use it |
+|---|---|
+| `npm run data:review` | To work through the review lists (see "The review loop") |
+| `npm run golden:diff` | To check how the app's answers changed after a rebuild (see "Golden diff") |
+| `npm run test:cleaning` | To run the tests |
 
 | Output | What is in it |
 |---|---|
@@ -34,50 +29,91 @@ npm run test:cleaning
 | `data/clean/manifest.json` | SHA-256 of the CSV, the rule files and both outputs. The import refuses a file that does not match |
 | `data/cleaning-report.json` | How many values each rule changed, with examples; vocabulary before and after; duplicates; flags |
 | `data/review/*.csv` | Things a person should decide (see "The review loop") |
-| `data/app.db` | The `dataset_*` tables, written by `import` |
+| `data/app.db` | The `dataset_*` tables, written in step 8 |
 | `data/import-report.json` | Rows per table, the data profile and the fingerprints of the untouched `app_*` and `kb_*` tables |
 
-## The pipeline in seven steps
+## The whole pipeline in one file
+
+[`src/recipe_cleaning/clean_and_import.py`](src/recipe_cleaning/clean_and_import.py) tells the whole story. Its first two functions are the eight steps, in order:
+
+```python
+def clean_and_import(allow_rejects: bool = False) -> int:
+    source_path = source_csv_path()
+    source = step_1_read_and_check_csv(source_path)
+    result = clean_recipes(source, load_rules())
+    print_result(result)
+    if result.rejections and not allow_rejects:
+        print(f"Stopped: fix the rejected rows or run again with {ALLOW_REJECTS}.", file=sys.stderr)
+        return 1
+    step_7_write_clean_files(result, source_path)
+    step_8_back_up_and_import(source_path)
+    return 0
+
+
+def clean_recipes(source: SourceFile, rules: Rules) -> PipelineResult:
+    recipes = step_2_clean_text(source, rules)
+    names = step_3_one_name_per_ingredient(recipes, rules)
+    kept = step_4_merge_repeated_ingredients(recipes, names, source.rejections)
+    duplicates = step_5_mark_duplicate_recipes(kept)
+    return step_6_flag_and_build_clean_recipes(source, rules, names, kept, duplicates)
+```
+
+Steps 2 to 6 sit in their own function, `clean_recipes`, because the tests and the review lists use them without writing files or touching the database. Each step is a short function further down the same file. The detailed rules live in the other files in `src/recipe_cleaning/`, one file per topic, and the rule lists in `rules/`.
 
 ```mermaid
 flowchart LR
-  csv[["all_recipe.csv"]] --> parse["1 Parse and validate<br/>parse.py, models.py"]
-  parse --> text["2 Clean text<br/>text_rules.py"]
-  text --> vocab["3 One name per ingredient<br/>dictionary.py, ingredient_rules.py"]
-  vocab --> merge["4 Merge entries inside a recipe<br/>pipeline.py"]
-  merge --> dupes["5 Find duplicate recipes<br/>duplicates.py"]
-  dupes --> out["6 Write file, report, review lists<br/>artefact.py, report.py, review.py"]
-  out --> db[("7 Import into SQLite<br/>importer.py, database.py")]
-  rules[("rules/*.csv, *.txt")] --> text
-  rules --> vocab
+  csv[["all_recipe.csv"]] --> s1["1 Read and check"]
+  s1 --> s2["2 Clean text"]
+  s2 --> s3["3 One name per ingredient"]
+  s3 --> s4["4 Merge repeats in a recipe"]
+  s4 --> s5["5 Mark duplicates"]
+  s5 --> s6["6 Flag and build"]
+  s6 --> s7["7 Write files"]
+  s7 --> s8[("8 Back up and import<br/>data/app.db")]
+  rules[("rules/*.csv, *.txt")] --> s2
+  rules --> s3
+  rules --> s6
 ```
 
-| Step | File | What it does |
-|---|---|---|
-| 1 | `parse.py`, `models.py` | Reads the CSV, checks every row with Pydantic (numbers, ratings 1–5, the ingredient list), and lists bad rows with their line number. |
-| 2 | `text_rules.py` | Runs rules T1–T17 on names, descriptions and directions. Each rule is one small function in a table, so the report can say which rule changed what. |
-| 3 | `dictionary.py`, `ingredient_rules.py`, `candidates.py` | Gives every raw ingredient name one canonical name (I1–I11) and lists the doubtful ones for review. |
-| 4 | `pipeline.py` | When two entries of one recipe now have the same name, keeps one ingredient row and remembers both raw entries. |
-| 5 | `duplicates.py` | Marks exact copies (D1), renamed copies (D2) and near copies (D3). Nothing is deleted. |
-| 6 | `artefact.py`, `report.py`, `review.py` | Writes the outputs above. |
-| 7 | `importer.py`, `database.py`, `clean_files.py`, `database_safety.py`, `categories.py` | Reads the files back and writes the database (see below). |
+### The functions, step by step
+
+| Step | Function | Takes → gives | What it does | Rules live in |
+|---|---|---|---|---|
+| 1 | `step_1_read_and_check_csv` | CSV path → `SourceFile` | Reads every row and checks it with Pydantic: numbers, ratings 1–5, the ingredient list. A bad row is set aside with its line number and the reason. | `parse.py`, `models.py` |
+| 2 | `step_2_clean_text` | rows → `PreparedRecipe`s | Runs the text rules T1–T17 on names, descriptions and directions, and logs every change with the rule that made it. | `text_rules.py` |
+| 3 | `step_3_one_name_per_ingredient` | recipes → `Resolution` | Gives every raw ingredient name one canonical name (I1–I11), for example `corn starch` → `cornstarch`. Stops if a rule would join false friends, such as cilantro and coriander. | `dictionary.py`, `ingredient_rules.py` |
+| 4 | `step_4_merge_repeated_ingredients` | recipes + names → `KeptRecipes` | Renames each recipe's ingredients. When two entries of one recipe now share a name, keeps one row and remembers both raw entries. Sets aside a recipe left with no name or no ingredients. | `pipeline.py` |
+| 5 | `step_5_mark_duplicate_recipes` | kept recipes → `DuplicateMarks` | Marks exact copies (D1), renamed copies (D2) and near copies (D3). Nothing is deleted. | `duplicates.py` |
+| 6 | `step_6_flag_and_build_clean_recipes` | everything above → `PipelineResult` | Flags doubtful values (odd numbers, rare spellings), finds ingredient names a person should check, and builds each clean recipe. | `pipeline.py`, `spelling.py`, `candidates.py` |
+| 7 | `step_7_write_clean_files` | result → files | Writes the clean files, their SHA-256 manifest, the cleaning report and the review lists. | `artefact.py`, `report.py`, `review.py` |
+| 8 | `step_8_back_up_and_import` | clean files → `data/app.db` | Backs up the database, reads the clean files back, checks them and rebuilds the `dataset_*` tables in one transaction (see "Step 8 in detail"). | `importer.py`, `database.py` |
+
+The small helpers at the bottom of the file each do one thing:
+
+| Helper | What it does |
+|---|---|
+| `quality_flags` | Collects one recipe's flags: numbers out of range, text problems, rare spellings |
+| `has_new_merges` | Tells whether a recipe had ingredients merged by a dictionary rule, not just blank or repeated entries |
+| `ingredient_name_candidates` | Lists pairs of ingredient names that may be the same thing, for the review list |
+| `print_result` | Prints how many rows were read, cleaned and rejected, with the first rejected rows |
+| `display_path` | Shows a file path relative to the repo, for the report |
+
+`__main__.py` is the command line: `rebuild` runs `clean_and_import`, and `review` and `golden-diff` run the two later tools.
 
 ### Main cleaning libraries
 
 | Library | Step | Function | What it does in the cleaning |
 |---|---|---|---|
 | pydantic 2.14.4 | 1 | `RawRecipe` (`models.py`), `read_source` (`parse.py`) | Checks every row and turns text into numbers. A bad value, such as a negative calorie count or a rating outside 1–5, rejects the row with its line number. |
-| pyspellchecker 0.9.1 | 2, 3 | `SpellingCheck.unknown_words` (`spelling.py`), `CandidateFinder.similarity_suggestion` (`candidates.py`) | Finds words that are not in its English word list (food words, brands and ingredient names are added to the list first) and suggests a fix for rare ones (`cinamon` → `cinnamon`). It only flags; nothing changes until you approve it in the review list. |
 | inflect 7.6.0 | 3 | `singular_name` (`ingredient_rules.py`), used by `merge_plurals` | Turns plurals into singulars so they merge (`kiwis` → `kiwi`, rule I6). Words on the uncountable list (`molasses`, `hummus`) are skipped, because inflect would break them. |
-| rapidfuzz 3.14.7 | 3 | `CandidateFinder.from_similar_spelling` (`candidates.py`) | Finds ingredient names that differ by at most 2 typing edits (`parsely` / `parsley`) and sends them to review. |
+| pyspellchecker 0.9.1 | 6 | `SpellingCheck.unknown_words` (`spelling.py`), `CandidateFinder.similarity_suggestion` (`candidates.py`) | Finds words that are not in its English word list (food words, brands and ingredient names are added to the list first) and suggests a fix for rare ones (`cinamon` → `cinnamon`). It only flags; nothing changes until you approve it in the review list. |
+| rapidfuzz 3.14.7 | 6 | `CandidateFinder.from_similar_spelling` (`candidates.py`) | Finds ingredient names that differ by at most 2 typing edits (`parsely` / `parsley`) and sends them to review. |
 
 All four are pinned in `pyproject.toml` and `uv.lock`.
 
-`__main__.py` is the command line.
+## Step 8 in detail: import into SQLite
 
-## Import into SQLite
-
-`import` never trusts the files blindly. In order, it:
+The import never trusts the files blindly. In order, it:
 
 1. Backs up `data/app.db` to `data/backups/` with SQLite's own backup (`database_safety.py`).
 2. Checks the SHA-256 fingerprints in `data/clean/manifest.json`: the CSV and the rule files must be the ones that were cleaned, and the cleaned files must not have been edited since (`clean_files.py`).
@@ -138,14 +174,14 @@ This writes four lists to `data/review/`. Your answers are kept when the lists a
 | `brands.review.csv` | `brand_spelling` (for example `Splenda`) or `not_a_brand` = `yes` |
 | `text.review.csv` | Notes only |
 
-Then copy your answers into the rule files and clean again:
+Then copy your answers into the rule files and rebuild:
 
 ```powershell
 npm run data:review -- --apply
 ```
 
 ```powershell
-npm run data:clean
+npm run data:rebuild
 ```
 
 Rule files are committed, so every answer is visible in the git history.

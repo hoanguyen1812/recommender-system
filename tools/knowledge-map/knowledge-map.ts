@@ -3889,10 +3889,10 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
     },
     {
       id: "provider-data-cleaning",
-      name: "Data cleaning pipeline (Python)",
+      name: "Data cleaning and import pipeline (Python, one command in eight steps)",
       kind: "provider",
       status: "done",
-      path: "data-cleaning/src/recipe_cleaning/pipeline.py",
+      path: "data-cleaning/src/recipe_cleaning/clean_and_import.py",
     },
     {
       id: "provider-dataset-import",

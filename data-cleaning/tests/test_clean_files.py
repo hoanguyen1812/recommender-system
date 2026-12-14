@@ -29,7 +29,7 @@ def test_reads_the_cleaned_files(location: CleanFilesLocation) -> None:
 
 def test_stops_when_the_manifest_is_missing(location: CleanFilesLocation) -> None:
     (location.clean_folder / "manifest.json").unlink()
-    with pytest.raises(CleanFilesError, match="does not exist; run npm run data:clean"):
+    with pytest.raises(CleanFilesError, match="does not exist; run npm run data:rebuild"):
         read_clean_files(location)
 
 

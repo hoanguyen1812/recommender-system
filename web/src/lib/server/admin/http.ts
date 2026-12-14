@@ -38,7 +38,7 @@ function queryObject(params: URLSearchParams): Record<string, string> {
 
 export function requireDataset(context: AdminContext): DatasetDatabase {
   if (!context.dataset) {
-    throw new AdminRouteError(503, "data_not_loaded", "The recipe data is not loaded. Run npm run db:import.");
+    throw new AdminRouteError(503, "data_not_loaded", "The recipe data is not loaded. Run npm run data:rebuild.");
   }
   return context.dataset;
 }
