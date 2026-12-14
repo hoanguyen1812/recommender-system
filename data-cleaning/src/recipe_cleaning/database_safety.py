@@ -9,6 +9,7 @@ RECIPE_REFERENCES = (
     ("app_search_opened_recipes", "recipe_id"),
     ("app_meal_plan_items", "recipe_id"),
     ("app_interaction_events", "recipe_id"),
+    ("app_recipe_ratings", "recipe_id"),
 )
 
 

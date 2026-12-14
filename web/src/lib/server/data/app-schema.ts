@@ -103,6 +103,26 @@ export const appUserPreferences = sqliteTable(
   (table) => [primaryKey({ columns: [table.userId, table.preferenceKey] })],
 );
 
+export const appRecipeRatings = sqliteTable(
+  "app_recipe_ratings",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => appUsers.id, { onDelete: "cascade" }),
+    recipeId: integer("recipe_id").notNull(),
+    recipeName: text("recipe_name").notNull(),
+    stars: integer("stars").notNull(),
+    createdAt: text("created_at").notNull(),
+    updatedAt: text("updated_at").notNull(),
+    recency: integer("recency").notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.recipeId] }),
+    check("app_recipe_ratings_stars_check", sql`${table.stars} between 1 and 5`),
+    index("app_recipe_ratings_recipe_idx").on(table.recipeId),
+  ],
+);
+
 export const appInteractionEvents = sqliteTable(
   "app_interaction_events",
   {

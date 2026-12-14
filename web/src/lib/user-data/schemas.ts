@@ -6,6 +6,8 @@ import { DAYS_IN_WEEK, isMonday } from "@/lib/week";
 export const PLAN_NAME_MAX = 60;
 export const MAX_PLAN_ITEMS = 21;
 export const SEARCH_HISTORY_LIMIT = 50;
+export const MIN_STARS = 1;
+export const MAX_STARS = 5;
 
 const ingredientName = z.string().trim().min(1).max(60);
 const isoTimestamp = z.string();
@@ -122,10 +124,27 @@ export const mealPlanSchema = z.object({
   updatedAt: isoTimestamp,
 });
 
+export const recipeIdSchema = z.number().int().min(0);
+export const starsSchema = z.number().int().min(MIN_STARS).max(MAX_STARS);
+
+export const rateRecipeRequestSchema = z.object({
+  recipeId: recipeIdSchema,
+  recipeName: z.string().trim().min(1).max(200),
+  stars: starsSchema,
+});
+
+export const ratingBodySchema = rateRecipeRequestSchema.omit({ recipeId: true });
+
+export const recipeRatingSchema = rateRecipeRequestSchema.extend({
+  createdAt: isoTimestamp,
+  updatedAt: isoTimestamp,
+});
+
 export const storedUserDataSchema = z.object({
   version: z.literal(1),
   searches: z.array(savedSearchSchema),
   plans: z.array(mealPlanSchema),
+  ratings: z.array(recipeRatingSchema).default([]),
 });
 
 export const userDataExportSchema = z.object({
@@ -133,6 +152,7 @@ export const userDataExportSchema = z.object({
   role: savingRoleSchema,
   searches: z.array(savedSearchSchema),
   plans: z.array(mealPlanSchema),
+  ratings: z.array(recipeRatingSchema),
 });
 
 export type Role = z.infer<typeof roleSchema>;
@@ -147,5 +167,7 @@ export type MealPlanItem = z.infer<typeof mealPlanItemSchema>;
 export type SaveMealPlanRequest = z.infer<typeof saveMealPlanRequestSchema>;
 export type UpdateMealPlanRequest = z.infer<typeof updateMealPlanRequestSchema>;
 export type MealPlan = z.infer<typeof mealPlanSchema>;
+export type RateRecipeRequest = z.infer<typeof rateRecipeRequestSchema>;
+export type RecipeRating = z.infer<typeof recipeRatingSchema>;
 export type StoredUserData = z.infer<typeof storedUserDataSchema>;
 export type UserDataExport = z.infer<typeof userDataExportSchema>;

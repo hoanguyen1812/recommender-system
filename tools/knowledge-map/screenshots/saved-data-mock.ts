@@ -30,8 +30,14 @@ function readResponse(seed: SavedDataSeed, path: string, searchParams: URLSearch
   if (path === "/interactions") {
     return { status: 200, body: [] };
   }
+  if (path === "/ratings") {
+    return { status: 200, body: { ratings: seed.ratings ?? [] } };
+  }
   if (path === "/export") {
-    return { status: 200, body: { exportedAt: new Date(0).toISOString(), role: "user", ...seed } };
+    return {
+      status: 200,
+      body: { exportedAt: new Date(0).toISOString(), role: "user", ratings: [], ...seed },
+    };
   }
   return notFound();
 }

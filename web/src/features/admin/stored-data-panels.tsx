@@ -128,6 +128,21 @@ function PlanLines({ data }: { data: UserSavedData }) {
   );
 }
 
+function RatingLines({ data }: { data: UserSavedData }) {
+  if (data.ratings.length === 0) {
+    return <p className="text-body text-muted-foreground">{savedCopy.noRatings}</p>;
+  }
+  return (
+    <ul className="flex flex-col gap-1.5">
+      {data.ratings.map((rating) => (
+        <li key={rating.recipeId} className="break-words">
+          {fillTemplate(savedCopy.ratingLine, { name: rating.recipeName, stars: formatInteger(rating.stars) })}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function SavedDataCard({ data }: { data: UserSavedData }) {
   return (
     <Card>
@@ -144,6 +159,12 @@ function SavedDataCard({ data }: { data: UserSavedData }) {
         <div className="flex flex-col gap-2">
           <h3 className="font-medium">{fillTemplate(savedCopy.plans, { count: formatInteger(data.plans.length) })}</h3>
           <PlanLines data={data} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <h3 className="font-medium">
+            {fillTemplate(savedCopy.ratings, { count: formatInteger(data.ratings.length) })}
+          </h3>
+          <RatingLines data={data} />
         </div>
       </CardContent>
     </Card>

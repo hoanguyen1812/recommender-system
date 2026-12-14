@@ -159,6 +159,26 @@ def test_refuses_an_import_that_would_orphan_a_saved_meal_plan(
     )
 
 
+def test_refuses_an_import_that_would_orphan_a_recipe_rating(
+    clean_files: CleanFiles, database_path: Path
+) -> None:
+    database = sqlite3.connect(database_path)
+    database.executescript("""
+        create table app_recipe_ratings (user_id text, recipe_id integer, stars integer);
+        insert into app_recipe_ratings values ('user', 8, 5);
+        insert into app_recipe_ratings values ('user', 999, 4);
+    """)
+    database.close()
+
+    with pytest.raises(DatasetImportError, match=r"1 recipes .*\(app_recipe_ratings 999\)"):
+        rebuild_dataset_tables(database_path, dataset_write(clean_files, [8]))
+
+    assert query(database_path, "select recipe_id from app_recipe_ratings order by 1") == [
+        (8,),
+        (999,),
+    ]
+
+
 def import_folder(tmp_path: Path, sample_ids: list[int]) -> tuple[OutputPaths, Path, Path]:
     location = write_fixture_clean_files(tmp_path)
     sample_file = tmp_path / "sample.json"

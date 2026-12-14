@@ -139,6 +139,20 @@ The swap:
 
 **Implicit feedback.** Each saved search records which recipes were opened, with their rank and bucket. That is implicit feedback (ws_2026_2 p. 31, ws_2026_7 p. 10). Phase 1 stores it but does not use it. Possible later uses, none of them promised: click-through by rank as an online signal, a profile built from opened recipes (mean TF-IDF, ws_2026_3 p. 29) as a tie-break, and a check for feedback loops (ws_2026_2 p. 7). Clicks are cheap to fake (ws_2026_7 p. 10), so they should never outweigh the user's own filters.
 
+### 7. Personalisation from ratings (D70)
+
+Since 2026-12-14 Admin and User can rate a recipe from 1 to 5 whole stars in the fridge drawer (`docs/USER_RATINGS_PLAN.md`). Phase 1 only stores them; Phase 2 uses them for a content-based user profile. Collaborative filtering stays out (D1): two demo roles are two rows of a user–item matrix, far too few neighbours.
+
+| Part | Plan |
+|---|---|
+| Input | The Python service opens `data/app.db` read-only (`file:…?mode=ro`) and reads `app_recipe_ratings` (`user_id`, `recipe_id`, `stars`, `updated_at`) next to the ingredient TF-IDF matrix that `train` already builds. Ratings for recipe ids the matrix does not have are skipped and counted in the log |
+| Profile | For role *u* with ratings r_ui and their mean r̄_u: **p(u) = Σ_i (r_ui − r̄_u) · tfidf(i) / Σ_i \|r_ui − r̄_u\|**. Recipes rated above the role's mean pull the profile towards their ingredients; those below push it away. This extends the deck's average of liked recipes, p(u) = 1/\|I_u+\| · Σ tf-idf(x) (ws_2026_3 pp. 29–31), so dislikes count too |
+| Cold start | Fewer than 3 ratings, or all ratings equal (the denominator is 0): no profile, and the service ranks exactly as today (ws_2026_3 pp. 19–24) |
+| Use | Either a small extra term in the hybrid score, `w_profile · cosine(p(u), tfidf(recipe))` with `w_profile` in the range of D18's rating weight, or a separate "For you" list. The cascade runs first, so a profile can never bring back a recipe that breaks the user's own filters, and the fridge buckets (D50) stay as they are |
+| Evaluation | Leave-one-out on each role's ratings: hide one rated recipe, build the profile from the rest, rank the candidates, and score NDCG@10 with the hidden recipe's stars as its gain. Plus a weight sweep 0–0.3 like the rating-weight sweep above. With two demo roles this is a smoke test, not a study; report it with the number of ratings next to it |
+| Endpoint sketch | `GET /recommendations/for-user?role=user&k=10`, behind the same `x-demo-role` header (D57); answers the existing recipe list shape, with a reason that names the ingredients the profile weights most |
+| Tests | Profile maths on a hand-computed example (two liked, one disliked recipe); cold start at 0, 2 and 3 ratings and with equal ratings; the cascade still filters; latency stays under 300 ms |
+
 ## Definition of done
 
 - [ ] Archive restored; `npm run setup`, `train`, `evaluate` and `dev` work from a clean clone on Windows.
@@ -146,6 +160,7 @@ The swap:
 - [ ] Every `/api/*` route proxies to the service again; `web/src/lib/server/preview/` and the Preview data badge are gone.
 - [ ] Evaluation page back, with findings computed from `evaluation.json` (D45); results within the targets above.
 - [ ] Saved user data in `data/app.db` behind `UserDataStore`, passing the same store tests as the browser version.
+- [ ] Optional: the ratings profile (§7) with its cold-start fallback, leave-one-out result and weight sweep.
 - [ ] SQLite store with a parity test (same records, filters, sort orders and pages as the in-memory repository) and FTS ranking tests.
 - [ ] `npm test` (pytest + Vitest), `npm run lint`, `npm run e2e` (axe: 0 violations) and `npm run latency` (< 300 ms) pass.
 - [ ] README (architecture and results), DEMO_SCRIPT ("How well it works" section), DECISIONS and this file updated.

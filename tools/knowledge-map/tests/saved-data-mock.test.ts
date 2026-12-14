@@ -18,6 +18,15 @@ describe("saved-data mock for screenshots", () => {
     assert.equal(savedDataResponse(SEED, "GET", `${BASE}/plans/missing`).status, 404);
   });
 
+  it("serves the seeded ratings, or none", () => {
+    const rating = { recipeId: 1, recipeName: "Omelette", stars: 4 };
+    assert.deepEqual(savedDataResponse({ ...SEED, ratings: [rating] }, "GET", `${BASE}/ratings`), {
+      status: 200,
+      body: { ratings: [rating] },
+    });
+    assert.deepEqual(savedDataResponse(SEED, "GET", `${BASE}/ratings`), { status: 200, body: { ratings: [] } });
+  });
+
   it("has no saved fridge preference", () => {
     assert.deepEqual(savedDataResponse(SEED, "GET", `${BASE}/preferences/fridge`), {
       status: 200,

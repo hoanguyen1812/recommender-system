@@ -51,6 +51,8 @@ export const ADMIN_COPY = {
     plan_duplicated: "Plan copied",
     plan_deleted: "Plan deleted",
     preference_saved: "Fridge settings saved",
+    recipe_rated: "Recipe rated",
+    rating_removed: "Rating removed",
   } as Record<string, string>,
   preferences: {
     intro: "The fridge settings each role last used. The browser keeps the working copy and sends changes here.",
@@ -78,6 +80,9 @@ export const ADMIN_COPY = {
     noPlans: "No saved plans.",
     searchLine: "{ingredients} · {results} recipes · opened {opened}",
     planLine: "{name} · week of {week} · {meals} meals",
+    ratings: "{count} recipe ratings",
+    noRatings: "No recipe ratings.",
+    ratingLine: "{name} · {stars} of 5 stars",
   },
   recipes: {
     intro: "The features each recipe is stored with. Nutrition is per 100 g.",

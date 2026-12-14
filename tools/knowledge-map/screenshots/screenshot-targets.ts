@@ -41,6 +41,7 @@ export type StorageSeed = Record<string, string>;
 export interface SavedDataSeed {
   searches: readonly unknown[];
   plans: readonly ({ id: string } & Record<string, unknown>)[];
+  ratings?: readonly unknown[];
 }
 
 export const NO_SAVED_DATA: SavedDataSeed = { searches: [], plans: [] };
@@ -162,6 +163,14 @@ const SAVED_USER_DATA: SavedDataSeed = {
 };
 
 const USER_ROLE: StorageSeed = { [ROLE_KEY]: "user" };
+
+const RATED_RECIPE = {
+  recipeId: 102740,
+  recipeName: "Garlic, Lemon and Rosemary Crusted Chicken",
+  stars: 4,
+  createdAt: SAVED_AT,
+  updatedAt: SAVED_AT,
+};
 const ADMIN_ROLE: StorageSeed = { [ROLE_KEY]: "admin" };
 
 function cardWith(page: ShotPage, inner: ShotLocator): ShotLocator {
@@ -334,6 +343,19 @@ export const SCREENSHOT_TARGETS: readonly ScreenshotTarget[] = [
       await page.waitForTimeout(800);
     },
     element: (page) => page.getByRole("dialog"),
+  },
+  {
+    feature: "component-recipe-rating",
+    route: "/pantry",
+    fridge: CHICKEN_FRIDGE,
+    storage: USER_ROLE,
+    savedData: { ...SAVED_USER_DATA, ratings: [RATED_RECIPE] },
+    prepare: async (page) => {
+      await page.getByRole("button", { name: `Show details for ${RATED_RECIPE.recipeName}` }).click();
+      await page.getByRole("dialog").getByRole("radio", { name: "4 stars" }).waitFor({ state: "attached" });
+      await page.waitForTimeout(800);
+    },
+    element: (page) => page.getByRole("dialog").locator("[data-slot=sheet-header]"),
   },
   { feature: "page-kitchen", route: "/kitchen", storage: USER_ROLE, savedData: SAVED_USER_DATA },
   { feature: "page-admin", route: "/admin", storage: ADMIN_ROLE },

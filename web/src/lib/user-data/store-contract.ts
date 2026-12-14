@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
-import type { PlannerSettingsSnapshot, SaveMealPlanRequest, SaveSearchRequest } from "./schemas";
+import type { PlannerSettingsSnapshot, RateRecipeRequest, SaveMealPlanRequest, SaveSearchRequest } from "./schemas";
 import { UserDataError, type UserDataStore } from "./store";
 
 export interface ContractStoreOptions {
@@ -62,6 +62,10 @@ export function testStoreOptions(): ContractStoreOptions {
 }
 
 const omelette = { recipeId: 1, recipeName: "Omelette", bucket: "cook_now" as const, rank: 2 };
+
+export function rating(recipeId: number, stars: number): RateRecipeRequest {
+  return { recipeId, recipeName: `Omelette ${recipeId}`, stars };
+}
 
 export function describeUserDataStoreContract(storeName: string, createStore: ContractStoreFactory): void {
   describe(`${storeName} follows the user-data store contract`, () => {
@@ -223,16 +227,76 @@ export function describeUserDataStoreContract(storeName: string, createStore: Co
       });
     });
 
+    describe("ratings", () => {
+      it("lists ratings newest first", async () => {
+        await store.rateRecipe("user", rating(1, 4));
+        await store.rateRecipe("user", rating(2, 2));
+        await store.rateRecipe("user", rating(3, 5));
+
+        const listed = await store.listRatings("user");
+        expect(listed.map((saved) => [saved.recipeId, saved.stars])).toEqual([
+          [3, 5],
+          [2, 2],
+          [1, 4],
+        ]);
+      });
+
+      it("replaces the stars of a rated recipe, keeps when it was first rated and moves it to the top", async () => {
+        const first = await store.rateRecipe("user", rating(1, 2));
+        await store.rateRecipe("user", rating(2, 3));
+        const again = await store.rateRecipe("user", rating(1, 5));
+
+        const listed = await store.listRatings("user");
+        expect(listed.map((saved) => [saved.recipeId, saved.stars])).toEqual([
+          [1, 5],
+          [2, 3],
+        ]);
+        expect(again.createdAt).toBe(first.createdAt);
+        expect(again.updatedAt > first.updatedAt).toBe(true);
+        expect(listed[0]).toEqual(again);
+      });
+
+      it.each([0, 6, 3.5, -1])("accepts only whole stars from 1 to 5 (%s is refused)", async (stars) => {
+        await expect(store.rateRecipe("user", rating(1, stars))).rejects.toMatchObject({ code: "validation_error" });
+        expect(await store.listRatings("user")).toEqual([]);
+      });
+
+      it("removes a rating once and then reports it missing", async () => {
+        await store.rateRecipe("user", rating(1, 4));
+        await store.removeRating("user", 1);
+        expect(await store.listRatings("user")).toEqual([]);
+        await expect(store.removeRating("user", 1)).rejects.toMatchObject({ code: "not_found" });
+      });
+
+      it("keeps each role's ratings apart", async () => {
+        await store.rateRecipe("admin", rating(1, 4));
+        expect(await store.listRatings("user")).toEqual([]);
+        await expect(store.removeRating("user", 1)).rejects.toMatchObject({ code: "not_found" });
+        expect(await store.listRatings("admin")).toHaveLength(1);
+      });
+
+      it("clears the ratings with the role's data", async () => {
+        await store.rateRecipe("admin", rating(1, 4));
+        await store.rateRecipe("user", rating(1, 2));
+        await store.clearData("admin");
+        expect(await store.listRatings("admin")).toEqual([]);
+        expect(await store.listRatings("user")).toHaveLength(1);
+      });
+    });
+
     describe("export", () => {
-      it("exports one role's searches and plans", async () => {
+      it("exports one role's searches, plans and ratings", async () => {
         await store.saveSearch("user", searchRequest(["egg"]));
         await store.savePlan("user", planRequest("Busy week"));
+        await store.rateRecipe("user", rating(1, 4));
         await store.saveSearch("admin", searchRequest(["rice"]));
+        await store.rateRecipe("admin", rating(2, 1));
 
         const exported = await store.exportData("user");
         expect(exported.role).toBe("user");
         expect(exported.searches.map((search) => search.ingredients)).toEqual([["egg"]]);
         expect(exported.plans.map((plan) => plan.name)).toEqual(["Busy week"]);
+        expect(exported.ratings.map((saved) => [saved.recipeName, saved.stars])).toEqual([["Omelette 1", 4]]);
       });
     });
   });

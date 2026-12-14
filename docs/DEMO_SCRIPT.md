@@ -26,6 +26,7 @@ This is the Phase 1 preview: suggestions come from a sample of 728 real recipes,
 - Open **Filters**, pick **Vegan** and set **Missing ingredients allowed** to **0**. If nothing fits, the page offers the smallest change, each with how many recipes it brings back. Click **Clear filters**.
 - Open **How we picked these**: rules first, then four factors with their weights, and the course ideas behind them.
 - You are a **Guest**, so after opening a recipe the page offers **Switch to User**. Click it: from now on searches are saved. Open another recipe; the search is saved and a **Recent searches** chip appears under the fridge.
+- In that recipe's drawer, under the **Average** rating from the data set, give it **4 stars** in **Your rating**: "These are this role's own ratings. They are stored now; Phase 2 builds a content-based profile from them."
 
 ## 1:50 Plan your week (1 min 15 s)
 

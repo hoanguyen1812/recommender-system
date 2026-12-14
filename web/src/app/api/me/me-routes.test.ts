@@ -9,6 +9,8 @@ import { DELETE as deletePlan, GET as getPlan, PATCH as patchPlan } from "@/app/
 import { POST as postDuplicate } from "@/app/api/me/plans/[id]/duplicate/route";
 import { GET as getPlans, POST as postPlan } from "@/app/api/me/plans/route";
 import { GET as getPreference, PUT as putPreference } from "@/app/api/me/preferences/[key]/route";
+import { DELETE as deleteRating, PUT as putRating } from "@/app/api/me/ratings/[recipeId]/route";
+import { GET as getRatings } from "@/app/api/me/ratings/route";
 import { POST as postOpened } from "@/app/api/me/searches/[id]/opened/route";
 import { DELETE as deleteSearch } from "@/app/api/me/searches/[id]/route";
 import { GET as getSearches, POST as postSearch } from "@/app/api/me/searches/route";
@@ -48,6 +50,8 @@ const ROUTES: Route[] = [
   { pattern: /^\/api\/me\/data$/, methods: { DELETE: deleteData } },
   { pattern: /^\/api\/me\/interactions$/, methods: { GET: getInteractions } },
   { pattern: /^\/api\/me\/preferences\/([^/]+)$/, methods: { GET: getPreference, PUT: putPreference }, param: "key" },
+  { pattern: /^\/api\/me\/ratings$/, methods: { GET: getRatings } },
+  { pattern: /^\/api\/me\/ratings\/([^/]+)$/, methods: { PUT: putRating, DELETE: deleteRating }, param: "recipeId" },
 ] as unknown as Route[];
 
 async function callRoute(url: string, init: RequestInit): Promise<Response> {
@@ -144,6 +148,70 @@ describe("/api/me routes", () => {
       ["search_saved", null],
       ["recipe_opened", 9],
     ]);
+  });
+
+  describe("ratings", () => {
+    const fourStars = JSON.stringify({ recipeName: "Omelette", stars: 4 });
+
+    it("saves, lists and removes a rating with 200, 200 and 204", async () => {
+      installServerStore();
+      const saved = await meRequest("/ratings/9", { role: "user", method: "PUT", body: fourStars });
+      expect(saved.status).toBe(200);
+      expect(await saved.json()).toMatchObject({ recipeId: 9, recipeName: "Omelette", stars: 4 });
+
+      const listed = await meRequest("/ratings", { role: "user" });
+      expect(listed.status).toBe(200);
+      expect((await listed.json()).ratings).toHaveLength(1);
+
+      expect((await meRequest("/ratings/9", { role: "user", method: "DELETE" })).status).toBe(204);
+    });
+
+    it("refuses the guest role with 403", async () => {
+      installServerStore();
+      for (const method of ["GET", "PUT", "DELETE"]) {
+        const path = method === "GET" ? "/ratings" : "/ratings/9";
+        const response = await meRequest(path, {
+          role: "guest",
+          method,
+          body: method === "PUT" ? fourStars : undefined,
+        });
+        expect(response.status).toBe(403);
+      }
+    });
+
+    it("answers 404 when the rating to remove does not exist", async () => {
+      installServerStore();
+      const response = await meRequest("/ratings/9", { role: "user", method: "DELETE" });
+      expect(response.status).toBe(404);
+      expect((await response.json()).error.code).toBe("not_found");
+    });
+
+    it.each(["abc", "1.5", "-3", "9999999999"])("answers 422 for the recipe id %s", async (recipeId) => {
+      installServerStore();
+      const put = await meRequest(`/ratings/${recipeId}`, { role: "user", method: "PUT", body: fourStars });
+      const remove = await meRequest(`/ratings/${recipeId}`, { role: "user", method: "DELETE" });
+      expect([put.status, remove.status]).toEqual([422, 422]);
+    });
+
+    it.each([0, 6, 2.5, "4", null])("answers 422 for the stars %s", async (stars) => {
+      installServerStore();
+      const body = JSON.stringify({ recipeName: "Omelette", stars });
+      const response = await meRequest("/ratings/9", { role: "user", method: "PUT", body });
+      expect(response.status).toBe(422);
+      expect((await response.json()).error.code).toBe("validation_error");
+    });
+
+    it("answers 422 for a recipe that is not in the data set", async () => {
+      replaceServerUserDataStore(
+        new SqliteUserDataStore(openAppDatabase(IN_MEMORY_DATABASE), {
+          ...testStoreOptions(),
+          recipeExists: (recipeId) => recipeId === 9,
+        }),
+      );
+      const known = await meRequest("/ratings/9", { role: "user", method: "PUT", body: fourStars });
+      const unknown = await meRequest("/ratings/10", { role: "user", method: "PUT", body: fourStars });
+      expect([known.status, unknown.status]).toEqual([200, 422]);
+    });
   });
 
   it("turns an unreachable server into a storage_unavailable error", async () => {
