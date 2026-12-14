@@ -2,7 +2,7 @@
 
 Status: **built.** Since 2026-12-04 the data lives in SQLite on the server (`data/app.db`, D56). Sections 1–7 describe the first, browser-only version; §8 describes the move.
 
-Goal: let a person reuse their **Cook from your fridge** searches (with the recipes they opened) and their **weekly plans**. No passwords, no ratings, no personalised ranking.
+Goal: let a person reuse their **Cook from your fridge** searches (with the recipes they opened) and their **weekly plans**. No passwords, no personalised ranking. (The first version also said "no ratings"; since 2026-12-14 Admin and User can rate recipes, see §10 and D70.)
 
 ## 1. What changed from the first plan
 
@@ -99,3 +99,19 @@ The role key `recipe-recommender:role:v1` and the fridge key stay in `localStora
 | Routes | `GET /api/admin/overview`, `/interactions?user=&type=&limit=&offset=`, `/preferences`, `/saved-data`, `/recipes?q=&preview=&limit=&offset=`, `/knowledge-base`; 403 `admin_only` unless `x-demo-role: admin` |
 | Server | `AdminRepository` (`web/src/lib/server/admin/admin-repository.ts`), read only |
 | Tests | `admin-routes.test.ts` (status codes, paging, filters, data), `admin-data.test.tsx`, `e2e/admin.spec.ts` (every tab with axe, light/dark, desktop/mobile) |
+
+## 10. Ratings (2026-12-14)
+
+Admin and User can give a recipe 1 to 5 whole stars in the recipe drawer on **Cook from your fridge**, under the dataset's average rating (D70, plan in `docs/USER_RATINGS_PLAN.md`). Nothing ranks differently yet; Phase 2 builds a content-based profile from the stars (`docs/PHASE2_PLAN.md` §7).
+
+| What | Where |
+|---|---|
+| Table | `app_recipe_ratings`: primary key (`user_id`, `recipe_id`), `recipe_name`, `stars` (CHECK 1–5), `created_at`, `updated_at`, `recency`; index on `recipe_id`; migration `web/drizzle/app/0001_recipe_ratings.sql` |
+| Store | `listRatings`, `rateRecipe`, `removeRating` on `UserDataStore`, in all three stores. Rating again replaces the stars and keeps `created_at`; removing a missing rating answers `not_found`; the SQLite store refuses recipe ids that are not in `dataset_recipes` |
+| Log | `recipe_rated` (recipe name, stars, previous stars) and `rating_removed` in `app_interaction_events`, in the same transaction |
+| Routes | `GET /api/me/ratings`, `PUT /api/me/ratings/{recipeId}` (body `{ recipeName, stars }`), `DELETE /api/me/ratings/{recipeId}`; 403 Guest, 404 missing rating, 422 bad id, bad stars or unknown recipe |
+| UI | `web/src/features/fridge/recipe-rating.tsx`, copy in `web/src/content/ratings.ts`. Five native radio stars (44 px), hover preview, **Clear**, an `aria-live` line. A click saves at once; arrow keys save after a 600 ms pause. A failed save goes back to the saved stars. Guest sees **Switch to User** instead. The drawer header now says **Average** before the dataset rating |
+| Export and delete | **Download my data** includes `ratings`; **Delete saved data** removes them |
+| Admin | **Stored data** lists each role's ratings and labels "Recipe rated" and "Rating removed" |
+| Import safety | `app_recipe_ratings.recipe_id` is in `RECIPE_REFERENCES`, so `data:rebuild` stops before it would orphan a rating |
+| Tests | 6 new contract tests (25 in all) for the three stores, SQLite log/CHECK/cascade tests, route status codes, 6 component tests, `e2e/ratings.spec.ts` (rate, reload, axe light and dark; Guest prompt) |

@@ -9,10 +9,12 @@ import { type AppDatabase, IN_MEMORY_DATABASE, openAppDatabase } from "@/lib/ser
 import {
   describeUserDataStoreContract,
   planRequest,
+  rating,
   searchRequest,
   testStoreOptions,
 } from "@/lib/user-data/store-contract";
 
+import { datasetRecipeChecker } from "./server-store";
 import { SqliteUserDataStore } from "./sqlite-store";
 
 describeUserDataStoreContract(
@@ -108,5 +110,68 @@ describe("SqliteUserDataStore tables", () => {
     expect(countRows(reopened, "app_users")).toBe(2);
     expect(countRows(reopened, "app_saved_searches")).toBe(1);
     reopened.$client.close();
+  });
+});
+
+describe("SqliteUserDataStore ratings", () => {
+  let database: AppDatabase;
+  let store: SqliteUserDataStore;
+
+  beforeEach(() => {
+    database = openAppDatabase(IN_MEMORY_DATABASE);
+    store = new SqliteUserDataStore(database, testStoreOptions());
+  });
+
+  it("logs each rating with the previous stars, and each removal", async () => {
+    await store.rateRecipe("user", rating(42, 3));
+    await store.rateRecipe("user", rating(42, 5));
+    await store.removeRating("user", 42);
+
+    const events = await store.listInteractions("user");
+    expect(events.map((event) => [event.eventType, event.recipeId, event.details])).toEqual([
+      ["recipe_rated", 42, { recipeName: "Omelette 42", stars: 3, previousStars: null }],
+      ["recipe_rated", 42, { recipeName: "Omelette 42", stars: 5, previousStars: 3 }],
+      ["rating_removed", 42, { recipeName: "Omelette 42", previousStars: 5 }],
+    ]);
+  });
+
+  it("logs nothing when a rating is refused", async () => {
+    await expect(store.rateRecipe("user", rating(42, 9))).rejects.toMatchObject({ code: "validation_error" });
+    await expect(store.removeRating("user", 42)).rejects.toMatchObject({ code: "not_found" });
+    expect(await store.listInteractions("user")).toEqual([]);
+  });
+
+  it.each([0, 6])("refuses %s stars in the table itself", (stars) => {
+    const insert = database.$client.prepare(
+      "insert into app_recipe_ratings (user_id, recipe_id, recipe_name, stars, created_at, updated_at, recency) " +
+        "values ('user', 1, 'Omelette', ?, '2026-12-14', '2026-12-14', 1)",
+    );
+    expect(() => insert.run(stars)).toThrow(/CHECK constraint failed/);
+  });
+
+  it("refuses a recipe that is not in the data set", async () => {
+    const checked = new SqliteUserDataStore(database, { ...testStoreOptions(), recipeExists: (id) => id === 1 });
+    await checked.rateRecipe("user", rating(1, 4));
+    await expect(checked.rateRecipe("user", rating(2, 4))).rejects.toMatchObject({ code: "validation_error" });
+    expect(countRows(database, "app_recipe_ratings")).toBe(1);
+  });
+
+  it("removes a role's ratings when its user row is deleted", async () => {
+    await store.rateRecipe("user", rating(1, 4));
+    database.$client.prepare("delete from app_users where id = 'user'").run();
+    expect(countRows(database, "app_recipe_ratings")).toBe(0);
+  });
+});
+
+describe("datasetRecipeChecker", () => {
+  it("accepts any id before the data set is imported, then only the imported ids", () => {
+    const database = openAppDatabase(IN_MEMORY_DATABASE);
+    const recipeExists = datasetRecipeChecker(database);
+    expect(recipeExists(7)).toBe(true);
+
+    database.$client.exec(
+      "create table dataset_recipes (id integer primary key); insert into dataset_recipes values (7);",
+    );
+    expect([recipeExists(7), recipeExists(8)]).toEqual([true, false]);
   });
 });

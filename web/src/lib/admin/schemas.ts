@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { mealPlanSchema, savedSearchSchema, savingRoleSchema } from "@/lib/user-data/schemas";
+import { mealPlanSchema, recipeRatingSchema, savedSearchSchema, savingRoleSchema } from "@/lib/user-data/schemas";
 
 export const ADMIN_PAGE_SIZE = 25;
 export const ADMIN_MAX_PAGE_SIZE = 100;
@@ -66,6 +66,7 @@ export const userSavedDataSchema = z.object({
   userId: savingRoleSchema,
   searches: z.array(savedSearchSchema),
   plans: z.array(mealPlanSchema),
+  ratings: z.array(recipeRatingSchema),
 });
 
 export const recipeFeaturesSchema = z.object({

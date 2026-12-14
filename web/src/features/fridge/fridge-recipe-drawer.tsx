@@ -11,10 +11,12 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { Skeleton } from "@/components/ui/skeleton";
 import { fillTemplate } from "@/content/copy";
 import { FRIDGE_COPY } from "@/content/fridge";
+import { RATINGS_COPY } from "@/content/ratings";
 import { useRecipe, useSimilarRecipes } from "@/lib/api/queries";
 import type { FridgeItem } from "@/lib/api/schemas";
 
 import { HaveChips, MatchBar, MissingChips } from "./fridge-match";
+import { RecipeRating } from "./recipe-rating";
 
 const copy = FRIDGE_COPY.drawer;
 const SIMILAR_COUNT = 4;
@@ -166,6 +168,18 @@ function DrawerBody({ item, fits }: { item: FridgeItem; fits: string[] }) {
   );
 }
 
+function AverageRating({ rating }: { rating: number | null }) {
+  if (rating === null) {
+    return <RatingLabel rating={rating} />;
+  }
+  return (
+    <span className="inline-flex items-center gap-1">
+      <span className="text-muted-foreground">{RATINGS_COPY.averageLabel}</span>
+      <RatingLabel rating={rating} />
+    </span>
+  );
+}
+
 interface FridgeRecipeDrawerProps {
   item: FridgeItem | null;
   fits: string[];
@@ -184,8 +198,11 @@ export function FridgeRecipeDrawer({ item, fits, open, onOpenChange }: FridgeRec
               <SheetDescription>{copy.description}</SheetDescription>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-helper">
                 <DurationLabel minutes={item.recipe.durationMinutes} />
-                <RatingLabel rating={item.recipe.rating} />
+                <AverageRating rating={item.recipe.rating} />
                 <span className="text-muted-foreground">{item.recipe.category}</span>
+              </div>
+              <div className="pt-2">
+                <RecipeRating recipeId={item.recipe.id} recipeName={item.recipe.name} />
               </div>
             </SheetHeader>
             <DrawerBody item={item} fits={fits} />

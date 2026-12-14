@@ -3957,6 +3957,14 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
       route: "/pantry",
     },
     {
+      id: "component-recipe-rating",
+      name: "Your rating (1-5 stars) in the recipe drawer",
+      kind: "component",
+      status: "done",
+      path: "web/src/features/fridge/recipe-rating.tsx",
+      route: "/pantry",
+    },
+    {
       id: "api-fridge",
       name: "POST /api/fridge/recommendations",
       kind: "api",
@@ -4034,7 +4042,7 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
     },
     {
       id: "provider-user-data-store",
-      name: "Saved searches, plans, preferences and activity log (SQLite)",
+      name: "Saved searches, plans, ratings, preferences and activity log (SQLite)",
       kind: "provider",
       status: "done",
       path: "web/src/lib/server/user-data/sqlite-store.ts",
@@ -4052,6 +4060,12 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
       kind: "provider",
       status: "done",
       path: "web/src/lib/server/data/knowledge-base.ts",
+    },
+    {
+      id: "provider-ratings-user-profile",
+      name: "Personalisation from ratings (Phase 2)",
+      kind: "provider",
+      status: "planned",
     },
     {
       id: "page-admin",
@@ -4099,7 +4113,35 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
       concept: "user-item-rating-matrix",
       feature: "component-data-limitations",
       relation: "explains",
-      note: "Explains that the data has no per-user ratings, so there is no user-item matrix.",
+      note: "Explains that the data set has no per-user ratings, so there is no user-item matrix to learn from. The app now collects one for its two demo roles.",
+    },
+    {
+      concept: "user-item-rating-matrix",
+      feature: "component-recipe-rating",
+      relation: "implements",
+      note: "Each star rating a role gives is one entry r(u,i) of the matrix; with two demo roles the matrix has two rows.",
+      inferred: true,
+    },
+    {
+      concept: "user-item-rating-matrix",
+      feature: "provider-user-data-store",
+      relation: "implements",
+      note: "app_recipe_ratings stores the matrix as (user, recipe, stars) rows, one per role and recipe.",
+      inferred: true,
+    },
+    {
+      concept: "mean-tfidf-user-profile",
+      feature: "provider-ratings-user-profile",
+      relation: "implements",
+      note: "Planned: a role's profile is the rating-weighted average of the TF-IDF vectors of its rated recipes, centred on the role's mean so disliked recipes push the profile away. The deck averages liked recipes only.",
+      inferred: true,
+    },
+    {
+      concept: "cold-start",
+      feature: "provider-ratings-user-profile",
+      relation: "implements",
+      note: "Planned: with fewer than 3 ratings, or all ratings equal, there is no profile and the ranking stays as today.",
+      inferred: true,
     },
     {
       concept: "user-based-cf",

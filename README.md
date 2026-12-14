@@ -11,7 +11,7 @@ A local demo of a food-recipe recommender, built for a Master's project. It cove
 
 A hybrid (content + a small rating weight) and two yardsticks (random, highest rated) run alongside. There is no collaborative filtering: the data has no users (see *How it works → For researchers* in the app).
 
-**My kitchen** keeps your recent fridge searches (with the recipes you opened) and your saved weekly plans. Pick a role in the header: **User** or **Admin** saves, **Guest** (the default) saves nothing. There is no password, and the data stays in this browser for now; Phase 2 moves it to SQLite (D51, D52, [`docs/USER_DATA_PLAN.md`](docs/USER_DATA_PLAN.md)).
+**My kitchen** keeps your recent fridge searches (with the recipes you opened) and your saved weekly plans. Pick a role in the header: **User** or **Admin** saves, **Guest** (the default) saves nothing. There is no password, and the data stays in this browser for now; Phase 2 moves it to SQLite (D51, D52, [`docs/USER_DATA_PLAN.md`](docs/USER_DATA_PLAN.md)). User and Admin can also rate a recipe from 1 to 5 stars in the fridge recipe drawer; the stars are stored per role for the Phase 2 personalisation and change no ranking today (D70, [`docs/USER_RATINGS_PLAN.md`](docs/USER_RATINGS_PLAN.md)).
 
 **This is the Phase 1 preview (D47).** The app answers every request itself, from a fixed sample of 728 real recipes and simplified versions of the methods, and every page shows a **Preview data** badge. The whole data set is imported into SQLite (`data/app.db`); the app reads the 728 preview recipes from there (D53). The full recommendation service, the whole data set (58,424 recipes) and the evaluation are Phase 2: see [`docs/PHASE2_PLAN.md`](docs/PHASE2_PLAN.md).
 
@@ -155,6 +155,7 @@ erDiagram
   app_meal_plans ||--o{ app_meal_plan_items : contains
   app_users ||--o{ app_user_preferences : has
   app_users ||--o{ app_interaction_events : logs
+  app_users ||--o{ app_recipe_ratings : rates
   app_users {
     text id PK "admin or user"
     text role
@@ -191,10 +192,18 @@ erDiagram
     text preference_key PK "fridge"
     text value_json
   }
+  app_recipe_ratings {
+    text user_id PK, FK
+    integer recipe_id PK
+    text recipe_name
+    integer stars "1 to 5"
+    text created_at
+    text updated_at
+  }
   app_interaction_events {
     integer id PK
     text user_id FK
-    text event_type "search_saved, recipe_opened, plan_saved, ..."
+    text event_type "search_saved, recipe_opened, recipe_rated, ..."
     integer recipe_id "the item, when there is one"
     text details_json
     text occurred_at
@@ -204,6 +213,7 @@ erDiagram
 | Need | Stored in |
 |---|---|
 | Interactions of users with items | `app_interaction_events` (every save, open, update and delete, with the recipe id) and `app_search_opened_recipes` (rank, bucket and open count per recipe) |
+| Explicit ratings (1–5 stars per role) | `app_recipe_ratings`, one row per role and recipe, set in the fridge recipe drawer; collected now, used by the Phase 2 content-based profile (D70) |
 | User preferences | `app_user_preferences` (the fridge: ingredients, staples, exclusions, diet, time, dish types) and the settings saved with each plan |
 | Item features | the `dataset_` tables above |
 | Knowledge base | `kb_word_lists`, `kb_word_mappings`, `kb_ingredient_groups`: ingredient synonyms and families, staples, diet words; written from the code rules each start (D58) |
@@ -220,12 +230,12 @@ Decisions: D56–D59 in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 | Command | What it runs |
 |---|---|
-| `npm test` | Vitest: components, copy, the preview engine, the API routes, the knowledge-base synonym groups against the false-friend list and the dataset dictionary, and data checks on `data/app.db` (run `npm run data:rebuild` first): integrity (counts, foreign keys, no orphans) and parity (559 API calls answer exactly as the approved snapshots in `web/src/test/golden/`, recorded again after the cleaning, D66). The saved-data contract (17 tests) runs against the browser store, the SQLite store and the `/api/me` routes; the `/api/admin` routes are checked for status codes, paging and filters; the knowledge-base tables are checked against the code rules |
+| `npm test` | Vitest: components, copy, the preview engine, the API routes, the knowledge-base synonym groups against the false-friend list and the dataset dictionary, and data checks on `data/app.db` (run `npm run data:rebuild` first): integrity (counts, foreign keys, no orphans) and parity (559 API calls answer exactly as the approved snapshots in `web/src/test/golden/`, recorded again after the cleaning, D66). The saved-data contract (25 tests, ratings included) runs against the browser store, the SQLite store and the `/api/me` routes; the `/api/admin` routes are checked for status codes, paging and filters; the knowledge-base tables are checked against the code rules |
 | `npm run lint` | ESLint, Prettier and TypeScript |
 | `npm run golden:diff` | After a re-import: compares fresh golden answers (captured into `data/parity/after/` with the command in [`data-cleaning/README.md`](data-cleaning/README.md#golden-diff)) with the committed snapshots and writes `data/parity-diff.md`, naming the cleaning rule behind every change. With `-- --before-database <backup>` it also explains rankings that moved because of the merges. Unexplained changes come first |
 | `npm run test:cleaning` | pytest for the Python data tools: the import (user tables untouched, rollback on failure, the preview sample), reading the cleaned files back, the golden diff, every text and ingredient rule on real examples, the false-friend guard, idempotence (Hypothesis), the rule files, duplicates, the review files and the contract with the import |
 | `npm run lint:cleaning` | Ruff for the Python code |
-| `npm run e2e` | Playwright in Microsoft Edge: the fridge smoke test (add 3 ingredients, see results, open a recipe), the planner smoke test, the saved-data flow (User and Guest roles), the Admin Stored data page (every tab) and an axe accessibility check of every page (light/dark, desktop/mobile) |
+| `npm run e2e` | Playwright in Microsoft Edge: the fridge smoke test (add 3 ingredients, see results, open a recipe), the planner smoke test, the saved-data flow (User and Guest roles), rating a recipe in the drawer (rate, reload, still rated; Guest prompt), the Admin Stored data page (every tab) and an axe accessibility check of every page (light/dark, desktop/mobile) |
 
 ## Documents
 
@@ -240,6 +250,7 @@ Decisions: D56–D59 in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 - `docs/COOK_FROM_FRIDGE_PLAN.md`: the approved plan for the fridge feature (flow, contract, scoring, knowledge mapping)
 - `docs/CSV_TO_SQLITE_PLAN.md`: the move of the data set into SQLite: schema, mapping, parity and timings
 - `docs/USER_DATA_PLAN.md`: roles, saved searches and plans, and how they move to SQLite
+- `docs/USER_RATINGS_PLAN.md`: recipe ratings per role (table, API, drawer UI) and the Phase 2 profile built from them
 - `docs/course-map/KNOWLEDGE_MAP.md`: the internal Course map (`docs/course-map/course-map.html`), which links course concepts to site features, and how to update it
 - `docs/PHASE2_PLAN.md`: the recommendation service, the evaluation and its target results, SQLite storage, and where the archived Phase 2 code is
 

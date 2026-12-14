@@ -5,6 +5,10 @@ import {
   type MealPlan,
   type OpenedRecipeRequest,
   openedRecipeRequestSchema,
+  type RateRecipeRequest,
+  rateRecipeRequestSchema,
+  type RecipeRating,
+  recipeIdSchema,
   SEARCH_HISTORY_LIMIT,
   type SavedSearch,
   type SaveMealPlanRequest,
@@ -47,7 +51,7 @@ export interface LocalStoreOptions {
 
 export const USER_DATA_KEY_PREFIX = "recipe-recommender:user-data:v1:";
 
-const EMPTY_DATA: StoredUserData = { version: 1, searches: [], plans: [] };
+const EMPTY_DATA: StoredUserData = { version: 1, searches: [], plans: [], ratings: [] };
 
 function storageKey(role: SavingRole): string {
   return `${USER_DATA_KEY_PREFIX}${role}`;
@@ -180,6 +184,30 @@ export class LocalUserDataStore implements UserDataStore {
     this.write(role, { ...data, plans: data.plans.filter((item) => item.id !== planId) });
   }
 
+  async listRatings(role: SavingRole): Promise<RecipeRating[]> {
+    return newestFirst(this.read(role).ratings);
+  }
+
+  async rateRecipe(role: SavingRole, rating: RateRecipeRequest): Promise<RecipeRating> {
+    const input = validated(rateRecipeRequestSchema, rating);
+    const data = this.read(role);
+    const now = this.now();
+    const previous = data.ratings.find((saved) => saved.recipeId === input.recipeId);
+    const saved: RecipeRating = { ...input, createdAt: previous?.createdAt ?? now, updatedAt: now };
+    const others = data.ratings.filter((item) => item.recipeId !== input.recipeId);
+    this.write(role, { ...data, ratings: [saved, ...others] });
+    return saved;
+  }
+
+  async removeRating(role: SavingRole, recipeId: number): Promise<void> {
+    const id = validated(recipeIdSchema, recipeId);
+    const data = this.read(role);
+    if (!data.ratings.some((item) => item.recipeId === id)) {
+      throw notFound("That rating");
+    }
+    this.write(role, { ...data, ratings: data.ratings.filter((item) => item.recipeId !== id) });
+  }
+
   async exportData(role: SavingRole): Promise<UserDataExport> {
     const data = this.read(role);
     return {
@@ -187,6 +215,7 @@ export class LocalUserDataStore implements UserDataStore {
       role,
       searches: newestFirst(data.searches),
       plans: plansInDisplayOrder(data.plans),
+      ratings: newestFirst(data.ratings),
     };
   }
 

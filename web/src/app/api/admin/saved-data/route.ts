@@ -8,8 +8,8 @@ export function GET(request: NextRequest) {
   return adminGet(request, z.object({}), ({ userData }) =>
     Promise.all(
       SAVING_ROLES.map(async (userId) => {
-        const { searches, plans } = await userData.exportData(userId);
-        return { userId, searches, plans };
+        const { searches, plans, ratings } = await userData.exportData(userId);
+        return { userId, searches, plans, ratings };
       }),
     ),
   );

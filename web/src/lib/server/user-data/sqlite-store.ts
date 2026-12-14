@@ -4,6 +4,7 @@ import {
   appInteractionEvents,
   appMealPlanItems,
   appMealPlans,
+  appRecipeRatings,
   appSavedSearches,
   appSearchOpenedRecipes,
   appUserPreferences,
@@ -17,6 +18,10 @@ import {
   type OpenedRecipeRequest,
   openedRecipeRequestSchema,
   type PlannerSettingsSnapshot,
+  type RateRecipeRequest,
+  rateRecipeRequestSchema,
+  type RecipeRating,
+  recipeIdSchema,
   SEARCH_HISTORY_LIMIT,
   type SavedSearch,
   type SaveMealPlanRequest,
@@ -29,7 +34,7 @@ import {
   updateMealPlanRequestSchema,
   type UserDataExport,
 } from "@/lib/user-data/schemas";
-import type { UserDataStore } from "@/lib/user-data/store";
+import { UserDataError, type UserDataStore } from "@/lib/user-data/store";
 import {
   firstFreePlanName,
   notFound,
@@ -45,6 +50,7 @@ export interface SqliteStoreOptions {
   clock?: () => Date;
   createId?: () => string;
   historyLimit?: number;
+  recipeExists?: (recipeId: number) => boolean;
 }
 
 export const INTERACTION_TYPES = [
@@ -56,6 +62,8 @@ export const INTERACTION_TYPES = [
   "plan_duplicated",
   "plan_deleted",
   "preference_saved",
+  "recipe_rated",
+  "rating_removed",
 ] as const;
 
 export type InteractionType = (typeof INTERACTION_TYPES)[number];
@@ -82,7 +90,9 @@ type Transaction = Parameters<Parameters<AppDatabase["transaction"]>[0]>[0];
 type Executor = AppDatabase | Transaction;
 type SearchRow = typeof appSavedSearches.$inferSelect;
 type PlanRow = typeof appMealPlans.$inferSelect;
-type RecencyTable = typeof appSavedSearches | typeof appSearchOpenedRecipes | typeof appMealPlans;
+type RatingRow = typeof appRecipeRatings.$inferSelect;
+type RecencyTable =
+  typeof appSavedSearches | typeof appSearchOpenedRecipes | typeof appMealPlans | typeof appRecipeRatings;
 
 function nextRecency(executor: Executor, table: RecencyTable): number {
   const [row] = executor
@@ -90,6 +100,16 @@ function nextRecency(executor: Executor, table: RecencyTable): number {
     .from(table)
     .all();
   return (row?.latest ?? 0) + 1;
+}
+
+function toRecipeRating(row: RatingRow): RecipeRating {
+  return {
+    recipeId: row.recipeId,
+    recipeName: row.recipeName,
+    stars: row.stars,
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
+  };
 }
 
 function recipeIdsOf(items: readonly MealPlanItem[]): number[] {
@@ -101,12 +121,14 @@ export class SqliteUserDataStore implements UserDataStore {
   private readonly clock: () => Date;
   private readonly createId: () => string;
   private readonly historyLimit: number;
+  private readonly recipeExists: (recipeId: number) => boolean;
 
   constructor(database: AppDatabase, options: SqliteStoreOptions = {}) {
     this.database = database;
     this.clock = options.clock ?? (() => new Date());
     this.createId = options.createId ?? (() => crypto.randomUUID());
     this.historyLimit = options.historyLimit ?? SEARCH_HISTORY_LIMIT;
+    this.recipeExists = options.recipeExists ?? (() => true);
   }
 
   async listSearches(role: SavingRole, limit: number): Promise<SavedSearch[]> {
@@ -299,12 +321,65 @@ export class SqliteUserDataStore implements UserDataStore {
     });
   }
 
+  async listRatings(role: SavingRole): Promise<RecipeRating[]> {
+    return this.ratingsOf(this.database, role);
+  }
+
+  async rateRecipe(role: SavingRole, rating: RateRecipeRequest): Promise<RecipeRating> {
+    const input = validated(rateRecipeRequestSchema, rating);
+    if (!this.recipeExists(input.recipeId)) {
+      throw new UserDataError("validation_error", `There is no recipe with the id ${input.recipeId}.`);
+    }
+    const now = this.now();
+    return this.database.transaction((transaction) => {
+      const previous = this.findRating(transaction, role, input.recipeId);
+      const row: RatingRow = {
+        userId: role,
+        ...input,
+        createdAt: previous?.createdAt ?? now,
+        updatedAt: now,
+        recency: nextRecency(transaction, appRecipeRatings),
+      };
+      transaction
+        .insert(appRecipeRatings)
+        .values(row)
+        .onConflictDoUpdate({ target: [appRecipeRatings.userId, appRecipeRatings.recipeId], set: row })
+        .run();
+      this.log(transaction, role, {
+        eventType: "recipe_rated",
+        recipeId: input.recipeId,
+        details: { recipeName: input.recipeName, stars: input.stars, previousStars: previous?.stars ?? null },
+      });
+      return toRecipeRating(row);
+    });
+  }
+
+  async removeRating(role: SavingRole, recipeId: number): Promise<void> {
+    const id = validated(recipeIdSchema, recipeId);
+    this.database.transaction((transaction) => {
+      const previous = this.findRating(transaction, role, id);
+      if (!previous) {
+        throw notFound("That rating");
+      }
+      transaction
+        .delete(appRecipeRatings)
+        .where(and(eq(appRecipeRatings.userId, role), eq(appRecipeRatings.recipeId, id)))
+        .run();
+      this.log(transaction, role, {
+        eventType: "rating_removed",
+        recipeId: id,
+        details: { recipeName: previous.recipeName, previousStars: previous.stars },
+      });
+    });
+  }
+
   async exportData(role: SavingRole): Promise<UserDataExport> {
     return {
       exportedAt: this.now(),
       role,
       searches: this.searchesOf(this.database, role, Number.MAX_SAFE_INTEGER),
       plans: this.plansOf(this.database, role),
+      ratings: this.ratingsOf(this.database, role),
     };
   }
 
@@ -312,6 +387,7 @@ export class SqliteUserDataStore implements UserDataStore {
     this.database.transaction((transaction) => {
       transaction.delete(appSavedSearches).where(eq(appSavedSearches.userId, role)).run();
       transaction.delete(appMealPlans).where(eq(appMealPlans.userId, role)).run();
+      transaction.delete(appRecipeRatings).where(eq(appRecipeRatings.userId, role)).run();
       transaction.delete(appUserPreferences).where(eq(appUserPreferences.userId, role)).run();
       transaction.delete(appInteractionEvents).where(eq(appInteractionEvents.userId, role)).run();
     });
@@ -396,6 +472,24 @@ export class SqliteUserDataStore implements UserDataStore {
       throw notFound("That plan");
     }
     return plan;
+  }
+
+  private findRating(executor: Executor, role: SavingRole, recipeId: number): RatingRow | undefined {
+    return executor
+      .select()
+      .from(appRecipeRatings)
+      .where(and(eq(appRecipeRatings.userId, role), eq(appRecipeRatings.recipeId, recipeId)))
+      .get();
+  }
+
+  private ratingsOf(executor: Executor, role: SavingRole): RecipeRating[] {
+    const rows = executor
+      .select()
+      .from(appRecipeRatings)
+      .where(eq(appRecipeRatings.userId, role))
+      .orderBy(desc(appRecipeRatings.updatedAt), desc(appRecipeRatings.recency))
+      .all();
+    return rows.map(toRecipeRating);
   }
 
   private findPlanByWeekAndName(

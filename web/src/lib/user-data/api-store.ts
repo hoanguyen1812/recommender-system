@@ -14,6 +14,9 @@ import {
   type MealPlan,
   mealPlanSchema,
   type OpenedRecipeRequest,
+  type RateRecipeRequest,
+  type RecipeRating,
+  recipeRatingSchema,
   type SavedSearch,
   savedSearchSchema,
   type SaveMealPlanRequest,
@@ -24,6 +27,8 @@ import {
   userDataExportSchema,
 } from "./schemas";
 import { UserDataError, type UserDataErrorCode, type UserDataStore } from "./store";
+
+const ratingListSchema = z.object({ ratings: z.array(recipeRatingSchema) });
 
 export type FetchFunction = (url: string, init: RequestInit) => Promise<Response>;
 
@@ -97,6 +102,20 @@ export class ApiUserDataStore implements UserDataStore {
 
   async deletePlan(role: SavingRole, planId: string): Promise<void> {
     await this.request(role, "DELETE", `/plans/${idPath(planId)}`);
+  }
+
+  async listRatings(role: SavingRole): Promise<RecipeRating[]> {
+    const { ratings } = await this.read(role, "/ratings", ratingListSchema);
+    return ratings;
+  }
+
+  rateRecipe(role: SavingRole, rating: RateRecipeRequest): Promise<RecipeRating> {
+    const { recipeId, ...body } = rating;
+    return this.write(role, "PUT", `/ratings/${recipeId}`, body, recipeRatingSchema);
+  }
+
+  async removeRating(role: SavingRole, recipeId: number): Promise<void> {
+    await this.request(role, "DELETE", `/ratings/${recipeId}`);
   }
 
   exportData(role: SavingRole): Promise<UserDataExport> {

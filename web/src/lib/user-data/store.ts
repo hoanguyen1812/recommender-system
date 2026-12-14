@@ -1,6 +1,8 @@
 import type {
   MealPlan,
   OpenedRecipeRequest,
+  RateRecipeRequest,
+  RecipeRating,
   SavedSearch,
   SaveMealPlanRequest,
   SaveSearchRequest,
@@ -32,6 +34,9 @@ export interface UserDataStore {
   updatePlan(role: SavingRole, planId: string, changes: UpdateMealPlanRequest): Promise<void>;
   duplicatePlanToNextWeek(role: SavingRole, planId: string): Promise<MealPlan>;
   deletePlan(role: SavingRole, planId: string): Promise<void>;
+  listRatings(role: SavingRole): Promise<RecipeRating[]>;
+  rateRecipe(role: SavingRole, rating: RateRecipeRequest): Promise<RecipeRating>;
+  removeRating(role: SavingRole, recipeId: number): Promise<void>;
   exportData(role: SavingRole): Promise<UserDataExport>;
   clearData(role: SavingRole): Promise<void>;
 }
