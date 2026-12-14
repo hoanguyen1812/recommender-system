@@ -6,15 +6,68 @@ The full design, with every rule and the reasons, is in [`docs/DATA_CLEANING_PLA
 
 ## Run it
 
-From the repo root, in PowerShell, one command does everything: it cleans the CSV, backs up the database and imports the clean data.
+One command does everything: it cleans the CSV, backs up the database and imports the clean data.
+
+### Before the first run
+
+You need two tools, installed once:
+
+| Tool | Check it | Install it |
+|---|---|---|
+| Node.js 22 or later | `node --version` | <https://nodejs.org> |
+| uv (runs the Python code) | `uv --version` | `winget install astral-sh.uv` |
+
+You do not install Python yourself: on the first run, `uv` downloads Python 3.12 and the exact package versions in `uv.lock`. Run `npm install` once in the repo root, as the main [README](../README.md) says.
+
+### Where to run it
+
+Open PowerShell (the Terminal panel in your editor, or a PowerShell window) and go to the **repo root**, the folder that holds `package.json`. Running from `data-cleaning/` or `web/` does not find the commands.
 
 ```powershell
-npm run data:rebuild
+cd D:\Projects\recommender-system
 ```
 
-`uv` downloads Python 3.12 and the pinned packages (`uv.lock`) on first use. The run takes about 90 seconds: one minute to clean all 58,424 recipes and 30 seconds to import them. It prints one line per step, so you can follow it live.
+Use your own path if the repo is somewhere else.
 
-Three more commands are for later, after the first run:
+### Run the pipeline
+
+1. Stop the web app if it is running (`Ctrl+C` in the window that runs `npm run dev`). It holds the database open, and it only reads the new data after a restart.
+2. Run the pipeline:
+
+   ```powershell
+   npm run data:rebuild
+   ```
+
+3. Start the web app again:
+
+   ```powershell
+   npm run dev
+   ```
+
+The run takes about 90 seconds: one minute to clean all 58,424 recipes and 30 seconds to import them. It prints one line per step, so you can follow it live:
+
+```text
+Step 1: reading and checking ...\Requirements\all_recipe.csv
+Step 2: cleaning names, descriptions and directions
+Step 3: giving every ingredient one name
+Step 4: merging repeated ingredients inside each recipe
+Step 5: marking duplicate recipes
+Step 6: flagging doubtful values and building the clean recipes
+  read 58424 rows; cleaned 58424, rejected 0
+Step 7: writing the clean files, the report and the review lists
+  review queue: 0 ingredient names, 280 text flags, 5914 spelling words, 3 brand phrases
+Step 8: backing up data/app.db and importing the clean files
+Imported 58424 cleaned recipes (cleaning 1.0.0)
+Preview sample: 728 of 728 recipes found
+```
+
+If a row is rejected, the run stops before step 7 and lists each rejected row with its line number and the reason. Nothing is written and the database is not touched. Fix the row's cause, or run `npm run data:rebuild -- --allow-rejects` to go on without it.
+
+You can run it as often as you like. Each run backs up `data/app.db` to `data/backups/` first and rebuilds only the `dataset_*` tables, so your saved plans and searches stay.
+
+### Other commands
+
+Three more commands are for later, after the first run. Run them from the repo root too:
 
 | Command | When you use it |
 |---|---|
