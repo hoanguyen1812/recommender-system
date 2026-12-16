@@ -1,6 +1,6 @@
 # Recipe ratings per role
 
-Status: **built** (approved and built 2026-12-14). Decision: D70. D69 was already taken by the data pipeline decision, so this plan uses the next free number.
+Status: **built** (approved and built 2026-12-14). Decision: D70. D69 was already taken by the data pipeline decision, so this plan uses the next free number. Since 2026-12-16 the recipe page has **Your rating** too, and the component moved to `web/src/features/recipes/recipe-rating.tsx` (D72); the rest of this plan describes the first version.
 
 Goal: Admin and User can give a recipe **1 to 5 whole stars** in the recipe drawer on **Cook from your fridge**. The stars are stored per role in `data/app.db`, so the Phase 2 Python service can build a content-based user profile from them. This step only **collects** ratings; nothing ranks differently, and the 559 golden API responses stay identical.
 

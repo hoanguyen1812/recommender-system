@@ -333,6 +333,11 @@ Each entry records the decision, the alternatives considered and why this one wa
 - **Decision:** the "How we picked these" panel no longer shows "Course ideas behind this", the list of course terms with their lecture deck and page. The rules, the four scoring factors and their weights stay. This reverses the part of D48 that cites the lectures on the site; the Course map keeps the sources. Its links from this panel to "When to use knowledge-based recommenders" and "Strengths of knowledge-based systems" are removed, because only those notes explained them.
 - **Why:** the student asked to remove it from the website.
 
+## D72 The recipe page has "Your rating" too (2026-12-16)
+- **Decision:** the recipe page (`/recipes/[id]`) shows the same **Your rating** stars as the fridge drawer, under the facts line, and writes **Average** before the dataset rating. This extends D70, which kept ratings to the drawer. The component moves to `web/src/features/recipes/recipe-rating.tsx` because both screens use it. Recipe cards and lists still show only the average.
+- **Why:** the student asked for the rating on every screen with recipe details. Those are the drawer and the recipe page, which every other list links to.
+- **Outcome:** same store, routes and log events as D70; no ranking changes.
+
 ## D73 Dish type is removed (2026-12-16)
 - **Decision:** the app no longer has a dish type (Main, Dessert, Salad and so on). The filters, badges, fridge card icons, chart, glossary entry, API fields, the planners' default dish types and the `category` column of `dataset_recipes` are gone. The source's own column stays as `source_category`.
 - **Why:** it was not in the data set. `recipe_category_name` is `Recipes` for all 58,424 rows, so the import guessed a dish type from words in the recipe name; 7,253 recipes ended up as Other and some in the wrong type. In the Phase 2 ablation, dish type on its own scored 0.000 NDCG@10.

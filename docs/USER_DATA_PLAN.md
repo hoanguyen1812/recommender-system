@@ -102,7 +102,7 @@ The role key `recipe-recommender:role:v1` and the fridge key stay in `localStora
 
 ## 10. Ratings (2026-12-14)
 
-Admin and User can give a recipe 1 to 5 whole stars in the recipe drawer on **Cook from your fridge**, under the dataset's average rating (D70, plan in `docs/USER_RATINGS_PLAN.md`). Nothing ranks differently yet; Phase 2 builds a content-based profile from the stars (`docs/PHASE2_PLAN.md` §7).
+Admin and User can give a recipe 1 to 5 whole stars in the recipe drawer on **Cook from your fridge** and, since 2026-12-16, on the recipe page (D72), under the dataset's average rating (D70, plan in `docs/USER_RATINGS_PLAN.md`). Nothing ranks differently yet; Phase 2 builds a content-based profile from the stars (`docs/PHASE2_PLAN.md` §7).
 
 | What | Where |
 |---|---|
@@ -110,7 +110,7 @@ Admin and User can give a recipe 1 to 5 whole stars in the recipe drawer on **Co
 | Store | `listRatings`, `rateRecipe`, `removeRating` on `UserDataStore`, in all three stores. Rating again replaces the stars and keeps `created_at`; removing a missing rating answers `not_found`; the SQLite store refuses recipe ids that are not in `dataset_recipes` |
 | Log | `recipe_rated` (recipe name, stars, previous stars) and `rating_removed` in `app_interaction_events`, in the same transaction |
 | Routes | `GET /api/me/ratings`, `PUT /api/me/ratings/{recipeId}` (body `{ recipeName, stars }`), `DELETE /api/me/ratings/{recipeId}`; 403 Guest, 404 missing rating, 422 bad id, bad stars or unknown recipe |
-| UI | `web/src/features/fridge/recipe-rating.tsx`, copy in `web/src/content/ratings.ts`. Five native radio stars (44 px), hover preview, **Clear**, an `aria-live` line. A click saves at once; arrow keys save after a 600 ms pause. A failed save goes back to the saved stars. Guest sees **Switch to User** instead. The drawer header now says **Average** before the dataset rating |
+| UI | `web/src/features/recipes/recipe-rating.tsx`, copy in `web/src/content/ratings.ts`. Five native radio stars (44 px), hover preview, **Clear**, an `aria-live` line. A click saves at once; arrow keys save after a 600 ms pause. A failed save goes back to the saved stars. Guest sees **Switch to User** instead. The drawer header and the recipe page say **Average** before the dataset rating |
 | Export and delete | **Download my data** includes `ratings`; **Delete saved data** removes them |
 | Admin | **Stored data** lists each role's ratings and labels "Recipe rated" and "Rating removed" |
 | Import safety | `app_recipe_ratings.recipe_id` is in `RECIPE_REFERENCES`, so `data:rebuild` stops before it would orphan a rating |

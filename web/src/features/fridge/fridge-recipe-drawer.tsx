@@ -5,18 +5,17 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { ErrorState } from "@/components/feedback/error-state";
-import { DurationLabel, RatingLabel } from "@/components/recipes/recipe-meta";
+import { AverageRating, DurationLabel } from "@/components/recipes/recipe-meta";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { fillTemplate } from "@/content/copy";
 import { FRIDGE_COPY } from "@/content/fridge";
-import { RATINGS_COPY } from "@/content/ratings";
+import { RecipeRating } from "@/features/recipes/recipe-rating";
 import { useRecipe, useSimilarRecipes } from "@/lib/api/queries";
 import type { FridgeItem } from "@/lib/api/schemas";
 
 import { HaveChips, MatchBar, MissingChips } from "./fridge-match";
-import { RecipeRating } from "./recipe-rating";
 
 const copy = FRIDGE_COPY.drawer;
 const SIMILAR_COUNT = 4;
@@ -165,18 +164,6 @@ function DrawerBody({ item, fits }: { item: FridgeItem; fits: string[] }) {
         </Link>
       </Button>
     </div>
-  );
-}
-
-function AverageRating({ rating }: { rating: number | null }) {
-  if (rating === null) {
-    return <RatingLabel rating={rating} />;
-  }
-  return (
-    <span className="inline-flex items-center gap-1">
-      <span className="text-muted-foreground">{RATINGS_COPY.averageLabel}</span>
-      <RatingLabel rating={rating} />
-    </span>
   );
 }
 

@@ -168,6 +168,9 @@ const RATED_RECIPE = {
   createdAt: SAVED_AT,
   updatedAt: SAVED_AT,
 };
+
+const RATED_LASAGNA = { ...RATED_RECIPE, recipeId: 135599, recipeName: "Lasagna" };
+
 const ADMIN_ROLE: StorageSeed = { [ROLE_KEY]: "admin" };
 
 function cardWith(page: ShotPage, inner: ShotLocator): ShotLocator {
@@ -195,7 +198,15 @@ async function makePlannerImpossible(page: ShotPage): Promise<void> {
 export const SCREENSHOT_TARGETS: readonly ScreenshotTarget[] = [
   { feature: "page-home", route: "/" },
   { feature: "page-recipes", route: "/recipes" },
-  { feature: "page-recipe-detail", route: "/recipes/135599" },
+  {
+    feature: "page-recipe-detail",
+    route: "/recipes/135599",
+    storage: USER_ROLE,
+    savedData: { ...SAVED_USER_DATA, ratings: [RATED_LASAGNA] },
+    prepare: async (page) => {
+      await page.getByRole("button", { name: "Clear", exact: true }).waitFor();
+    },
+  },
   { feature: "page-planner", route: "/planner" },
   { feature: "page-pantry", route: "/pantry", fridge: CHICKEN_FRIDGE },
   { feature: "page-group", route: "/group" },

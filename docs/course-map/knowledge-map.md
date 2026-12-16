@@ -132,7 +132,7 @@ flowchart LR
   f_component_how_we_picked["How we picked these (done)"]
   f_component_fridge_no_results["No-results relaxation (done)"]
   f_component_fridge_recipe_drawer["Recipe drawer with missing items (done)"]
-  f_component_recipe_rating["Your rating (1-5 stars) in the recipe drawer (done)"]
+  f_component_recipe_rating["Your rating (1-5 stars) in the recipe drawer and on the recipe page (done)"]
   f_api_fridge["POST /api/fridge/recommendations (placeholder)"]
   f_api_ingredients["GET /api/ingredients (placeholder)"]
   f_api_ingredients_resolve["POST /api/ingredients/resolve (placeholder)"]
@@ -374,7 +374,7 @@ flowchart LR
 | Creating a top-N list | Creating Recommendations: predict all unrated items, sort, present top n | ws_2026_1 p. 24 | visualises | Cook from your fridge | placeholder | Cook from your fridge shows ranked recipes, best first, grouped by how many ingredients you still need. |
 | Similar users and similar items | Similar Items / Similar Users (sloppy vs. more precise definition) | ws_2026_1 p. 4–7 | implements | Recipe and More like this | placeholder | More like this finds recipes similar to the one you opened (similar items; there are no users to compare). |
 | User-item rating matrix | User-Item-Matrix (ratings r_{u,i}, row and column averages) | ws_2026_1 p. 4, 14–20 | explains | Data limitations and why no CF | done | Explains that the data set has no per-user ratings, so there is no user-item matrix to learn from. The app now collects one for its two demo roles. |
-| User-item rating matrix | User-Item-Matrix (ratings r_{u,i}, row and column averages) | ws_2026_1 p. 4, 14–20 | implements | Your rating (1-5 stars) in the recipe drawer | done | Each star rating a role gives is one entry r(u,i) of the matrix; with two demo roles the matrix has two rows. |
+| User-item rating matrix | User-Item-Matrix (ratings r_{u,i}, row and column averages) | ws_2026_1 p. 4, 14–20 | implements | Your rating (1-5 stars) in the recipe drawer and on the recipe page | done | Each star rating a role gives is one entry r(u,i) of the matrix; with two demo roles the matrix has two rows. |
 | User-item rating matrix | User-Item-Matrix (ratings r_{u,i}, row and column averages) | ws_2026_1 p. 4, 14–20 | implements | Saved searches, plans, ratings, preferences and activity log (SQLite) | done | app_recipe_ratings stores the matrix as (user, recipe, stars) rows, one per role and recipe. |
 | Average-profile nearest neighbours | p(u) = 1/\|Iu+\| · Σ_{x∈Iu+} tf-idf(x); Option 1 – Simple Nearest Neighbor Approach (k most similar unseen items) | ws_2026_3 p. 29–31 | implements | Personalisation from ratings (Phase 2) | planned | Planned: a role's profile is the rating-weighted average of the TF-IDF vectors of its rated recipes, centred on the role's mean so disliked recipes push the profile away. The deck averages liked recipes only. |
 | Cold start | Cold-start problem (new user / new item) | ws_2026_3 p. 19–24; ws_2026_4 p. 7, 28; ws_2026_5 p. 4, 10, 17 | implements | Personalisation from ratings (Phase 2) | planned | Planned: with fewer than 3 ratings, or all ratings equal, there is no profile and the ranking stays as today. |

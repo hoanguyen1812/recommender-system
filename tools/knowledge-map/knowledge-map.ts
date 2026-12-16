@@ -3958,10 +3958,10 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
     },
     {
       id: "component-recipe-rating",
-      name: "Your rating (1-5 stars) in the recipe drawer",
+      name: "Your rating (1-5 stars) in the recipe drawer and on the recipe page",
       kind: "component",
       status: "done",
-      path: "web/src/features/fridge/recipe-rating.tsx",
+      path: "web/src/features/recipes/recipe-rating.tsx",
       route: "/pantry",
     },
     {
