@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { RecipeRating } from "@/features/recipes/recipe-rating";
 import { SimilarRecipes } from "@/features/recipes/similar-recipes";
 import { ApiError } from "@/lib/api/client";
 import { useRecipe } from "@/lib/api/queries";
@@ -83,7 +84,10 @@ function RecipeBody({ recipe }: { recipe: Recipe }) {
           </span>
         </div>
         <h1 className="text-page tracking-tight text-balance">{recipe.name}</h1>
-        <RecipeFacts recipe={recipe} />
+        <RecipeFacts recipe={recipe} labelAverageRating />
+        <div className="max-w-md">
+          <RecipeRating recipeId={recipe.id} recipeName={recipe.name} />
+        </div>
         {recipe.description ? (
           <p className="max-w-3xl text-pretty text-muted-foreground">{recipe.description}</p>
         ) : null}

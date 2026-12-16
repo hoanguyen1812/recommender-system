@@ -141,7 +141,7 @@ The swap:
 
 ### 7. Personalisation from ratings (D70)
 
-Since 2026-12-14 Admin and User can rate a recipe from 1 to 5 whole stars in the fridge drawer (`docs/USER_RATINGS_PLAN.md`). Phase 1 only stores them; Phase 2 uses them for a content-based user profile. Collaborative filtering stays out (D1): two demo roles are two rows of a user–item matrix, far too few neighbours.
+Since 2026-12-14 Admin and User can rate a recipe from 1 to 5 whole stars in the fridge drawer, and since 2026-12-16 also on the recipe page (`docs/USER_RATINGS_PLAN.md`, D72). Phase 1 only stores them; Phase 2 uses them for a content-based user profile. Collaborative filtering stays out (D1): two demo roles are two rows of a user–item matrix, far too few neighbours.
 
 | Part | Plan |
 |---|---|

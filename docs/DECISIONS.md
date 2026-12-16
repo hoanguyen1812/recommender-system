@@ -332,3 +332,8 @@ Each entry records the decision, the alternatives considered and why this one wa
 ## D71 The course notes leave the fridge page (2026-12-16)
 - **Decision:** the "How we picked these" panel no longer shows "Course ideas behind this", the list of course terms with their lecture deck and page. The rules, the four scoring factors and their weights stay. This reverses the part of D48 that cites the lectures on the site; the Course map keeps the sources. Its links from this panel to "When to use knowledge-based recommenders" and "Strengths of knowledge-based systems" are removed, because only those notes explained them.
 - **Why:** the student asked to remove it from the website.
+
+## D72 The recipe page has "Your rating" too (2026-12-16)
+- **Decision:** the recipe page (`/recipes/[id]`) shows the same **Your rating** stars as the fridge drawer, under the facts line, and writes **Average** before the dataset rating. This extends D70, which kept ratings to the drawer. The component moves to `web/src/features/recipes/recipe-rating.tsx` because both screens use it. Recipe cards and lists still show only the average.
+- **Why:** the student asked for the rating on every screen with recipe details. Those are the drawer and the recipe page, which every other list links to.
+- **Outcome:** same store, routes and log events as D70; no ranking changes.

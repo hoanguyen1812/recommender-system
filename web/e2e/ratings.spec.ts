@@ -10,6 +10,7 @@ const OPEN_PREFIX = FRIDGE_COPY.results.open.replace("{name}", "");
 const OPEN_BUTTON = new RegExp(`^${OPEN_PREFIX}`);
 const COLOR_SCHEMES = ["light", "dark"] as const;
 const ROLE_KEY = "recipe-recommender:role:v1";
+const RECIPE_PAGE_IDS = [19, 264, 278, 347];
 
 async function addIngredients(page: Page, ingredients: string[]): Promise<void> {
   const input = page.getByRole("combobox", { name: FRIDGE_COPY.input.label });
@@ -55,10 +56,17 @@ function ratingResponse(page: Page, method: string) {
   );
 }
 
-async function clearEarlierRating(page: Page, drawer: Locator): Promise<void> {
-  const fourStars = drawer.getByRole("radio", { name: "4 stars" });
+async function rateFourStars(page: Page, container: Locator): Promise<void> {
+  const saved = ratingResponse(page, "PUT");
+  await container.locator("label", { has: page.getByRole("radio", { name: "4 stars" }) }).click();
+  expect((await saved).status()).toBe(200);
+  await expect(container.getByText("Saved: 4 of 5 stars.")).toBeVisible();
+}
+
+async function clearEarlierRating(page: Page, container: Locator): Promise<void> {
+  const fourStars = container.getByRole("radio", { name: "4 stars" });
   await expect(fourStars).toBeEnabled();
-  const clear = drawer.getByRole("button", { name: RATINGS_COPY.clear });
+  const clear = container.getByRole("button", { name: RATINGS_COPY.clear });
   // Ratings live in the dev server's database, so an earlier run may have rated this recipe already.
   if (await clear.isVisible()) {
     const removed = ratingResponse(page, "DELETE");
@@ -84,10 +92,7 @@ for (const [schemeIndex, colorScheme] of COLOR_SCHEMES.entries()) {
 
       let drawer = await openRecipe(page, recipeIndex);
       await clearEarlierRating(page, drawer);
-      const saved = ratingResponse(page, "PUT");
-      await drawer.locator("label", { has: page.getByRole("radio", { name: "4 stars" }) }).click();
-      expect((await saved).status()).toBe(200);
-      await expect(drawer.getByText("Saved: 4 of 5 stars.")).toBeVisible();
+      await rateFourStars(page, drawer);
       await expect(drawer.getByText(RATINGS_COPY.averageLabel, { exact: true })).toBeVisible();
       expect(await axeViolations(page)).toEqual([]);
 
@@ -97,6 +102,26 @@ for (const [schemeIndex, colorScheme] of COLOR_SCHEMES.entries()) {
       drawer = await openRecipe(page, recipeIndex);
       await expect(drawer.getByRole("radio", { name: "4 stars" })).toBeChecked();
       expect(await axeViolations(page)).toEqual([]);
+    });
+
+    test(`User rates a recipe on its own page and still sees the stars after a reload (${colorScheme})`, async ({
+      page,
+    }, testInfo) => {
+      const recipeIndex = (testInfo.project.name === "mobile" ? 2 : 0) + schemeIndex;
+      await page.addInitScript((key) => window.localStorage.setItem(key, "user"), ROLE_KEY);
+      await page.goto(`/recipes/${RECIPE_PAGE_IDS[recipeIndex]}`);
+      const recipe = page.getByRole("article");
+      await clearEarlierRating(page, recipe);
+      await rateFourStars(page, recipe);
+      await expect(recipe.getByText(RATINGS_COPY.averageLabel, { exact: true })).toBeVisible();
+      expect(await axeViolations(page)).toEqual([]);
+
+      await page.reload();
+      await expect(recipe.getByRole("radio", { name: "4 stars" })).toBeChecked();
+      const removed = ratingResponse(page, "DELETE");
+      await recipe.getByRole("button", { name: RATINGS_COPY.clear }).click();
+      expect((await removed).status()).toBe(204);
+      await expect(recipe.getByText(RATINGS_COPY.cleared)).toBeVisible();
     });
 
     test(`Guest sees the prompt to switch to User in the drawer (${colorScheme})`, async ({ page }) => {
