@@ -328,3 +328,7 @@ Each entry records the decision, the alternatives considered and why this one wa
 - **Why:** the course asks for a database that stores user–item interactions and for content-based user profiles; explicit stars are the signal the decks use for both (ws_2026_1 pp. 14–20, ws_2026_3 pp. 29–31). Collecting them now, with the same store contract and tests as the other saved data, gives Phase 2 real input without touching today's results.
 - **Details approved with the plan (2026-12-14):** a click saves at once, arrow keys save after a 600 ms pause (one log row instead of one per key press); the SQLite store refuses recipe ids that are not in `dataset_recipes` (422); the drawer header writes **Average** before the dataset rating, and no other page changes. The number is D70 because D69 was already taken.
 - **Outcome:** built as planned (`docs/USER_DATA_PLAN.md` §10). The 559 golden responses are unchanged; the Phase 2 design is in `docs/PHASE2_PLAN.md` §7.
+
+## D71 The course notes leave the fridge page (2026-12-16)
+- **Decision:** the "How we picked these" panel no longer shows "Course ideas behind this", the list of course terms with their lecture deck and page. The rules, the four scoring factors and their weights stay. This reverses the part of D48 that cites the lectures on the site; the Course map keeps the sources. Its links from this panel to "When to use knowledge-based recommenders" and "Strengths of knowledge-based systems" are removed, because only those notes explained them.
+- **Why:** the student asked to remove it from the website.

@@ -2,28 +2,12 @@
 
 import { Sparkles } from "lucide-react";
 
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { fillTemplate } from "@/content/copy";
-import { type CourseTerm, FRIDGE_COPY, FRIDGE_COURSE_TERMS, FRIDGE_FACTORS } from "@/content/fridge";
+import { FRIDGE_COPY, FRIDGE_FACTORS } from "@/content/fridge";
 import type { FridgeWeights } from "@/lib/api/schemas";
 import { formatShare } from "@/lib/format";
 
 const copy = FRIDGE_COPY.howWePicked;
-
-function CourseTermTip({ term }: { term: CourseTerm }) {
-  return (
-    <Popover>
-      <PopoverTrigger className="min-h-9 cursor-help rounded-full border px-3 text-helper outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50">
-        {term.term}
-      </PopoverTrigger>
-      <PopoverContent className="w-72 gap-2" align="start">
-        <p className="font-medium">{term.term}</p>
-        <p className="text-pretty text-muted-foreground">{term.plain}</p>
-        <p className="text-helper text-muted-foreground">{fillTemplate(copy.source, { source: term.source })}</p>
-      </PopoverContent>
-    </Popover>
-  );
-}
 
 export function HowWePicked({ weights }: { weights: FridgeWeights }) {
   return (
@@ -48,16 +32,6 @@ export function HowWePicked({ weights }: { weights: FridgeWeights }) {
             </li>
           ))}
         </ol>
-        <div className="flex flex-col gap-2">
-          <h3 className="font-medium">{copy.courseTermsTitle}</h3>
-          <ul className="flex flex-wrap gap-2">
-            {FRIDGE_COURSE_TERMS.map((term) => (
-              <li key={term.term}>
-                <CourseTermTip term={term} />
-              </li>
-            ))}
-          </ul>
-        </div>
         <p className="text-helper text-muted-foreground">{copy.phase2}</p>
       </div>
     </details>

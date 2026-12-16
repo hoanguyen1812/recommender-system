@@ -4688,25 +4688,13 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
       concept: "explanation-goals",
       feature: "component-how-we-picked",
       relation: "implements",
-      note: "The panel aims at transparency and saving time, and says so.",
+      note: "Shows the rules and the weights behind the ranking, which aims at transparency.",
     },
     {
       concept: "transparency",
       feature: "component-how-we-picked",
       relation: "implements",
       note: "Shows the filter step and the four scoring factors with their weights.",
-    },
-    {
-      concept: "knowledge-based-use-cases",
-      feature: "component-how-we-picked",
-      relation: "explains",
-      note: "A course note explains why this suits a new user whose needs change every time.",
-    },
-    {
-      concept: "knowledge-based-strengths",
-      feature: "component-how-we-picked",
-      relation: "explains",
-      note: "A course note explains that results react at once and strict rules such as allergies are always kept.",
     },
     {
       concept: "cascade-hybrid",
