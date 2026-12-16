@@ -1,9 +1,9 @@
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from recipe_cleaning.ingredient_rules import fix_name_text
-from recipe_cleaning.rules_files import load_rules
-from recipe_cleaning.text_rules import NUMBER, TextCleaner, TextLog, visible_text
+from recipe_cleaning.clean_text import NUMBER, TextCleaner, TextLog, visible_text
+from recipe_cleaning.ingredients import fix_name_text
+from recipe_cleaning.rules import load_rules
 
 CLEANER = TextCleaner(load_rules())
 RECIPE_PIECES = st.sampled_from(

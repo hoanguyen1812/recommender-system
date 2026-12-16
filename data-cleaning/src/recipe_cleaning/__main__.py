@@ -8,13 +8,10 @@ from recipe_cleaning.clean_and_import import (
     print_result,
     step_1_read_and_check_csv,
 )
-from recipe_cleaning.clean_files import CleanFilesError
-from recipe_cleaning.database import DatasetImportError
-from recipe_cleaning.dictionary import FalseFriendError
-from recipe_cleaning.importer import MissingSampleError
-from recipe_cleaning.paths import RULES_FOLDER, output_paths, source_csv_path
-from recipe_cleaning.review import apply_answers, write_review_files
-from recipe_cleaning.rules_files import load_rules
+from recipe_cleaning.import_database import CleanFilesError, DatasetImportError, MissingSampleError
+from recipe_cleaning.ingredients import FalseFriendError
+from recipe_cleaning.rules import RULES_FOLDER, load_rules, output_paths, source_csv_path
+from recipe_cleaning.write_files import apply_answers, write_review_files
 
 APPLY = "--apply"
 

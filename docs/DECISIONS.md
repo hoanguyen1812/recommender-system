@@ -353,3 +353,10 @@ Each entry records the decision, the alternatives considered and why this one wa
 - **Why:** the golden diff was about 860 lines to explain one large data change (D60 to D68), which is done and approved. The parity test in `web/src/test/golden/` still fails on any changed answer, and git shows the difference.
 - **Kept:** the eight steps, every cleaning rule, the import's safety checks and the review loop with its answers.
 - **Outcome:** `recipes.clean.jsonl` and `ingredients.clean.json` are byte for byte the same as before. Only the rules fingerprint in `manifest.json` changed, because a rule file is gone.
+
+## D75 The data-cleaning code is nine files named after the steps (2026-12-16)
+- **Decision:** the 19 Python files in `data-cleaning/src/recipe_cleaning/` become nine: `clean_and_import.py` (the story, D69), `read_csv.py` (step 1), `clean_text.py` (step 2), `ingredients.py` (step 3), `recipes.py` (steps 4–6), `write_files.py` (step 7), `import_database.py` (step 8), `rules.py` (the rule lists and folders) and `__main__.py` (the command line). Older entries and plans keep the old file names; `data-cleaning/README.md` lists the new ones.
+- **Alternatives:** keep the small files and sort them into folders (still 19 files); one file of 3,300 lines.
+- **Why:** the student found the source folder too complicated to present. With one file per step, the folder listing is the pipeline.
+- **Cost:** the files are longer; the longest, `import_database.py`, is about 700 lines.
+- **Outcome:** no logic changed. All 327 functions, classes and constants are the same as before (one class, `SourceFile` in the manifest, is now `SourceFingerprint`, because two classes had that name). On the real CSV, the clean files, report, review lists and every row of the recipe tables are identical.

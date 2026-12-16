@@ -5,16 +5,19 @@ from pathlib import Path
 import pytest
 from clean_files_fixture import write_fixture_clean_files
 
-from recipe_cleaning.clean_files import CleanFiles, read_clean_files
-from recipe_cleaning.database import (
+from recipe_cleaning.import_database import (
+    CleanFiles,
     DatasetImportError,
     DatasetWrite,
     ImportRun,
+    MissingSampleError,
     WriteSummary,
+    import_settings,
+    read_clean_files,
     rebuild_dataset_tables,
+    run_import,
 )
-from recipe_cleaning.importer import MissingSampleError, import_settings, run_import
-from recipe_cleaning.paths import OutputPaths
+from recipe_cleaning.rules import OutputPaths
 
 FIXTURE_TABLE_COUNTS = {
     "dataset_ingredient_aliases": 10,

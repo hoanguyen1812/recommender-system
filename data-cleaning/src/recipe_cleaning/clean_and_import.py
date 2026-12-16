@@ -5,33 +5,21 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from recipe_cleaning.artefact import (
-    ManifestInput,
-    build_ingredients_file,
-    file_sha256,
-    manifest,
-    rules_sha256,
-    write_ingredients,
-    write_json,
-    write_manifest,
-    write_recipes,
-)
-from recipe_cleaning.candidates import Candidate, CandidateFinder
-from recipe_cleaning.dictionary import Resolution, VocabularyResolver
-from recipe_cleaning.duplicates import DuplicateMarks, find_duplicates
-from recipe_cleaning.importer import import_settings, run_import
-from recipe_cleaning.models import QualityFlag
-from recipe_cleaning.parse import Rejection, SourceFile, read_source
-from recipe_cleaning.paths import REPOSITORY_ROOT, RULES_FOLDER, output_paths, source_csv_path
-from recipe_cleaning.pipeline import (
+from recipe_cleaning.clean_text import TextCleaner
+from recipe_cleaning.import_database import import_settings, run_import
+from recipe_cleaning.ingredients import Candidate, CandidateFinder, Resolution, VocabularyResolver
+from recipe_cleaning.read_csv import QualityFlag, Rejection, SourceFile, read_source
+from recipe_cleaning.recipes import (
     BLANK_ENTRY,
     REPEATED_ENTRY,
+    DuplicateMarks,
     MergedIngredients,
     PipelineResult,
     PreparedRecipe,
     build_clean_recipe,
     check_spelling,
     cleaning_problems,
+    find_duplicates,
     merge_ingredients,
     number_flags,
     prepare_recipe,
@@ -41,10 +29,28 @@ from recipe_cleaning.pipeline import (
     text_flags,
     uses_in_kept_recipes,
 )
-from recipe_cleaning.report import ReportInput, build_report
-from recipe_cleaning.review import write_review_files
-from recipe_cleaning.rules_files import Rules, load_rules
-from recipe_cleaning.text_rules import TextCleaner
+from recipe_cleaning.rules import (
+    REPOSITORY_ROOT,
+    RULES_FOLDER,
+    Rules,
+    load_rules,
+    output_paths,
+    source_csv_path,
+)
+from recipe_cleaning.write_files import (
+    ManifestInput,
+    ReportInput,
+    build_ingredients_file,
+    build_report,
+    file_sha256,
+    manifest,
+    rules_sha256,
+    write_ingredients,
+    write_json,
+    write_manifest,
+    write_recipes,
+    write_review_files,
+)
 
 ALLOW_REJECTS = "--allow-rejects"
 MAX_REJECTIONS_PRINTED = 20

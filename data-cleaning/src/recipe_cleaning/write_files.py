@@ -1,11 +1,116 @@
 import csv
-from collections import Counter
+import hashlib
+import json
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from recipe_cleaning.candidates import Candidate
-from recipe_cleaning.pipeline import PipelineResult
-from recipe_cleaning.rules_files import read_rows, read_words
+from pydantic import BaseModel
+
+from recipe_cleaning.clean_text import ALL_FIELDS
+from recipe_cleaning.ingredients import MATCH_STRENGTH, Candidate, Resolution
+from recipe_cleaning.read_csv import (
+    CleanManifest,
+    CleanRecipe,
+    IngredientAlias,
+    IngredientsFile,
+    SourceFingerprint,
+)
+from recipe_cleaning.recipes import BLANK_ENTRY, REPEATED_ENTRY, PipelineResult
+from recipe_cleaning.rules import read_rows, read_words
+
+CLEANING_VERSION = "1.0.0"
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def rules_sha256(rules_folder: Path) -> str:
+    lines = []
+    for path in sorted(rules_folder.iterdir(), key=lambda path: path.name):
+        if path.is_file():
+            lines.append(f"{path.name}\n{file_sha256(path)}\n")
+    return hashlib.sha256("".join(lines).encode("utf-8")).hexdigest()
+
+
+def to_json_line(model: BaseModel) -> str:
+    data = model.model_dump(mode="json", by_alias=True)
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
+def write_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as file:
+        file.write(text)
+
+
+def write_json(path: Path, data: object) -> None:
+    write_text(path, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+
+
+def write_recipes(path: Path, recipes: list[CleanRecipe]) -> None:
+    write_text(path, "".join(to_json_line(recipe) + "\n" for recipe in recipes))
+
+
+def build_ingredients_file(resolution: Resolution, alias_uses: dict[str, int]) -> IngredientsFile:
+    aliases = [
+        IngredientAlias(
+            alias_name=alias.alias_name,
+            canonical_name=alias.canonical_name,
+            match_type=alias.match_type,
+            confidence=alias.confidence,
+            rule=alias.rule,
+            source=alias.source,
+            recipe_uses=alias_uses[alias.alias_name],
+        )
+        for alias in resolution.aliases.values()
+        if alias.alias_name in alias_uses
+    ]
+    return IngredientsFile(aliases=sorted(aliases, key=lambda alias: alias.alias_name))
+
+
+def write_ingredients(path: Path, ingredients: IngredientsFile) -> None:
+    data = ingredients.model_dump(mode="json", by_alias=True)
+    write_json(path, data)
+
+
+@dataclass(frozen=True)
+class ManifestInput:
+    source_file: Path
+    source_sha256: str
+    rules_sha256: str
+    recipes_file: Path
+    ingredients_file: Path
+    recipes: int
+    rows_read: int
+    rows_rejected: int
+    review_pending: int
+
+
+def manifest(facts: ManifestInput) -> CleanManifest:
+    return CleanManifest(
+        cleaning_version=CLEANING_VERSION,
+        source=SourceFingerprint(file=facts.source_file.name, sha256=facts.source_sha256),
+        rules_sha256=facts.rules_sha256,
+        recipes_file=facts.recipes_file.name,
+        recipes_sha256=file_sha256(facts.recipes_file),
+        ingredients_file=facts.ingredients_file.name,
+        ingredients_sha256=file_sha256(facts.ingredients_file),
+        recipes=facts.recipes,
+        rows_read=facts.rows_read,
+        rows_rejected=facts.rows_rejected,
+        review_pending=facts.review_pending,
+    )
+
+
+def write_manifest(path: Path, written: CleanManifest) -> None:
+    write_json(path, written.model_dump(mode="json", by_alias=True))
+
 
 TEXT_REVIEW_FLAGS = frozenset(
     {
@@ -285,3 +390,167 @@ def apply_answers(review_folder: Path, rules_folder: Path) -> ApplySummary:
     apply_spelling_answers(review_folder, rules_folder, summary)
     apply_brand_answers(review_folder, rules_folder, summary)
     return summary
+
+
+EXAMPLES_PER_RULE = 10
+EXCERPT_CONTEXT = 30
+
+
+@dataclass(frozen=True)
+class ReportInput:
+    source_file: str
+    source_sha256: str
+    rules_sha256: str
+    recipes_sha256: str
+    ingredients_sha256: str
+    review: ReviewCounts
+
+
+def excerpt(before: str, after: str) -> tuple[str, str]:
+    start = 0
+    while start < min(len(before), len(after)) and before[start] == after[start]:
+        start += 1
+    end = 0
+    shortest = min(len(before), len(after))
+    while end < shortest - start and before[-1 - end] == after[-1 - end]:
+        end += 1
+    left = max(0, start - EXCERPT_CONTEXT)
+    before_end = min(len(before), len(before) - end + EXCERPT_CONTEXT)
+    after_end = min(len(after), len(after) - end + EXCERPT_CONTEXT)
+    return before[left:before_end], after[left:after_end]
+
+
+def text_rules_section(result: PipelineResult) -> dict[str, object]:
+    changed: Counter[str] = Counter()
+    recipes: dict[str, set[int]] = defaultdict(set)
+    fields: dict[str, set[str]] = defaultdict(set)
+    examples: dict[str, list[dict[str, object]]] = defaultdict(list)
+    for recipe in result.prepared:
+        recipe_id = recipe.source.raw.id
+        for change in recipe.log.changes:
+            changed[change.rule] += 1
+            recipes[change.rule].add(recipe_id)
+            fields[change.rule].add(change.field)
+            if len(examples[change.rule]) < EXAMPLES_PER_RULE:
+                before, after = excerpt(change.before, change.after)
+                examples[change.rule].append(
+                    {"recipeId": recipe_id, "field": change.field, "before": before, "after": after}
+                )
+    return {
+        rule: {
+            "fields": "all" if fields[rule] == set(ALL_FIELDS) else sorted(fields[rule]),
+            "valuesChanged": changed[rule],
+            "recipes": len(recipes[rule]),
+            "examples": examples[rule],
+        }
+        for rule in sorted(changed, key=lambda rule: int(rule[1:]))
+    }
+
+
+def ingredient_rules_section(result: PipelineResult) -> dict[str, object]:
+    names: Counter[str] = Counter()
+    uses: Counter[str] = Counter()
+    examples: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for alias in result.resolution.aliases.values():
+        if alias.alias_name not in result.alias_uses or alias.rule == "I1":
+            continue
+        for rule in alias.rule.split("+"):
+            names[rule] += 1
+            uses[rule] += result.alias_uses[alias.alias_name]
+            if len(examples[rule]) < EXAMPLES_PER_RULE:
+                examples[rule].append({"raw": alias.alias_name, "clean": alias.canonical_name})
+    section: dict[str, object] = {
+        rule: {"namesChanged": names[rule], "recipeUses": uses[rule], "examples": examples[rule]}
+        for rule in sorted(names)
+    }
+    section["heldBack"] = [
+        {
+            "raw": blocked.alias_name,
+            "clean": blocked.canonical_name,
+            "rule": blocked.rule,
+            "reason": blocked.reason,
+        }
+        for blocked in result.resolution.blocked
+    ]
+    return section
+
+
+def vocabulary_section(result: PipelineResult) -> dict[str, object]:
+    used = [result.resolution.aliases[name] for name in result.alias_uses]
+    by_match_type = Counter(alias.match_type for alias in used)
+    return {
+        "before": len(used),
+        "after": len({alias.canonical_name for alias in used}),
+        "byMatchType": {match_type: by_match_type[match_type] for match_type in MATCH_STRENGTH},
+    }
+
+
+def in_recipe_merges_section(result: PipelineResult) -> dict[str, object]:
+    by_rule = {
+        rule: count
+        for rule, count in sorted(result.merges_by_rule.items())
+        if rule not in (BLANK_ENTRY, REPEATED_ENTRY)
+    }
+    return {
+        "exactRepeats": result.merges_by_rule[REPEATED_ENTRY],
+        "blankEntries": result.merges_by_rule[BLANK_ENTRY],
+        "byRule": by_rule,
+        "recipes": result.recipes_with_new_merges,
+    }
+
+
+def duplicates_section(result: PipelineResult) -> dict[str, object]:
+    flag_by_level = {"D1": "duplicate_exact", "D2": "duplicate_renamed", "D3": "near_duplicate"}
+    groups = {
+        "D1": result.duplicates.exact_groups,
+        "D2": result.duplicates.renamed_groups,
+        "D3": result.duplicates.near_groups,
+    }
+    flagged = flag_counts(result)
+    return {
+        level: {"groups": groups[level], "recipesFlagged": flagged.get(flag, 0)}
+        for level, flag in flag_by_level.items()
+    }
+
+
+def flag_counts(result: PipelineResult) -> dict[str, int]:
+    counts = Counter(flag.flag for recipe in result.recipes for flag in recipe.quality_flags)
+    return dict(sorted(counts.items()))
+
+
+def build_report(result: PipelineResult, facts: ReportInput) -> dict[str, object]:
+    return {
+        "cleaningVersion": CLEANING_VERSION,
+        "source": {
+            "file": facts.source_file,
+            "sha256": facts.source_sha256,
+            "rowsRead": result.rows_read,
+        },
+        "dictionarySha256": facts.rules_sha256,
+        "artifactSha256": facts.recipes_sha256,
+        "ingredientsSha256": facts.ingredients_sha256,
+        "rows": {
+            "cleaned": len(result.recipes),
+            "rejected": len(result.rejections),
+            "rejections": [
+                {
+                    "line": rejection.line,
+                    "recipeId": rejection.recipe_id,
+                    "reasons": rejection.reasons,
+                }
+                for rejection in result.rejections
+            ],
+        },
+        "textRules": text_rules_section(result),
+        "ingredientRules": ingredient_rules_section(result),
+        "vocabulary": vocabulary_section(result),
+        "inRecipeMerges": in_recipe_merges_section(result),
+        "duplicates": duplicates_section(result),
+        "flags": flag_counts(result),
+        "review": {
+            "ingredientAliasesPending": facts.review.ingredient_aliases_pending,
+            "textPending": facts.review.text_pending,
+            "spellingWords": facts.review.spelling_words,
+            "brandPhrases": facts.review.brand_phrases,
+        },
+    }

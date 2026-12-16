@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 from clean_files_fixture import FIXTURE_RECIPES, FIXTURES, write_fixture_clean_files
 
-from recipe_cleaning.clean_files import CleanFilesError, CleanFilesLocation, read_clean_files
-from recipe_cleaning.models import CleanRecipe
+from recipe_cleaning.import_database import CleanFilesError, CleanFilesLocation, read_clean_files
+from recipe_cleaning.read_csv import CleanRecipe
 
 
 @pytest.fixture

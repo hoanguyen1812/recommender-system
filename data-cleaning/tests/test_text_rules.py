@@ -2,7 +2,7 @@ from dataclasses import replace
 
 import pytest
 
-from recipe_cleaning.text_rules import (
+from recipe_cleaning.clean_text import (
     ALL_FIELDS,
     FixRule,
     TextCleaner,

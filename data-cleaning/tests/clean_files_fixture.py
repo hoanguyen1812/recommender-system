@@ -1,9 +1,9 @@
 import shutil
 from pathlib import Path
 
-from recipe_cleaning.artefact import ManifestInput, file_sha256, manifest, rules_sha256
-from recipe_cleaning.artefact import write_manifest as save_manifest
-from recipe_cleaning.clean_files import CleanFilesLocation
+from recipe_cleaning.import_database import CleanFilesLocation
+from recipe_cleaning.write_files import ManifestInput, file_sha256, manifest, rules_sha256
+from recipe_cleaning.write_files import write_manifest as save_manifest
 
 FIXTURES = Path(__file__).parent / "fixtures"
 FIXTURE_RECIPES = 6

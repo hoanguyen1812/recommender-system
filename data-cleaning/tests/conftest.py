@@ -6,10 +6,10 @@ from review_state import without_review_answers
 from source_rows import write_source_csv
 
 from recipe_cleaning.clean_and_import import clean_recipes
-from recipe_cleaning.parse import read_source
-from recipe_cleaning.pipeline import PipelineResult
-from recipe_cleaning.rules_files import Rules, load_rules
-from recipe_cleaning.text_rules import TextCleaner
+from recipe_cleaning.clean_text import TextCleaner
+from recipe_cleaning.read_csv import read_source
+from recipe_cleaning.recipes import PipelineResult
+from recipe_cleaning.rules import Rules, load_rules
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

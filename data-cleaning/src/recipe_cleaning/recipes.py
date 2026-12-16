@@ -1,21 +1,98 @@
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
-from recipe_cleaning.candidates import Candidate
-from recipe_cleaning.dictionary import Resolution
-from recipe_cleaning.duplicates import DuplicateMarks, RecipeShape
-from recipe_cleaning.ingredient_rules import normalise_name
-from recipe_cleaning.models import (
+from recipe_cleaning.clean_text import (
+    DESCRIPTION,
+    DIRECTIONS,
+    NAME,
+    SpellingCheck,
+    TextCleaner,
+    TextLog,
+    UnknownWord,
+)
+from recipe_cleaning.ingredients import Candidate, Resolution, normalise_name
+from recipe_cleaning.read_csv import (
     CleanRecipe,
     IngredientSource,
     QualityFlag,
     RawRecipe,
     RecipeIngredient,
+    Rejection,
+    SourceRecipe,
 )
-from recipe_cleaning.parse import Rejection, SourceRecipe
-from recipe_cleaning.rules_files import Rules
-from recipe_cleaning.spelling import SpellingCheck, UnknownWord
-from recipe_cleaning.text_rules import DESCRIPTION, DIRECTIONS, NAME, TextCleaner, TextLog
+from recipe_cleaning.rules import Rules
+
+
+@dataclass(frozen=True)
+class RecipeShape:
+    id: int
+    name: str
+    ingredients: frozenset[str]
+    directions: tuple[str, ...]
+
+
+@dataclass
+class DuplicateMarks:
+    group_of: dict[int, int] = field(default_factory=dict)
+    duplicate_of: dict[int, int] = field(default_factory=dict)
+    flags: dict[int, list[QualityFlag]] = field(default_factory=lambda: defaultdict(list))
+    exact_groups: int = 0
+    renamed_groups: int = 0
+    near_groups: int = 0
+
+
+def groups_by(shapes: list[RecipeShape], key) -> list[list[RecipeShape]]:
+    grouped: dict[object, list[RecipeShape]] = defaultdict(list)
+    for shape in shapes:
+        grouped[key(shape)].append(shape)
+    return [
+        sorted(members, key=lambda shape: shape.id)
+        for members in grouped.values()
+        if len(members) > 1
+    ]
+
+
+def mark_copies(shapes: list[RecipeShape], marks: DuplicateMarks) -> None:
+    for members in groups_by(shapes, lambda shape: (shape.ingredients, shape.directions)):
+        original = members[0]
+        names = {shape.name.lower() for shape in members}
+        if len(names) == 1:
+            marks.exact_groups += 1
+        else:
+            marks.renamed_groups += 1
+        for shape in members:
+            marks.group_of[shape.id] = original.id
+            if shape.id == original.id:
+                continue
+            marks.duplicate_of[shape.id] = original.id
+            same_name = shape.name.lower() == original.name.lower()
+            flag = "duplicate_exact" if same_name else "duplicate_renamed"
+            rule = "D1" if same_name else "D2"
+            detail = f"{rule}: same ingredients and directions as recipe {original.id}"
+            marks.flags[shape.id].append(QualityFlag(flag=flag, field="recipe", detail=detail))
+
+
+def mark_near_copies(shapes: list[RecipeShape], marks: DuplicateMarks) -> None:
+    for members in groups_by(shapes, lambda shape: (shape.name.lower(), shape.ingredients)):
+        directions = {shape.directions for shape in members}
+        if len(directions) == 1:
+            continue
+        marks.near_groups += 1
+        ids = [shape.id for shape in members]
+        for shape in members:
+            others = ", ".join(str(other) for other in ids if other != shape.id)
+            detail = f"D3: same name and ingredients, other directions, as recipe {others}"
+            marks.flags[shape.id].append(
+                QualityFlag(flag="near_duplicate", field="recipe", detail=detail)
+            )
+
+
+def find_duplicates(shapes: list[RecipeShape]) -> DuplicateMarks:
+    marks = DuplicateMarks()
+    mark_copies(shapes, marks)
+    mark_near_copies(shapes, marks)
+    return marks
+
 
 MAX_PLAUSIBLE_DURATION_MINUTES = 1440
 MAX_PLAUSIBLE_SERVINGS = 100

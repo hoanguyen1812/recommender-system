@@ -139,7 +139,7 @@ flowchart LR
   G --> L["data/cleaning-report.json"]
 ```
 
-All seven modules are Python files in `data-cleaning/src/recipe_cleaning/`.
+All seven modules are Python files in `data-cleaning/src/recipe_cleaning/`. (Update 2026-12-16, D75: the file names in this plan are the original ones; the code is now nine files named after the steps, listed in `data-cleaning/README.md`.)
 
 | Stage | Input | Output | Module (new unless noted) | Automatic or review |
 |---|---|---|---|---|

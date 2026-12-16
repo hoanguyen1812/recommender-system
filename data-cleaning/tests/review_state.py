@@ -3,7 +3,7 @@ import shutil
 from dataclasses import replace
 from pathlib import Path
 
-from recipe_cleaning.rules_files import Rules, read_rows
+from recipe_cleaning.rules import Rules, read_rows
 
 PLAN_APPROVAL_NOTE = "approved with the plan"
 ALIASES_FILE = "ingredient-aliases.csv"

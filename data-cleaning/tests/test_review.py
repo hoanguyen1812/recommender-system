@@ -4,13 +4,12 @@ from pathlib import Path
 from review_state import copy_rules_without_review_answers
 from source_rows import recipe_row
 
-from recipe_cleaning.paths import RULES_FOLDER
-from recipe_cleaning.review import (
+from recipe_cleaning.rules import RULES_FOLDER, load_rules, read_rows
+from recipe_cleaning.write_files import (
     INGREDIENT_ALIASES,
     apply_answers,
     write_review_files,
 )
-from recipe_cleaning.rules_files import load_rules, read_rows
 
 
 def review_rows(folder: Path) -> list[dict[str, str]]:

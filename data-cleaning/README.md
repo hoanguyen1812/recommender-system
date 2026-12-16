@@ -110,7 +110,7 @@ def clean_recipes(source: SourceFile, rules: Rules) -> PipelineResult:
     return step_6_flag_and_build_clean_recipes(source, rules, names, kept, duplicates)
 ```
 
-Steps 2 to 6 sit in their own function, `clean_recipes`, because the tests and the review lists use them without writing files or touching the database. Each step is a short function further down the same file. The detailed rules live in the other files in `src/recipe_cleaning/`, one file per topic, and the rule lists in `rules/`.
+Steps 2 to 6 sit in their own function, `clean_recipes`, because the tests and the review lists use them without writing files or touching the database. Each step is a short function further down the same file. The detailed rules live in the other files in `src/recipe_cleaning/`, named after the steps, and the rule lists in `rules/`.
 
 ```mermaid
 flowchart LR
@@ -127,18 +127,32 @@ flowchart LR
   rules --> s6
 ```
 
+### The files
+
+| File | Step | What is in it | Start reading at |
+|---|---|---|---|
+| `clean_and_import.py` | 1–8 | The whole story, one function per step | `clean_and_import` |
+| `read_csv.py` | 1 | What a valid row looks like, and reading the CSV | `read_source` |
+| `clean_text.py` | 2 | The text rules T1–T17, and the spelling check used in step 6 | `TextCleaner` |
+| `ingredients.py` | 3 | The ingredient name rules I1–I11, and the pairs a person should review | `VocabularyResolver` |
+| `recipes.py` | 4–6 | Merging repeated ingredients, marking duplicates, flags, building a clean recipe | `merge_ingredients` |
+| `write_files.py` | 7 | The clean files, the manifest, the report and the review lists | `write_review_files` |
+| `import_database.py` | 8 | Backup, safety checks and writing to SQLite | `run_import` |
+| `rules.py` | all | Loads the lists in `rules/` and knows where every folder is | `load_rules` |
+| `__main__.py` | – | The command line | `main` |
+
 ### The functions, step by step
 
 | Step | Function | Takes → gives | What it does | Rules live in |
 |---|---|---|---|---|
-| 1 | `step_1_read_and_check_csv` | CSV path → `SourceFile` | Reads every row and checks it with Pydantic: numbers, ratings 1–5, the ingredient list. A bad row is set aside with its line number and the reason. | `parse.py`, `models.py` |
-| 2 | `step_2_clean_text` | rows → `PreparedRecipe`s | Runs the text rules T1–T17 on names, descriptions and directions, and logs every change with the rule that made it. | `text_rules.py` |
-| 3 | `step_3_one_name_per_ingredient` | recipes → `Resolution` | Gives every raw ingredient name one canonical name (I1–I11), for example `corn starch` → `cornstarch`. Stops if a rule would join false friends, such as cilantro and coriander. | `dictionary.py`, `ingredient_rules.py` |
-| 4 | `step_4_merge_repeated_ingredients` | recipes + names → `KeptRecipes` | Renames each recipe's ingredients. When two entries of one recipe now share a name, keeps one row and remembers both raw entries. Sets aside a recipe left with no name or no ingredients. | `pipeline.py` |
-| 5 | `step_5_mark_duplicate_recipes` | kept recipes → `DuplicateMarks` | Marks exact copies (D1), renamed copies (D2) and near copies (D3). Nothing is deleted. | `duplicates.py` |
-| 6 | `step_6_flag_and_build_clean_recipes` | everything above → `PipelineResult` | Flags doubtful values (odd numbers, rare spellings), finds ingredient names a person should check, and builds each clean recipe. | `pipeline.py`, `spelling.py`, `candidates.py` |
-| 7 | `step_7_write_clean_files` | result → files | Writes the clean files, their SHA-256 manifest, the cleaning report and the review lists. | `artefact.py`, `report.py`, `review.py` |
-| 8 | `step_8_back_up_and_import` | clean files → `data/app.db` | Backs up the database, reads the clean files back, checks them and rebuilds the `dataset_*` tables in one transaction (see "Step 8 in detail"). | `importer.py`, `database.py` |
+| 1 | `step_1_read_and_check_csv` | CSV path → `SourceFile` | Reads every row and checks it with Pydantic: numbers, ratings 1–5, the ingredient list. A bad row is set aside with its line number and the reason. | `read_csv.py` |
+| 2 | `step_2_clean_text` | rows → `PreparedRecipe`s | Runs the text rules T1–T17 on names, descriptions and directions, and logs every change with the rule that made it. | `clean_text.py` |
+| 3 | `step_3_one_name_per_ingredient` | recipes → `Resolution` | Gives every raw ingredient name one canonical name (I1–I11), for example `corn starch` → `cornstarch`. Stops if a rule would join false friends, such as cilantro and coriander. | `ingredients.py` |
+| 4 | `step_4_merge_repeated_ingredients` | recipes + names → `KeptRecipes` | Renames each recipe's ingredients. When two entries of one recipe now share a name, keeps one row and remembers both raw entries. Sets aside a recipe left with no name or no ingredients. | `recipes.py` |
+| 5 | `step_5_mark_duplicate_recipes` | kept recipes → `DuplicateMarks` | Marks exact copies (D1), renamed copies (D2) and near copies (D3). Nothing is deleted. | `recipes.py` |
+| 6 | `step_6_flag_and_build_clean_recipes` | everything above → `PipelineResult` | Flags doubtful values (odd numbers, rare spellings), finds ingredient names a person should check, and builds each clean recipe. | `recipes.py`, `clean_text.py` (spelling), `ingredients.py` (review pairs) |
+| 7 | `step_7_write_clean_files` | result → files | Writes the clean files, their SHA-256 manifest, the cleaning report and the review lists. | `write_files.py` |
+| 8 | `step_8_back_up_and_import` | clean files → `data/app.db` | Backs up the database, reads the clean files back, checks them and rebuilds the `dataset_*` tables in one transaction (see "Step 8 in detail"). | `import_database.py` |
 
 The small helpers at the bottom of the file each do one thing:
 
@@ -156,22 +170,22 @@ The small helpers at the bottom of the file each do one thing:
 
 | Library | Step | Function | What it does in the cleaning |
 |---|---|---|---|
-| pydantic 2.14.4 | 1 | `RawRecipe` (`models.py`), `read_source` (`parse.py`) | Checks every row and turns text into numbers. A bad value, such as a negative calorie count or a rating outside 1–5, rejects the row with its line number. |
-| inflect 7.6.0 | 3 | `singular_name` (`ingredient_rules.py`), used by `merge_plurals` | Turns plurals into singulars so they merge (`kiwis` → `kiwi`, rule I6). Words on the uncountable list (`molasses`, `hummus`) are skipped, because inflect would break them. |
-| pyspellchecker 0.9.1 | 6 | `SpellingCheck.unknown_words`, `best_correction` (`spelling.py`), `CandidateFinder.similarity_suggestion` (`candidates.py`) | Finds words that are not in its English word list (food words, brands and ingredient names are added to the list first) and suggests a fix for rare ones (`cinamon` → `cinnamon`). It only flags; nothing changes until you approve it in the review list. `best_correction` picks the most common suggestion and breaks ties alphabetically, so the list is the same on every run; the library's own `correction` breaks ties in a random order. |
-| rapidfuzz 3.14.7 | 6 | `CandidateFinder.from_similar_spelling` (`candidates.py`) | Finds ingredient names that differ by at most 2 typing edits (`parsely` / `parsley`) and sends them to review. |
+| pydantic 2.14.4 | 1 | `RawRecipe`, `read_source` (`read_csv.py`) | Checks every row and turns text into numbers. A bad value, such as a negative calorie count or a rating outside 1–5, rejects the row with its line number. |
+| inflect 7.6.0 | 3 | `singular_name` (`ingredients.py`), used by `merge_plurals` | Turns plurals into singulars so they merge (`kiwis` → `kiwi`, rule I6). Words on the uncountable list (`molasses`, `hummus`) are skipped, because inflect would break them. |
+| pyspellchecker 0.9.1 | 6 | `SpellingCheck.unknown_words`, `best_correction` (`clean_text.py`), `CandidateFinder.similarity_suggestion` (`ingredients.py`) | Finds words that are not in its English word list (food words, brands and ingredient names are added to the list first) and suggests a fix for rare ones (`cinamon` → `cinnamon`). It only flags; nothing changes until you approve it in the review list. `best_correction` picks the most common suggestion and breaks ties alphabetically, so the list is the same on every run; the library's own `correction` breaks ties in a random order. |
+| rapidfuzz 3.14.7 | 6 | `CandidateFinder.from_similar_spelling` (`ingredients.py`) | Finds ingredient names that differ by at most 2 typing edits (`parsely` / `parsley`) and sends them to review. |
 
 All four are pinned in `pyproject.toml` and `uv.lock`.
 
 ## Step 8 in detail: import into SQLite
 
-The import never trusts the files blindly. In order, it:
+All of this is in `import_database.py`. The import never trusts the files blindly. In order, it:
 
-1. Backs up `data/app.db` to `data/backups/` with SQLite's own backup (`database_safety.py`).
-2. Checks the SHA-256 fingerprints in `data/clean/manifest.json`: the CSV and the rule files must be the ones that were cleaned, and the cleaned files must not have been edited since (`clean_files.py`).
+1. Backs up `data/app.db` to `data/backups/` with SQLite's own backup (`backup_database`).
+2. Checks the SHA-256 fingerprints in `data/clean/manifest.json`: the CSV and the rule files must be the ones that were cleaned, and the cleaned files must not have been edited since (`read_clean_files`).
 3. Reads every line back with the same pydantic models that wrote it. An unknown or missing field stops the import with its line number.
 4. Ranks the names for sorting with `pyuca`, which gives the same order as JavaScript's `localeCompare` in the app.
-5. In one transaction (`database.py`): drops and recreates only the `dataset_*` tables, using the migrations in `web/drizzle/dataset/`, so the web app and the import share one schema. Then it inserts the rows.
+5. In one transaction (`rebuild_dataset_tables`): drops and recreates only the `dataset_*` tables, using the migrations in `web/drizzle/dataset/`, so the web app and the import share one schema. Then it inserts the rows.
 6. Before it commits, it checks that there are no broken foreign keys, that every `app_*` and `kb_*` table is unchanged (row-by-row fingerprints), and that no saved plan or search points to a recipe that no longer exists. Any problem rolls everything back.
 
 The 728 recipes the app shows are listed in `reference/preview-sample-ids.json`. The import stops if one of them is missing.

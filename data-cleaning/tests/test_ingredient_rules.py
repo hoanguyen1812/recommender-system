@@ -1,8 +1,8 @@
 import pytest
 from source_rows import recipe_row
 
-from recipe_cleaning.dictionary import VocabularyResolver
-from recipe_cleaning.ingredient_rules import (
+from recipe_cleaning.ingredients import (
+    VocabularyResolver,
     fix_name_text,
     normalise_name,
     punctuation_key,

@@ -1,6 +1,6 @@
 from source_rows import recipe_row
 
-from recipe_cleaning.parse import read_source
+from recipe_cleaning.read_csv import read_source
 
 
 def test_good_rows_are_read_and_every_bad_row_is_listed_with_line_and_reason(source_csv):

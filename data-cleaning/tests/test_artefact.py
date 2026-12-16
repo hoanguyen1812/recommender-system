@@ -4,8 +4,8 @@ from pathlib import Path
 
 from make_fixtures import INGREDIENTS_FILE, RECIPES_FILE, clean_fixture, write_fixture_outputs
 
-from recipe_cleaning.artefact import ManifestInput, file_sha256, manifest, rules_sha256
-from recipe_cleaning.models import SCHEMA_VERSION
+from recipe_cleaning.read_csv import SCHEMA_VERSION
+from recipe_cleaning.write_files import ManifestInput, file_sha256, manifest, rules_sha256
 
 SHARED_RULES_SHA256 = "17aeabe87103ef78f164b5c9e0fa093de6dd86bf839fa2a65241acf4c361aec4"
 

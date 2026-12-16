@@ -1,7 +1,7 @@
 import csv
 from pathlib import Path
 
-from recipe_cleaning.parse import EXPECTED_HEADER
+from recipe_cleaning.read_csv import EXPECTED_HEADER
 
 DEFAULT_ROW = {
     "recipe_id": "",

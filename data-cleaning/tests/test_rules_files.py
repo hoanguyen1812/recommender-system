@@ -2,9 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from recipe_cleaning.dictionary import MATCH_STRENGTH
-from recipe_cleaning.ingredient_rules import singular_name
-from recipe_cleaning.paths import RULES_FOLDER
+from recipe_cleaning.ingredients import MATCH_STRENGTH, singular_name
+from recipe_cleaning.rules import RULES_FOLDER
 
 RULE_FILES = sorted(path for path in RULES_FOLDER.iterdir() if path.is_file())
 

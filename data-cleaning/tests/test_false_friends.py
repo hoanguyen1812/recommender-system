@@ -2,8 +2,8 @@ from dataclasses import replace
 
 import pytest
 
-from recipe_cleaning.dictionary import FalseFriendError, FalseFriendGuard, VocabularyResolver
-from recipe_cleaning.rules_files import AliasRow, load_rules
+from recipe_cleaning.ingredients import FalseFriendError, FalseFriendGuard, VocabularyResolver
+from recipe_cleaning.rules import AliasRow, load_rules
 
 FALSE_FRIENDS = load_rules().false_friends
 

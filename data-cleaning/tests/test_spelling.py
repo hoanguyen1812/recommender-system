@@ -4,13 +4,13 @@ import sys
 
 from spellchecker import SpellChecker
 
-from recipe_cleaning.spelling import best_correction
+from recipe_cleaning.clean_text import best_correction
 
 WORDS_WITH_TIED_SUGGESTIONS = ["aahs", "avon's", "brenden's"]
 SUGGEST_IN_NEW_PROCESS = (
     "import sys\n"
     "from spellchecker import SpellChecker\n"
-    "from recipe_cleaning.spelling import best_correction\n"
+    "from recipe_cleaning.clean_text import best_correction\n"
     "suggester = SpellChecker(distance=1)\n"
     "print(' '.join(best_correction(suggester, word) for word in sys.argv[1:]))\n"
 )

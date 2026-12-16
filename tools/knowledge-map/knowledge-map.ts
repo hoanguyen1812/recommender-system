@@ -3899,7 +3899,7 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
       name: "Data set import (Python, cleaned file to SQLite)",
       kind: "provider",
       status: "done",
-      path: "data-cleaning/src/recipe_cleaning/importer.py",
+      path: "data-cleaning/src/recipe_cleaning/import_database.py",
     },
     {
       id: "provider-golden-snapshots",
