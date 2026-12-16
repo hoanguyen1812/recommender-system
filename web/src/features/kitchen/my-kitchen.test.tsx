@@ -26,7 +26,6 @@ const SETTINGS: PlannerSettingsSnapshot = {
     minProtein: null,
     maxCarbohydrates: null,
     maxFat: null,
-    categories: ["Main"],
     excludedIngredients: [],
   },
   kcalTarget: null,
@@ -42,7 +41,7 @@ async function seedUserData() {
     ingredients: ["chicken", "rice"],
     useStaples: true,
     staples: ["salt"],
-    filters: { exclude: ["peanut"], diet: null, maxDurationMinutes: 30, categories: [], maxMissing: 0, sort: "best" },
+    filters: { exclude: ["peanut"], diet: null, maxDurationMinutes: 30, maxMissing: 0, sort: "best" },
     resultCount: 7,
   });
   await store.recordOpened("user", searchId, {
@@ -124,14 +123,13 @@ describe("kitchen helpers", () => {
   it("describes a saved search's filters in words", () => {
     const search = {
       useStaples: false,
-      filters: { exclude: ["nuts"], diet: "vegan", maxDurationMinutes: 20, categories: ["Soup & Stew"], maxMissing: 1 },
+      filters: { exclude: ["nuts"], diet: "vegan", maxDurationMinutes: 20, maxMissing: 1 },
     } as SavedSearch;
     expect(filterLabels(search)).toEqual([
       "Pantry staples not counted",
       "Vegan",
       "Up to 20 min",
       "Up to 1 missing",
-      "Soup & Stew",
       "Avoiding nuts",
     ]);
   });

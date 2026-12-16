@@ -35,7 +35,6 @@ function RecipeRow({ recipe }: { recipe: RecipeFeatures }) {
           {recipe.inPreview ? <Badge variant="secondary">{copy.inPreview}</Badge> : null}
         </div>
       </TableCell>
-      <TableCell>{recipe.category}</TableCell>
       <TableCell className="text-right tabular-nums">{formatInteger(recipe.kcal)}</TableCell>
       <TableCell className="text-right tabular-nums">{formatDecimal(recipe.protein)}</TableCell>
       <TableCell className="text-right tabular-nums">{formatDecimal(recipe.carbohydrates)}</TableCell>
@@ -56,7 +55,6 @@ function RecipeTable({ recipes }: { recipes: RecipeFeatures[] }) {
         <TableRow>
           <TableHead>{columns.id}</TableHead>
           <TableHead>{columns.name}</TableHead>
-          <TableHead>{columns.category}</TableHead>
           <TableHead className="text-right">{columns.kcal}</TableHead>
           <TableHead className="text-right">{columns.protein}</TableHead>
           <TableHead className="text-right">{columns.carbohydrates}</TableHead>

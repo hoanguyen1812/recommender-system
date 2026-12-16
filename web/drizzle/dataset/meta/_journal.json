@@ -15,6 +15,13 @@
       "when": 1796793454865,
       "tag": "0001_cleaning",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797406364872,
+      "tag": "0002_remove_dish_type",
+      "breakpoints": true
     }
   ]
 }

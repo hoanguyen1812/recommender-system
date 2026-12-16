@@ -102,7 +102,7 @@ describe("CommandMenu", () => {
     await user.type(await screen.findByPlaceholderText("Type a page or recipe name…"), "lasagna");
     await screen.findByRole("option", { name: /Easy Lasagna Soup/ });
     const names = screen.getAllByRole("option").map((option) => option.textContent);
-    expect(names).toEqual(["LasagnaMain", "Easy Lasagna SoupMain"]);
+    expect(names).toEqual(["Lasagna", "Easy Lasagna Soup"]);
   });
 
   it("says so when recipe search fails instead of showing no matches", async () => {

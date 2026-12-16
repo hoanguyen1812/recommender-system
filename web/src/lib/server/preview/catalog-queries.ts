@@ -44,7 +44,7 @@ const DURATION_LABELS = [
   "over 4 h",
 ];
 
-type Bucket = CatalogStats["categories"][number];
+type Bucket = CatalogStats["ratings"][number];
 
 export function healthCheck(): Health {
   return {
@@ -98,19 +98,12 @@ function mean(values: readonly number[]): number {
   return values.length === 0 ? 0 : values.reduce((total, value) => total + value, 0) / values.length;
 }
 
-function categoryBuckets(): Bucket[] {
-  return datasetRepositories()
-    .stats.previewCategoryCounts()
-    .sort((first, second) => second.count - first.count || first.label.localeCompare(second.label));
-}
-
 function knownValues(values: readonly (number | null)[]): number[] {
   return values.filter((value): value is number => value !== null);
 }
 
 export function catalogStats(): CatalogStats {
   const { ratings, durations, kcalPerHundredGrams: kcal } = datasetRepositories().stats.previewColumnsInIdOrder();
-  const categories = categoryBuckets();
   const total = kcal.length;
   return {
     kpis: {
@@ -121,9 +114,7 @@ export function catalogStats(): CatalogStats {
       durationKnownShare: knownValues(durations).length / total,
       medianDurationMinutes: median(knownValues(durations)),
       medianKcalPerHundredGrams: median(kcal),
-      categories: categories.length,
     },
-    categories,
     ratings: bucketCounts(ratings, RATING_EDGES, RATING_LABELS),
     kcalPerHundredGrams: bucketCounts(kcal, KCAL_EDGES, KCAL_LABELS),
     durations: bucketCounts(durations, DURATION_EDGES, DURATION_LABELS),
@@ -151,7 +142,6 @@ export function listRecipes(params: z.infer<typeof recipeListParamsSchema>): Rec
   const page = datasetRepositories().recipes.findPreviewPage({
     words,
     phrase: words.join(" "),
-    category: params.category,
     sort: params.sort,
     offset: (params.page - 1) * params.pageSize,
     limit: params.pageSize,

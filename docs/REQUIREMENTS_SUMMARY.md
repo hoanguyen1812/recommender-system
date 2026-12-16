@@ -105,7 +105,7 @@ Reproduce it with `uv run python scripts/profile_data.py` from `ml/`.
 The prompt and the Requirements disagree in these places. The Requirements win.
 
 1. **Users, histories, CF and RMSE (prompt) vs content and constraints only (proposal and data).** The prompt's Recommend and Compare pages pick a user and show their history. Here they become use-case pages with scenario presets, and Compare runs the same query (ingredients or seed recipe) under several algorithms.
-2. **Category (proposal R3, R5) vs a constant column.** Categories are derived from the recipe name with transparent keyword rules (see Assumptions).
+2. **Category (proposal R3, R5) vs a constant column.** Categories are derived from the recipe name with transparent keyword rules (see Assumptions). Since D73 this happens only in the Phase 2 recommender; the data and the preview have no category.
 3. **ws2 baselines (most-popular, item-kNN, MF) vs no interactions.** The baselines are random (seeded) and top-rated.
 4. **Comments.** The prompt says comments explain *why*, and the global coding rule says no comments. These are compatible: there are no "what" comments, and rare "why" comments appear only for non-obvious business rules.
 

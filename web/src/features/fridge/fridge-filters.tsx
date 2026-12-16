@@ -8,11 +8,9 @@ import { IngredientPicker } from "@/components/forms/ingredient-picker";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { fillTemplate } from "@/content/copy";
 import { FRIDGE_COPY } from "@/content/fridge";
-import { useCatalogStats } from "@/lib/api/queries";
 import { type Diet, dietSchema } from "@/lib/api/schemas";
 
 import { activeFilterCount, type FridgeSettings, withoutFilters } from "./fridge-settings";
@@ -104,33 +102,6 @@ function MissingChoice({ settings, onChange }: FridgeFiltersProps) {
   );
 }
 
-function DishTypeChoice({ settings, onChange }: FridgeFiltersProps) {
-  const selectId = useId();
-  const { data: stats } = useCatalogStats();
-  const categories = stats?.categories ?? [];
-  return (
-    <div className="flex flex-col gap-2">
-      <Label htmlFor={selectId}>{copy.category}</Label>
-      <Select
-        value={settings.categories[0] ?? ANY}
-        onValueChange={(value) => onChange({ ...settings, categories: value === ANY ? [] : [value] })}
-      >
-        <SelectTrigger id={selectId} className="w-full">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value={ANY}>{copy.anyCategory}</SelectItem>
-          {categories.map((bucket) => (
-            <SelectItem key={bucket.label} value={bucket.label}>
-              {bucket.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </div>
-  );
-}
-
 export function FridgeFilters({ settings, onChange }: FridgeFiltersProps) {
   const activeCount = activeFilterCount(settings);
   return (
@@ -157,7 +128,6 @@ export function FridgeFilters({ settings, onChange }: FridgeFiltersProps) {
           value={settings.maxDurationMinutes}
           onChange={(maxDurationMinutes) => onChange({ ...settings, maxDurationMinutes })}
         />
-        <DishTypeChoice settings={settings} onChange={onChange} />
         <MissingChoice settings={settings} onChange={onChange} />
         {activeCount > 0 ? (
           <Button variant="outline" className="self-start" onClick={() => onChange(withoutFilters(settings))}>

@@ -2,7 +2,7 @@ import type { z } from "zod";
 
 import type { GroupPlanResponse, Nutrition, RecipeDetail, ShoppingItem, WeeklyPlanResponse } from "@/lib/api/schemas";
 
-import { findRecipe, MEAL_CATEGORIES, nonStapleIngredients, perPortion, ratingQuality, recipeSummary } from "./catalog";
+import { findRecipe, nonStapleIngredients, perPortion, ratingQuality, recipeSummary } from "./catalog";
 import {
   ALLOW_EVERY_RECIPE,
   appliedConstraints,
@@ -173,7 +173,7 @@ function describeMeal(selection: Selection, selected: readonly Selection[], quer
 }
 
 export function weeklyPlan(request: z.infer<typeof weeklyPlanRequestSchema>): WeeklyPlanResponse {
-  const constraints = resolveConstraints(request.constraints, MEAL_CATEGORIES);
+  const constraints = resolveConstraints(request.constraints);
   const query: UtilityQuery = { constraints, targets: request.targets, weights: request.weights };
   const utility = knowledgeModel(query);
   const ratingWeight = request.ratingWeight ?? DEFAULT_RATING_WEIGHT;
@@ -281,10 +281,7 @@ function dishReasons(
 
 export function groupPlan(request: z.infer<typeof groupPlanRequestSchema>): GroupPlanResponse {
   const exclusions = combinedExclusions(request);
-  const constraints: Constraints = resolveConstraints(
-    { ...request.constraints, excludedIngredients: exclusions },
-    MEAL_CATEGORIES,
-  );
+  const constraints: Constraints = resolveConstraints({ ...request.constraints, excludedIngredients: exclusions });
   const preferences = request.members.flatMap((member) => {
     const preference = memberPreference(member);
     return preference === null ? [] : [{ name: member.name, preference }];

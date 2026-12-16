@@ -18,16 +18,16 @@ const TIMED_CASE_NAMES = [
   "ingredients:chick:10",
   "resolve:0",
   "recipe:3821",
-  "recipes:soup:relevance:",
-  "recipes::name:",
+  "recipes:soup:relevance",
+  "recipes::name",
   "recipes:paging:15",
   "fridge:1:defaults",
   "fridge:2:vegetarian-30min",
   "pantry:hybrid:0:none",
   "similar:content_based:3821",
-  "constraints:knowledge_based:protein-mains",
+  "constraints:knowledge_based:protein-rich",
   "weekly:quick-light:null",
-  "group:protein-mains:least_misery",
+  "group:protein-rich:least_misery",
 ];
 
 function percentile(sorted: readonly number[], share: number): number {

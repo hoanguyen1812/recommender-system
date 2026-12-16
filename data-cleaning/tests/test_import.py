@@ -12,7 +12,6 @@ from recipe_cleaning.database import (
     ImportRun,
     WriteSummary,
     rebuild_dataset_tables,
-    to_import_recipe,
 )
 from recipe_cleaning.importer import MissingSampleError, import_settings, run_import
 from recipe_cleaning.paths import OutputPaths
@@ -62,8 +61,7 @@ def dataset_write(clean_files: CleanFiles, sample_ids: list[int]) -> DatasetWrit
     def record_run(_summary: WriteSummary) -> ImportRun:
         return fixed_run(clean_files)
 
-    recipes = [to_import_recipe(recipe) for recipe in clean_files.recipes]
-    return DatasetWrite(recipes, clean_files.aliases, sample_ids, record_run)
+    return DatasetWrite(clean_files.recipes, clean_files.aliases, sample_ids, record_run)
 
 
 def create_user_data(database_path: Path, recipe_id: int) -> None:

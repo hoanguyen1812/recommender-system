@@ -131,7 +131,6 @@ const RECIPE_IDS = [
 
 const RECIPE_SEARCHES = ["", "soup", "chicken", "Chicken Soup", "chick", "icken", "pie", "lasagna", "3", "zzz", "®"];
 const RECIPE_SORTS = ["relevance", "rating", "name", "duration"];
-const RECIPE_CATEGORIES = ["", "Main", "Dessert", "Drink", "Soup & Stew", "Nope"];
 
 const ALGORITHM_USE_CASES = ["", "pantry", "similar", "constraints", "weekly_plan", "group", "unknown"];
 
@@ -156,7 +155,7 @@ const FRIDGE_VARIANTS: { name: string; extra: Record<string, unknown> }[] = [
   { name: "max-missing-2", extra: { maxMissing: 2 } },
   { name: "vegetarian-30min", extra: { filters: { diet: "vegetarian", maxDurationMinutes: 30 } } },
   { name: "vegan", extra: { filters: { diet: "vegan" }, maxMissing: 2 } },
-  { name: "main-only-quickest", extra: { filters: { categories: ["Main"] }, sort: "quickest" } },
+  { name: "quickest", extra: { sort: "quickest" } },
   { name: "fewest-missing", extra: { sort: "fewest_missing", count: 50 } },
   { name: "top-rated-exclude", extra: { sort: "top_rated", exclude: ["garlic", "onion"] } },
   { name: "no-staples", extra: { pantryStaples: [], maxMissing: 1 } },
@@ -166,8 +165,8 @@ const LIMIT_SETS: { name: string; constraints?: unknown; targets?: unknown }[] =
   { name: "none" },
   { name: "quick-light", constraints: { maxDurationMinutes: 30, kcal: { maximum: 600 } } },
   {
-    name: "protein-mains",
-    constraints: { categories: ["Main"], protein: { minimum: 25 }, excludedIngredients: ["mushroom"] },
+    name: "protein-rich",
+    constraints: { protein: { minimum: 25 }, excludedIngredients: ["mushroom"] },
     targets: { kcal: 600, protein: 35 },
   },
   { name: "impossible", constraints: { maxDurationMinutes: 5, kcal: { minimum: 900 }, minServings: 50 } },
@@ -194,15 +193,10 @@ function recipeCases(): GoldenCase[] {
     { name: `recipe:${id}:250g`, path: `recipes/${id}?portionGrams=250` },
   ]);
   const pages = RECIPE_SEARCHES.flatMap((search) =>
-    RECIPE_SORTS.flatMap((sort) =>
-      RECIPE_CATEGORIES.map((category) => {
-        const query = new URLSearchParams({ search, sort, pageSize: "50" });
-        if (category) {
-          query.set("category", category);
-        }
-        return { name: `recipes:${search}:${sort}:${category}`, path: `recipes?${query.toString()}` };
-      }),
-    ),
+    RECIPE_SORTS.map((sort) => {
+      const query = new URLSearchParams({ search, sort, pageSize: "50" });
+      return { name: `recipes:${search}:${sort}`, path: `recipes?${query.toString()}` };
+    }),
   );
   const paging = [1, 2, 8, 15, 16].map((page) => ({
     name: `recipes:paging:${page}`,
@@ -245,7 +239,7 @@ function recommendationCases(): GoldenCase[] {
       { name: `similar:${algorithm}:${id}`, path: `recipes/${id}/similar?algorithm=${algorithm}&k=12` },
       {
         name: `similar:${algorithm}:${id}:limited`,
-        path: `recipes/${id}/similar?algorithm=${algorithm}&maxDurationMinutes=45&maxKcal=700&exclude=garlic&categories=Main&categories=Salad`,
+        path: `recipes/${id}/similar?algorithm=${algorithm}&maxDurationMinutes=45&maxKcal=700&exclude=garlic`,
       },
     ]),
   );

@@ -70,9 +70,7 @@ export function SimilarRecipes({ seed }: { seed: RecipeDetail }) {
               <RecommendationCard
                 recipe={item.recipe}
                 rank={index + 1}
-                reasons={item.reasons.map((reason) =>
-                  friendlyReason(reason, data.applied.values, item.recipe.category),
-                )}
+                reasons={item.reasons.map(friendlyReason)}
                 aside={showsMatchScore ? <MatchScore score={item.score} /> : null}
               >
                 <WhyItMatches breakdown={item.breakdown} />

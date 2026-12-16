@@ -29,7 +29,7 @@ export const PREVIEW_ALGORITHMS: Algorithm[] = algorithmsSchema.parse([
     name: "Content-based",
     family: "content_based",
     description:
-      "Pantry: Dice overlap between your ingredients and each recipe's, which balances how much of your list a recipe uses with how much of the recipe you already have. Similar recipes: a weighted mix of ingredient TF-IDF, description TF-IDF, category and nutrition similarity.",
+      "Pantry: Dice overlap between your ingredients and each recipe's, which balances how much of your list a recipe uses with how much of the recipe you already have. Similar recipes: a weighted mix of ingredient TF-IDF, description TF-IDF and nutrition similarity.",
     useCases: ["pantry", "similar", "group"],
   },
   {

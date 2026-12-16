@@ -18,7 +18,6 @@ export interface GroupSettings {
   dishes: number;
   aggregation: GroupAggregation;
   maxDurationMinutes: number | null;
-  categories: string[] | null;
 }
 
 export interface GroupPreset {
@@ -36,7 +35,6 @@ export const DEFAULT_GROUP_SETTINGS: GroupSettings = {
   dishes: 3,
   aggregation: "least_misery",
   maxDurationMinutes: null,
-  categories: null,
 };
 
 export const GROUP_PRESETS: GroupPreset[] = [
@@ -92,6 +90,6 @@ export function groupRequestFrom(settings: GroupSettings): GroupPlanRequest | nu
     groupSize: Math.max(settings.groupSize, settings.members.length),
     dishes: settings.dishes,
     aggregation: settings.aggregation,
-    constraints: { maxDurationMinutes: settings.maxDurationMinutes, categories: settings.categories },
+    constraints: { maxDurationMinutes: settings.maxDurationMinutes },
   };
 }

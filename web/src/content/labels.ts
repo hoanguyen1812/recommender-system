@@ -22,7 +22,6 @@ export type GlossaryId =
   | "goals-and-limits"
   | "per-100-g"
   | "basics"
-  | "dish-type"
   | "people-like-you";
 
 const METHOD_LABELS: Record<string, MethodLabel> = {
@@ -80,7 +79,6 @@ export function isYardstick(algorithm: Pick<Algorithm, "family">): boolean {
 const BREAKDOWN_LABELS: Record<string, string> = {
   ingredients: "Ingredients",
   description: "Description",
-  category: "Dish type",
   nutrition: "Nutrition",
   content: "Overall match",
   rating: "Rating",

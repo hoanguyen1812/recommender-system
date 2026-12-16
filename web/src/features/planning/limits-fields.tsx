@@ -1,53 +1,15 @@
 "use client";
 
-import { useId } from "react";
-
 import { CalorieLimit, CookingTimeLimit, ProteinMinimum } from "@/components/forms/common-limits";
 import { IngredientPicker } from "@/components/forms/ingredient-picker";
 import { LimitSlider, ValueSlider } from "@/components/forms/limit-slider";
-import { InfoTip } from "@/components/help/info-tip";
-import { Label } from "@/components/ui/label";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { LIMIT_COPY } from "@/content/forms";
 import type { Limits } from "@/features/planning/limits";
-import { useCatalogStats } from "@/lib/api/queries";
 import { formatGrams } from "@/lib/format";
 
 interface LimitsFieldsProps {
   limits: Limits;
   onChange: (next: Limits) => void;
-}
-
-function DishTypeField({ limits, onChange }: LimitsFieldsProps) {
-  const labelId = useId();
-  const { data: stats } = useCatalogStats();
-  const dishTypes = stats?.categories.map((bucket) => bucket.label) ?? limits.categories;
-  return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-1">
-        <Label id={labelId}>{LIMIT_COPY.dishType}</Label>
-        <InfoTip id="dish-type" />
-      </div>
-      <ToggleGroup
-        type="multiple"
-        variant="outline"
-        size="sm"
-        aria-labelledby={labelId}
-        value={limits.categories}
-        onValueChange={(categories) => onChange({ ...limits, categories })}
-        className="flex flex-wrap justify-start"
-      >
-        {dishTypes.map((dishType) => (
-          <ToggleGroupItem key={dishType} value={dishType}>
-            {dishType}
-          </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
-      <p className="text-helper text-muted-foreground">
-        {limits.categories.length === 0 ? LIMIT_COPY.anyDishType : LIMIT_COPY.someDishTypes}
-      </p>
-    </div>
-  );
 }
 
 export function BasicLimitFields({ limits, onChange }: LimitsFieldsProps) {
@@ -63,7 +25,6 @@ export function BasicLimitFields({ limits, onChange }: LimitsFieldsProps) {
         onChange={(excludedIngredients) => onChange({ ...limits, excludedIngredients })}
         placeholder={LIMIT_COPY.neverIncludePlaceholder}
       />
-      <DishTypeField limits={limits} onChange={onChange} />
     </>
   );
 }

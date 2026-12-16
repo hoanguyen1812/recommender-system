@@ -23,7 +23,6 @@ const busyWeekday = {
     maxDurationMinutes: 30,
     kcal: { maximum: 700 },
     protein: { minimum: 30 },
-    categories: ["Main", "Soup & Stew", "Salad"],
   },
   targets: { protein: 40 },
 };
@@ -101,14 +100,14 @@ describe("constraint search", () => {
       expect(item.recipe.durationMinutes!).toBeLessThanOrEqual(30);
       expect(item.recipe.perPortion.kcal).toBeLessThanOrEqual(700);
       expect(item.recipe.perPortion.protein).toBeGreaterThanOrEqual(30);
-      expect(item.reasons[0]).toBe("Meets all 4 of your limits");
+      expect(item.reasons[0]).toBe("Meets all 3 of your limits");
     }
   });
 
   it("offers changes that each find enough recipes when nothing fits", () => {
     const impossible = {
       ...busyWeekday,
-      constraints: { ...busyWeekday.constraints, maxDurationMinutes: 10, categories: ["Salad"] },
+      constraints: { ...busyWeekday.constraints, maxDurationMinutes: 5, kcal: { maximum: 200 } },
       k: 5,
     };
     const response = constraintSearch(constraintSearchRequestSchema.parse(impossible));

@@ -6,7 +6,7 @@ A local demo of a food-recipe recommender, built for a Master's project. It cove
 |---|---|---|---|
 | **Plan your week** | UC1 | Meals that meet every limit, share ingredients and come with one shopping list | Knowledge-based (filter + utility), greedy planner |
 | **Cook from your fridge** (the main feature) | UC2 | Recipes you can cook now, ones missing one or two things, and the rest, each with a reason | Cascade: knowledge-based filters, then content-based ingredient overlap with a small rating weight |
-| **More like this** | UC3 | Similar recipes, optionally just as quick and light | Content-based (ingredients, description, dish type, nutrition) |
+| **More like this** | UC3 | Similar recipes, optionally just as quick and light | Content-based (ingredients, description, nutrition) |
 | **Cook for a group** | UC4 | One menu that respects everyone's exclusions | Knowledge-based filter + content-based profiles, least-misery aggregation |
 
 A hybrid (content + a small rating weight) and two yardsticks (random, highest rated) run alongside. There is no collaborative filtering: the data has no users (see *How it works → For researchers* in the app).
@@ -52,7 +52,7 @@ flowchart LR
 
 - `web/`: Next.js 16 (App Router, TypeScript strict), Tailwind v4, shadcn/ui, Recharts. The browser only talks to `/api/*` on the same origin. All visible text lives in `web/src/content/`.
 - `web/src/lib/user-data/`: the `UserDataStore` interface for saved searches and plans per role, and `ApiUserDataStore`, which calls `/api/me/*`. `web/src/lib/server/user-data/`: `SqliteUserDataStore`, which keeps them in SQLite with an interaction log.
-- `data-cleaning/`: all data tools, in Python: cleaning, backup and import in one command (`npm run data:rebuild`, steps in `clean_and_import.py`), plus the review loop and the golden diff, with the rule files in `data-cleaning/rules/`; see [`data-cleaning/README.md`](data-cleaning/README.md).
+- `data-cleaning/`: all data tools, in Python: cleaning, backup and import in one command (`npm run data:rebuild`, steps in `clean_and_import.py`), plus the review loop, with the rule files in `data-cleaning/rules/`; see [`data-cleaning/README.md`](data-cleaning/README.md).
 - `web/src/lib/server/data/`: the Drizzle schema and the repositories that read the data set from SQLite (server-only; no SQL in routes or components). The `dataset_*` tables are defined here and created by the migrations in `web/drizzle/dataset/`, which the Python import runs.
 - `web/src/lib/server/preview/`: the preview engine. It follows the API contract in `web/src/lib/api/openapi.json` and gives the same reasons and change suggestions as the full service, so Phase 2 can swap it out without touching the pages.
 
@@ -61,7 +61,7 @@ flowchart LR
 One command, `npm run data:rebuild`, runs the whole pipeline in Python (`data-cleaning/`, D60, D67 and D69; [`docs/DATA_CLEANING_PLAN.md`](docs/DATA_CLEANING_PLAN.md)). Its eight steps are in one file, [`data-cleaning/src/recipe_cleaning/clean_and_import.py`](data-cleaning/src/recipe_cleaning/clean_and_import.py), and fall into two parts:
 
 1. **Clean (steps 1–7)** reads the CSV and the rule files in `data-cleaning/rules/`, cleans the text, gives every ingredient one canonical name, marks duplicate recipes and flags doubtful values. It writes `data/clean/` (the cleaned recipes, the ingredient names and a manifest with SHA-256 fingerprints), `data/cleaning-report.json` and the review lists in `data/review/`. It never touches the database. Rejected rows are listed with their line numbers and reasons; today there are none.
-2. **Back up and import (step 8)** backs up `data/app.db` to `data/backups/`, reads the cleaned files back with the same pydantic models, and writes everything in one transaction. It refuses to run if the cleaned files were made from another CSV or other rules, or were edited by hand (SHA-256 checks). A failed import leaves the previous data in place, and the import stops if it would change any `app_*` or `kb_*` table or orphan a saved recipe. The dish type is derived from the name here, and names are ranked with the Unicode Collation Algorithm, the same order as the app's `localeCompare`.
+2. **Back up and import (step 8)** backs up `data/app.db` to `data/backups/`, reads the cleaned files back with the same pydantic models, and writes everything in one transaction. It refuses to run if the cleaned files were made from another CSV or other rules, or were edited by hand (SHA-256 checks). A failed import leaves the previous data in place, and the import stops if it would change any `app_*` or `kb_*` table or orphan a saved recipe. Names are ranked with the Unicode Collation Algorithm, the same order as the app's `localeCompare`.
 
 Lossy cleaning keeps the raw value next to the clean one, and every raw ingredient entry is kept in `dataset_recipe_ingredient_sources`.
 
@@ -78,7 +78,6 @@ erDiagram
     integer id PK "CSV index column"
     text url UK "CSV recipe_id"
     text name
-    text category "derived from the name"
     real avg_rating "null when unrated"
     real duration_minutes "null when unknown"
     real kcal "per 100 g, also protein, carbohydrates, fat"
@@ -214,7 +213,7 @@ erDiagram
 |---|---|
 | Interactions of users with items | `app_interaction_events` (every save, open, update and delete, with the recipe id) and `app_search_opened_recipes` (rank, bucket and open count per recipe) |
 | Explicit ratings (1–5 stars per role) | `app_recipe_ratings`, one row per role and recipe, set in the fridge recipe drawer; collected now, used by the Phase 2 content-based profile (D70) |
-| User preferences | `app_user_preferences` (the fridge: ingredients, staples, exclusions, diet, time, dish types) and the settings saved with each plan |
+| User preferences | `app_user_preferences` (the fridge: ingredients, staples, exclusions, diet, time) and the settings saved with each plan |
 | Item features | the `dataset_` tables above |
 | Knowledge base | `kb_word_lists`, `kb_word_mappings`, `kb_ingredient_groups`: ingredient synonyms and families, staples, diet words; written from the code rules each start (D58) |
 
@@ -230,10 +229,9 @@ Decisions: D56–D59 in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 | Command | What it runs |
 |---|---|
-| `npm test` | Vitest: components, copy, the preview engine, the API routes, the knowledge-base synonym groups against the false-friend list and the dataset dictionary, and data checks on `data/app.db` (run `npm run data:rebuild` first): integrity (counts, foreign keys, no orphans) and parity (559 API calls answer exactly as the approved snapshots in `web/src/test/golden/`, recorded again after the cleaning, D66). The saved-data contract (25 tests, ratings included) runs against the browser store, the SQLite store and the `/api/me` routes; the `/api/admin` routes are checked for status codes, paging and filters; the knowledge-base tables are checked against the code rules |
+| `npm test` | Vitest: components, copy, the preview engine, the API routes, the knowledge-base synonym groups against the false-friend list and the dataset dictionary, and data checks on `data/app.db` (run `npm run data:rebuild` first): integrity (counts, foreign keys, no orphans) and parity (339 API calls answer exactly as the approved snapshots in `web/src/test/golden/`, recorded again after dish type was removed, D73). The saved-data contract (25 tests, ratings included) runs against the browser store, the SQLite store and the `/api/me` routes; the `/api/admin` routes are checked for status codes, paging and filters; the knowledge-base tables are checked against the code rules |
 | `npm run lint` | ESLint, Prettier and TypeScript |
-| `npm run golden:diff` | After a re-import: compares fresh golden answers (captured into `data/parity/after/` with the command in [`data-cleaning/README.md`](data-cleaning/README.md#golden-diff)) with the committed snapshots and writes `data/parity-diff.md`, naming the cleaning rule behind every change. With `-- --before-database <backup>` it also explains rankings that moved because of the merges. Unexplained changes come first |
-| `npm run test:cleaning` | pytest for the Python data tools: the import (user tables untouched, rollback on failure, the preview sample), reading the cleaned files back, the golden diff, every text and ingredient rule on real examples, the false-friend guard, idempotence (Hypothesis), the rule files, duplicates, the review files and the contract with the import |
+| `npm run test:cleaning` | pytest for the Python data tools: the import (user tables untouched, rollback on failure, the preview sample), reading the cleaned files back, every text and ingredient rule on real examples, the false-friend guard, idempotence (Hypothesis), the rule files, duplicates, the review files and the contract with the import |
 | `npm run lint:cleaning` | Ruff for the Python code |
 | `npm run e2e` | Playwright in Microsoft Edge: the fridge smoke test (add 3 ingredients, see results, open a recipe), the planner smoke test, the saved-data flow (User and Guest roles), rating a recipe in the drawer (rate, reload, still rated; Guest prompt), the Admin Stored data page (every tab) and an axe accessibility check of every page (light/dark, desktop/mobile) |
 
@@ -258,4 +256,4 @@ The project's source material is in `Requirements/` (the proposal, `methods.txt`
 
 ## Data limitations
 
-58,424 recipes with one average rating each and no rating counts or users. 20% are unrated and 31% have no cooking time. The source's category column is constant, so dish types are derived from recipe names. Nutrition is per 100 g; portions default to 300 g.
+58,424 recipes with one average rating each and no rating counts or users. 20% are unrated and 31% have no cooking time. The source's category column is constant, so the data and the app have no dish type, and meal plans can contain desserts or drinks. The proposal asks for a category; the Phase 2 recommender will work it out itself, without saving it to the data (D73, [`docs/PHASE2_PLAN.md`](docs/PHASE2_PLAN.md)). Nutrition is per 100 g; portions default to 300 g.

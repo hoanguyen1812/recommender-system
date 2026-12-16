@@ -31,7 +31,7 @@ describe("group settings", () => {
       likedIngredient: null,
       likedRecipeId: 135599,
     });
-    expect(request?.constraints).toEqual({ maxDurationMinutes: 120, categories: null });
+    expect(request?.constraints).toEqual({ maxDurationMinutes: 120 });
   });
 
   it("numbers new members after the highest id", () => {

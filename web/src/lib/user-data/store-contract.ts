@@ -19,7 +19,6 @@ const SETTINGS: PlannerSettingsSnapshot = {
     minProtein: 30,
     maxCarbohydrates: null,
     maxFat: null,
-    categories: ["Main"],
     excludedIngredients: [],
   },
   kcalTarget: null,
@@ -33,7 +32,7 @@ export function searchRequest(ingredients: string[], overrides: Partial<SaveSear
     ingredients,
     useStaples: true,
     staples: ["salt", "water"],
-    filters: { exclude: [], diet: null, maxDurationMinutes: null, categories: [], maxMissing: null, sort: "best" },
+    filters: { exclude: [], diet: null, maxDurationMinutes: null, maxMissing: null, sort: "best" },
     resultCount: 12,
     ...overrides,
   };

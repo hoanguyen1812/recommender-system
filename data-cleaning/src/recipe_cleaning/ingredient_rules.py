@@ -7,7 +7,6 @@ from recipe_cleaning.text_rules import remove_trademark_symbols, replace_escape_
 SPACES = re.compile(r"\s+")
 APOSTROPHES = re.compile("['" + chr(0x2019) + "]")
 HYPHENS = re.compile(r"\s*-\s*")
-PERCENTAGE = re.compile(r"\b\d+(?:\.\d+)?%")
 
 plural_engine = inflect.engine()
 
@@ -61,7 +60,3 @@ def strip_fresh(name: str, fresh_herbs: frozenset[str]) -> str:
     if any(word in fresh_herbs for word in rest.split(" ")):
         return name
     return rest
-
-
-def has_percentage(name: str) -> bool:
-    return PERCENTAGE.search(name) is not None

@@ -107,7 +107,6 @@ export function similarRecipes(recipeId: number, params: z.infer<typeof similarP
     kcal: { maximum: params.maxKcal },
     protein: { minimum: params.minProtein },
     excludedIngredients: params.exclude,
-    categories: params.categories,
   });
   const candidates = candidateRecipes(constraints, allowAllExcept(seed.id));
   const ranked = rankTopK(candidates, similarModel(params.algorithm, seed), params.k);

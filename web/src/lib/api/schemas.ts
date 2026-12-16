@@ -38,9 +38,7 @@ export const catalogStatsSchema = z.object({
     durationKnownShare: z.number(),
     medianDurationMinutes: z.number(),
     medianKcalPerHundredGrams: z.number(),
-    categories: z.number(),
   }),
-  categories: z.array(countBucketSchema),
   ratings: z.array(countBucketSchema),
   kcalPerHundredGrams: z.array(countBucketSchema),
   durations: z.array(countBucketSchema),
@@ -71,7 +69,6 @@ export const algorithmsSchema = z.array(algorithmSchema);
 export const recipeSummarySchema = z.object({
   id: z.number(),
   name: z.string(),
-  category: z.string(),
   rating: z.number().nullable(),
   durationMinutes: z.number().nullable(),
   servings: z.number(),
@@ -109,7 +106,6 @@ export const constraintsSchema = z.object({
   carbohydrates: rangeSchema,
   fat: rangeSchema,
   excludedIngredients: z.array(z.string()).optional(),
-  categories: z.array(z.string()).nullish(),
   minServings: z.number().nullish(),
 });
 
@@ -234,7 +230,6 @@ export const fridgePatchSchema = z.object({
   maxMissing: z.number().nullish(),
   maxDurationMinutes: z.number().nullish(),
   diet: dietSchema.nullish(),
-  categories: z.array(z.string()).optional(),
   exclude: z.array(z.string()).optional(),
 });
 

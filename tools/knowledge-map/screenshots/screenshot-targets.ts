@@ -64,7 +64,7 @@ const EMPTY_FRIDGE_RESULTS: FridgeSeed = {
   ...CHICKEN_FRIDGE,
   diet: "vegan",
   maxMissing: 0,
-  categories: ["Dessert"],
+  maxDurationMinutes: 15,
 };
 
 const ROLE_KEY = "recipe-recommender:role:v1";
@@ -78,7 +78,6 @@ const SAVED_PLAN_SETTINGS = {
     minProtein: 25,
     maxCarbohydrates: null,
     maxFat: null,
-    categories: ["Main"],
     excludedIngredients: [],
   },
   kcalTarget: null,
@@ -98,7 +97,6 @@ const SAVED_USER_DATA: SavedDataSeed = {
         exclude: [],
         diet: null,
         maxDurationMinutes: 45,
-        categories: [],
         maxMissing: null,
         sort: "best",
       },
@@ -125,7 +123,6 @@ const SAVED_USER_DATA: SavedDataSeed = {
         exclude: ["nuts"],
         diet: "vegetarian",
         maxDurationMinutes: null,
-        categories: [],
         maxMissing: 1,
         sort: "best",
       },
@@ -189,9 +186,10 @@ async function makePlannerImpossible(page: ShotPage): Promise<void> {
   const cookingTime = page.getByRole("slider", { name: /Cooking time/ }).first();
   await cookingTime.focus();
   await cookingTime.press("Home");
-  for (const dishType of ["Main", "Soup & Stew"]) {
-    await page.getByRole("button", { name: dishType, exact: true }).first().click();
-  }
+  await page.getByText("Nutrition goals and limits").first().click();
+  const proteinMinimum = page.getByRole("slider", { name: /Protein per portion, at least/ }).first();
+  await proteinMinimum.focus();
+  await proteinMinimum.press("End");
 }
 
 export const SCREENSHOT_TARGETS: readonly ScreenshotTarget[] = [
@@ -279,7 +277,7 @@ export const SCREENSHOT_TARGETS: readonly ScreenshotTarget[] = [
     element: (page) =>
       page
         .locator("div:has(> [data-slot=card])", {
-          has: page.getByText("Recipes by dish type"),
+          has: page.getByText("Most used ingredients"),
         })
         .first(),
   },

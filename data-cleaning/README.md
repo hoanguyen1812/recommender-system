@@ -1,6 +1,6 @@
 # Recipe data tools (Python)
 
-This folder holds every data tool of the project, in one Python program: it cleans `Requirements/all_recipe.csv`, imports the result into SQLite (`data/app.db`), and checks how the app's answers changed. Cleaning and import meet in one file you can open, `data/clean/recipes.clean.jsonl`. The CSV is never changed.
+This folder holds every data tool of the project, in one Python program: it cleans `Requirements/all_recipe.csv` and imports the result into SQLite (`data/app.db`). Cleaning and import meet in one file you can open, `data/clean/recipes.clean.jsonl`. The CSV is never changed.
 
 The full design, with every rule and the reasons, is in [`docs/DATA_CLEANING_PLAN.md`](../docs/DATA_CLEANING_PLAN.md).
 
@@ -67,12 +67,11 @@ You can run it as often as you like. Each run backs up `data/app.db` to `data/ba
 
 ### Other commands
 
-Three more commands are for later, after the first run. Run them from the repo root too:
+Two more commands are for later, after the first run. Run them from the repo root too:
 
 | Command | When you use it |
 |---|---|
 | `npm run data:review` | To work through the review lists (see "The review loop") |
-| `npm run golden:diff` | To check how the app's answers changed after a rebuild (see "Golden diff") |
 | `npm run test:cleaning` | To run the tests |
 
 | Output | What is in it |
@@ -151,7 +150,7 @@ The small helpers at the bottom of the file each do one thing:
 | `print_result` | Prints how many rows were read, cleaned and rejected, with the first rejected rows |
 | `display_path` | Shows a file path relative to the repo, for the report |
 
-`__main__.py` is the command line: `rebuild` runs `clean_and_import`, and `review` and `golden-diff` run the two later tools.
+`__main__.py` is the command line: `rebuild` runs `clean_and_import`, and `review` writes the review lists or applies your answers.
 
 ### Main cleaning libraries
 
@@ -171,7 +170,7 @@ The import never trusts the files blindly. In order, it:
 1. Backs up `data/app.db` to `data/backups/` with SQLite's own backup (`database_safety.py`).
 2. Checks the SHA-256 fingerprints in `data/clean/manifest.json`: the CSV and the rule files must be the ones that were cleaned, and the cleaned files must not have been edited since (`clean_files.py`).
 3. Reads every line back with the same pydantic models that wrote it. An unknown or missing field stops the import with its line number.
-4. Derives the dish type from the name (`categories.py`, keywords in `reference/category-keywords.json`) and ranks the names for sorting with `pyuca`, which gives the same order as JavaScript's `localeCompare` in the app.
+4. Ranks the names for sorting with `pyuca`, which gives the same order as JavaScript's `localeCompare` in the app.
 5. In one transaction (`database.py`): drops and recreates only the `dataset_*` tables, using the migrations in `web/drizzle/dataset/`, so the web app and the import share one schema. Then it inserts the rows.
 6. Before it commits, it checks that there are no broken foreign keys, that every `app_*` and `kb_*` table is unchanged (row-by-row fingerprints), and that no saved plan or search points to a recipe that no longer exists. Any problem rolls everything back.
 
@@ -255,9 +254,6 @@ Rule files are committed, so every answer is visible in the git history.
 | `test_artefact.py` | The output matches `tests/fixtures/`, which the import tests read |
 | `test_clean_files.py` | The import refuses a missing manifest, another CSV, changed rules, a hand-edited file and unknown fields |
 | `test_import.py` | Only `dataset_*` tables change, twice in a row; a failed import leaves the old data; an import that would orphan a saved plan is refused; the report and backup are written |
-| `test_categories.py` | Dish types from recipe names |
-| `test_golden_diff.py` | Each kind of change is traced to its rule or to a merge in the same answer, and an unrelated change stays unexplained |
-| `test_dataset_changes.py` | Comparing two databases finds the recipes and names a new merge touched |
 
 If you change a rule on purpose and `test_artefact.py` fails, look at the difference, then refresh the shared fixture:
 
@@ -265,16 +261,20 @@ If you change a rule on purpose and `test_artefact.py` fails, look at the differ
 uv run --directory data-cleaning python tests/make_fixtures.py
 ```
 
-## Golden diff
+## Check the app's answers after a rebuild
 
-The web app has 559 recorded API answers and the 728 preview recipes (`web/src/test/golden/`). Cleaning changes some of them on purpose, so after a re-import you check that every change has a reason:
-
-```powershell
-$env:CAPTURE_GOLDEN = "1"; $env:GOLDEN_OUTPUT_FOLDER = "../data/parity/after"; npm test --prefix web -- src/test/golden/capture.test.ts; Remove-Item Env:CAPTURE_GOLDEN, Env:GOLDEN_OUTPUT_FOLDER
-```
+The web app has 339 recorded API answers and the 728 preview recipes in `web/src/test/golden/`. After a rebuild, run the web tests:
 
 ```powershell
-npm run golden:diff -- --before-database data/backups/<the backup the import made>.db
+npm test
 ```
 
-`golden_diff.py` compares the two captures value by value. For each change it tries, in order: the ingredient dictionary (`non-fat milk` → `nonfat milk` is I4), the text rules (`Boursin®` → `Boursin` is T4), both together, and "follows from other changes" for counts in an answer that already has an explained change. With `--before-database` it also compares the `dataset_*` tables of the backup with the new database: a value "follows from the merges" only if its answer involves a recipe whose ingredients merged, or an ingredient name whose recipe count changed (a ranking that moved, a count, an entry pushed down a list). Those values are counted apart from the rules. Anything left is listed first in `data/parity-diff.md` as a possible bug. The recorded answers are replaced only after a person approves that report.
+They fail if any answer changed. If you changed a rule on purpose, record the answers again, then read the difference in git before you commit it:
+
+```powershell
+$env:CAPTURE_GOLDEN = "1"; npm test --prefix web -- src/test/golden/capture.test.ts; Remove-Item Env:CAPTURE_GOLDEN
+```
+
+## What does not belong here
+
+This folder stores what the source gives, cleaned. It does not guess new facts about a recipe. The source's category column is `Recipes` for every row, so no category (dish type) is saved; the Phase 2 recommender in `ml/` will work it out itself (D73, [`docs/PHASE2_PLAN.md`](../docs/PHASE2_PLAN.md)).

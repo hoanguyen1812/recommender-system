@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { NutritionLine, RecipeFacts } from "@/components/recipes/recipe-meta";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { RecipeSummary } from "@/lib/api/schemas";
 import { formatInteger } from "@/lib/format";
@@ -34,10 +33,7 @@ export function RecommendationCard({ recipe, rank, reasons = [], aside, children
           </CardTitle>
           <RecipeFacts recipe={recipe} />
         </div>
-        <div className="flex shrink-0 flex-col items-end gap-2">
-          <Badge variant="secondary">{recipe.category}</Badge>
-          {aside}
-        </div>
+        {aside ? <div className="shrink-0">{aside}</div> : null}
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         <p className="text-helper text-muted-foreground">

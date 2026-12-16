@@ -11,14 +11,12 @@ describe("appliedLimitLabels", () => {
       kcal: { maximum: 700 },
       protein: { minimum: 30 },
       excludedIngredients: ["peanut"],
-      categories: ["Main", "Salad"],
     });
     expect(labels).toEqual([
       "Ready in 30 min or less",
       "Calories: no more than 700 kcal",
       "Protein: at least 30 g",
       "No peanut",
-      "Dish type: Main, Salad",
     ]);
   });
 
@@ -41,12 +39,10 @@ describe("relaxationChanges", () => {
     kcal: { maximum: 700 },
     protein: { minimum: 30 },
     excludedIngredients: ["peanut"],
-    categories: ["Main"],
   };
 
   it("names a removed limit by what it limits", () => {
     expect(relaxationChanges(current, { ...current, kcal: {} })).toEqual(["Remove the calorie limit"]);
-    expect(relaxationChanges(current, { ...current, categories: [] })).toEqual(["Allow any dish type"]);
     expect(relaxationChanges(current, { ...current, excludedIngredients: [] })).toEqual(["Allow peanut"]);
   });
 
@@ -59,24 +55,12 @@ describe("relaxationChanges", () => {
 });
 
 describe("friendlyReason", () => {
-  it("names the dish type when it is the only limit", () => {
-    const values = { ...noLimits, categories: ["Main", "Salad"] };
-    expect(friendlyReason("Meets your limit", values, "Main")).toBe("One of your dish types (Main)");
-  });
-
   it("rewrites group and pantry wording", () => {
-    expect(friendlyReason("Free of everyone's exclusions (11)", noLimits, "Main")).toBe(
-      "Avoids all 11 ingredients people can't eat",
-    );
-    expect(friendlyReason("Fits every member: lowest match 39%", noLimits, "Main")).toBe(
-      "Even the least keen person: 39% match",
-    );
-    expect(friendlyReason("Also in Main", noLimits, "Main")).toBe("Same dish type (Main)");
+    expect(friendlyReason("Free of everyone's exclusions (11)")).toBe("Avoids all 11 ingredients people can't eat");
+    expect(friendlyReason("Fits every member: lowest match 39%")).toBe("Even the least keen person: 39% match");
   });
 
   it("calls a target a goal", () => {
-    expect(friendlyReason("620 kcal per portion (target 600)", noLimits, "Main")).toBe(
-      "620 kcal per portion (your goal: 600)",
-    );
+    expect(friendlyReason("620 kcal per portion (target 600)")).toBe("620 kcal per portion (your goal: 600)");
   });
 });

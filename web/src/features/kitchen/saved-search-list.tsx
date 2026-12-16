@@ -43,7 +43,6 @@ export function filterLabels(search: SavedSearch): string[] {
   } else if (filters.maxMissing !== null) {
     labels.push(fillTemplate(copy.missing, { count: String(filters.maxMissing) }));
   }
-  labels.push(...filters.categories);
   if (filters.exclude.length > 0) {
     labels.push(fillTemplate(copy.avoid, { list: filters.exclude.join(", ") }));
   }

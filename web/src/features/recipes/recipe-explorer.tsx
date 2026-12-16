@@ -9,14 +9,13 @@ import { EmptyState } from "@/components/feedback/empty-state";
 import { ErrorState } from "@/components/feedback/error-state";
 import { LoadingList } from "@/components/feedback/loading-list";
 import { DurationLabel, RatingLabel } from "@/components/recipes/recipe-meta";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useDebouncedCallback } from "@/hooks/use-debounced-callback";
-import { useCatalogStats, useRecipePage } from "@/lib/api/queries";
+import { useRecipePage } from "@/lib/api/queries";
 import type { RecipeListRequest } from "@/lib/api/requests";
 import type { RecipeSummary } from "@/lib/api/schemas";
 import { fillTemplate } from "@/content/copy";
@@ -24,7 +23,6 @@ import { EXPLORER_COPY } from "@/content/recipes";
 import { formatInteger } from "@/lib/format";
 
 export const PAGE_SIZE = 20;
-const ALL_CATEGORIES = "all";
 const SEARCH_DEBOUNCE_MS = 300;
 
 type RecipeSort = NonNullable<RecipeListRequest["sort"]>;
@@ -38,7 +36,6 @@ const SORT_OPTIONS: { value: RecipeSort; label: string }[] = [
 
 export interface ExplorerState {
   search: string;
-  category: string | null;
   sort: RecipeSort;
   page: number;
 }
@@ -52,7 +49,6 @@ export function explorerStateFrom(params: URLSearchParams): ExplorerState {
   const page = Number(params.get("page"));
   return {
     search: params.get("q") ?? "",
-    category: params.get("category"),
     sort: isSort(sort) ? sort : "relevance",
     page: Number.isInteger(page) && page > 0 ? page : 1,
   };
@@ -81,9 +77,6 @@ export function explorerSearchParams(state: ExplorerState): string {
   if (state.search) {
     params.set("q", state.search);
   }
-  if (state.category) {
-    params.set("category", state.category);
-  }
   if (state.sort !== "relevance") {
     params.set("sort", state.sort);
   }
@@ -102,7 +95,6 @@ function RecipeRow({ recipe }: { recipe: RecipeSummary }) {
         </Link>
       </div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-helper sm:shrink-0">
-        <Badge variant="secondary">{recipe.category}</Badge>
         <RatingLabel rating={recipe.rating} />
         <DurationLabel minutes={recipe.durationMinutes} />
         <span className="text-muted-foreground tabular-nums">
@@ -126,10 +118,8 @@ export function RecipeExplorer() {
   }
 
   const scheduleSearch = useDebouncedCallback((search: string) => update({ search }), SEARCH_DEBOUNCE_MS);
-  const { data: stats } = useCatalogStats();
   const request: RecipeListRequest = {
     search: state.search,
-    category: state.category ?? undefined,
     sort: effectiveSort(state),
     page: state.page,
     pageSize: PAGE_SIZE,
@@ -145,7 +135,7 @@ export function RecipeExplorer() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="grid gap-4 sm:grid-cols-[1fr_200px_180px]">
+      <div className="grid gap-4 sm:grid-cols-[1fr_180px]">
         <div className="flex flex-col gap-2">
           <Label htmlFor="recipe-search">{EXPLORER_COPY.searchLabel}</Label>
           <Input
@@ -155,25 +145,6 @@ export function RecipeExplorer() {
             value={searchInput}
             onChange={(event) => changeSearch(event.target.value)}
           />
-        </div>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="recipe-category">{EXPLORER_COPY.dishType}</Label>
-          <Select
-            value={state.category ?? ALL_CATEGORIES}
-            onValueChange={(value) => update({ category: value === ALL_CATEGORIES ? null : value })}
-          >
-            <SelectTrigger id="recipe-category" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value={ALL_CATEGORIES}>{EXPLORER_COPY.allDishTypes}</SelectItem>
-              {stats?.categories.map((bucket) => (
-                <SelectItem key={bucket.label} value={bucket.label}>
-                  {bucket.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
         </div>
         <div className="flex flex-col gap-2">
           <Label htmlFor="recipe-sort">{EXPLORER_COPY.sortLabel}</Label>

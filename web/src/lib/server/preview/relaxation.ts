@@ -78,9 +78,6 @@ function dropCheck(constraints: Constraints, check: ConstraintCheck): Loosening 
     const remaining = constraints.excludedIngredients.filter((item) => item !== term);
     return { constraints: { ...constraints, excludedIngredients: remaining }, change: `Allow ${term}` };
   }
-  if (check.group === "category") {
-    return { constraints: { ...constraints, categories: [] }, change: "Allow any category" };
-  }
   if (check.group === "duration") {
     return { constraints: { ...constraints, maxDurationMinutes: null }, change: "Remove the time limit" };
   }

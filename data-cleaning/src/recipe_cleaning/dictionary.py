@@ -1,6 +1,6 @@
 from collections import defaultdict
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from recipe_cleaning.ingredient_rules import (
     fix_name_text,
@@ -46,14 +46,12 @@ class BlockedMerge:
     canonical_name: str
     rule: str
     reason: str
-    listed_together: int
 
 
 @dataclass
 class Resolution:
     aliases: dict[str, Alias]
     blocked: list[BlockedMerge]
-    unused_approved_rows: list[str] = field(default_factory=list)
 
     def canonical(self, alias_name: str) -> str:
         return self.aliases[alias_name].canonical_name
@@ -134,16 +132,13 @@ class VocabularyResolver:
             if repaired:
                 self.add_redirect(fixed, repaired, I5_STEP)
 
-    def apply_approved_rows(self) -> list[str]:
+    def apply_approved_rows(self) -> None:
         current_names = {self.follow(alias)[0] for alias in self.recipes_by_alias}
-        unused = []
         for row in self.rules.approved_aliases:
             if row.raw_name not in current_names:
-                unused.append(row.raw_name)
                 continue
             step = Step(row.rule, row.match_type, row.confidence, DICTIONARY_SOURCE)
             self.add_redirect(row.raw_name, row.canonical_name, step)
-        return unused
 
     def recipes_by_name(self) -> dict[str, set[int]]:
         grouped: dict[str, set[int]] = defaultdict(set)
@@ -167,7 +162,7 @@ class VocabularyResolver:
         if reason is None and together:
             reason = f"listed together in {together} recipes"
         if reason:
-            self.hold_back(BlockedMerge(member, canonical, step.rule, reason, together))
+            self.hold_back(BlockedMerge(member, canonical, step.rule, reason))
             return
         self.add_redirect(member, canonical, step)
         recipes[canonical] |= recipes.pop(member)
@@ -205,7 +200,7 @@ class VocabularyResolver:
 
     def resolve(self) -> Resolution:
         self.apply_name_fixes()
-        unused = self.apply_approved_rows()
+        self.apply_approved_rows()
         self.merge_variants(punctuation_key, I3_STEP)
         self.merge_variants(spacing_key, I4_STEP)
         self.merge_plurals()
@@ -214,4 +209,4 @@ class VocabularyResolver:
             canonical, steps = self.follow(alias)
             aliases[alias] = alias_from_steps(alias, canonical, steps)
         self.check_false_friends(aliases)
-        return Resolution(aliases, self.blocked, unused)
+        return Resolution(aliases, self.blocked)

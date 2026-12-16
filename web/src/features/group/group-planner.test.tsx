@@ -23,26 +23,26 @@ describe("GroupPlanner", () => {
     expect(screen.queryByText("Garlic Chicken Stir Fry")).not.toBeInTheDocument();
   });
 
-  it("applies a relaxation that allows any category", async () => {
+  it("applies a relaxation that removes the time limit", async () => {
     const calls = stubApi((call) => {
       const catalog = catalogResponse(call);
       if (catalog) {
         return catalog;
       }
       const request = call.body as GroupPlanRequest;
-      const anyCategory = request.constraints?.categories?.length === 0;
-      return jsonResponse(anyCategory ? groupPlanFixture : shortGroupPlanFixture);
+      const hasNoTimeLimit = request.constraints?.maxDurationMinutes === null;
+      return jsonResponse(hasNoTimeLimit ? groupPlanFixture : shortGroupPlanFixture);
     });
     const user = userEvent.setup();
     renderWithProviders(<GroupPlanner />);
 
-    expect(await screen.findByText("Allow any category")).toBeInTheDocument();
+    expect(await screen.findByText("Remove the time limit")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Apply" }));
 
     expect(await screen.findByText("Garlic Chicken Stir Fry")).toBeInTheDocument();
     await waitFor(() => {
       const planCalls = calls.filter((call) => call.path === "/api/plans/group");
-      expect(planCalls.at(-1)?.body).toMatchObject({ constraints: { categories: [] } });
+      expect(planCalls.at(-1)?.body).toMatchObject({ constraints: { maxDurationMinutes: null } });
     });
   });
 });

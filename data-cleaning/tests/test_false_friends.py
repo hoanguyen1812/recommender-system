@@ -29,7 +29,6 @@ def test_an_approved_row_that_joins_false_friends_stops_the_run(rules):
         match_type="synonym",
         confidence=0.9,
         rule="I9",
-        evidence="test",
         approved="yes",
         note="",
     )

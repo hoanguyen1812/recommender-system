@@ -106,8 +106,6 @@ export const FRIDGE_COPY = {
     avoidHint: "Recipes with these are never shown.",
     diet: "Diet",
     dietHint: "Worked out from the ingredients, so it is approximate.",
-    category: "Dish type",
-    anyCategory: "Any dish type",
     missing: "Missing ingredients allowed",
     missingHint: "How many things you are willing to buy.",
     clear: "Clear filters",
@@ -256,5 +254,3 @@ export const FRIDGE_COURSE_TERMS: CourseTerm[] = [
     source: "ws_2026_6, p. 8–14",
   },
 ];
-
-export const CATEGORY_LABEL_FALLBACK = "Recipe";

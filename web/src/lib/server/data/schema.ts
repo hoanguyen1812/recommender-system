@@ -26,7 +26,6 @@ export const datasetRecipes = sqliteTable(
     descriptionRaw: text("description_raw").notNull(),
     directionsRaw: text("directions_raw").notNull(),
     ingredientsListRaw: text("ingredients_list_raw").notNull(),
-    category: text("category").notNull(),
     sourceCategory: text("source_category").notNull(),
     authorUrl: text("author_url"),
     kcal: real("kcal").notNull(),
@@ -44,7 +43,6 @@ export const datasetRecipes = sqliteTable(
     duplicateOf: integer("duplicate_of").references((): AnySQLiteColumn => datasetRecipes.id),
   },
   (table) => [
-    index("dataset_recipes_category_rating").on(table.category, table.avgRating, table.id),
     index("dataset_recipes_rating").on(table.avgRating, table.id),
     index("dataset_recipes_duration").on(table.durationMinutes, table.id),
     uniqueIndex("dataset_recipes_name_sort_rank").on(table.nameSortRank),

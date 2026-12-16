@@ -6,7 +6,6 @@ PROJECT_FOLDER = Path(__file__).resolve().parents[2]
 REPOSITORY_ROOT = PROJECT_FOLDER.parent
 RULES_FOLDER = PROJECT_FOLDER / "rules"
 REFERENCE_FOLDER = PROJECT_FOLDER / "reference"
-CATEGORY_KEYWORDS_FILE = REFERENCE_FOLDER / "category-keywords.json"
 PREVIEW_SAMPLE_IDS_FILE = REFERENCE_FOLDER / "preview-sample-ids.json"
 MIGRATIONS_FOLDER = REPOSITORY_ROOT / "web" / "drizzle" / "dataset"
 DEFAULT_SOURCE_CSV = REPOSITORY_ROOT / "Requirements" / "all_recipe.csv"

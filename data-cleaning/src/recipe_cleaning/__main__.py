@@ -1,6 +1,5 @@
 import argparse
 import sys
-from pathlib import Path
 
 from recipe_cleaning.clean_and_import import (
     ALLOW_REJECTS,
@@ -12,26 +11,12 @@ from recipe_cleaning.clean_and_import import (
 from recipe_cleaning.clean_files import CleanFilesError
 from recipe_cleaning.database import DatasetImportError
 from recipe_cleaning.dictionary import FalseFriendError
-from recipe_cleaning.golden_diff import DiffSources, build_golden_diff, write_golden_diff
 from recipe_cleaning.importer import MissingSampleError
-from recipe_cleaning.paths import (
-    REPOSITORY_ROOT,
-    RULES_FOLDER,
-    database_path,
-    output_paths,
-    source_csv_path,
-)
+from recipe_cleaning.paths import RULES_FOLDER, output_paths, source_csv_path
 from recipe_cleaning.review import apply_answers, write_review_files
 from recipe_cleaning.rules_files import load_rules
-from recipe_cleaning.text_rules import TextCleaner
 
 APPLY = "--apply"
-GOLDEN_FOLDER = REPOSITORY_ROOT / "web" / "src" / "test" / "golden"
-CAPTURE_COMMAND = (
-    '$env:CAPTURE_GOLDEN = "1"; $env:GOLDEN_OUTPUT_FOLDER = "../data/parity/after"; '
-    "npm test --prefix web -- src/test/golden/capture.test.ts; "
-    "Remove-Item Env:CAPTURE_GOLDEN, Env:GOLDEN_OUTPUT_FOLDER"
-)
 
 
 def run_review(apply: bool) -> int:
@@ -57,38 +42,9 @@ def run_review(apply: bool) -> int:
     return 0
 
 
-def run_golden_diff(
-    before: Path | None, after: Path | None, before_database: Path | None, output: Path | None
-) -> int:
-    paths = output_paths()
-    after_folder = after or paths.data_folder / "parity" / "after"
-    if not (after_folder / "responses.json").exists():
-        print(f"{after_folder} has no capture yet. In PowerShell, run:", file=sys.stderr)
-        print(f"  {CAPTURE_COMMAND}", file=sys.stderr)
-        return 1
-    sources = DiffSources(
-        before or GOLDEN_FOLDER, after_folder, database_path(paths), before_database
-    )
-    diff = build_golden_diff(sources, TextCleaner(load_rules()))
-    markdown_path, json_path = write_golden_diff(diff, output or paths.data_folder / "parity-diff")
-    summary = diff.as_json()
-    for section in ("responses", "previewRecipes"):
-        counts = summary[section]
-        print(
-            f"{section}: {counts['changed']} of {counts['compared']} changed, "
-            f"{counts['changes']} values, {counts['unexplained']} unexplained"
-        )
-    print(f"Wrote {markdown_path} and {json_path}")
-    return 0
-
-
 def run_command(arguments: argparse.Namespace) -> int:
     if arguments.command == "review":
         return run_review(arguments.apply)
-    if arguments.command == "golden-diff":
-        return run_golden_diff(
-            arguments.before, arguments.after, arguments.before_database, arguments.output
-        )
     return clean_and_import(arguments.allow_rejects)
 
 
@@ -105,17 +61,6 @@ def main() -> None:
     rebuild.add_argument(
         ALLOW_REJECTS, action="store_true", help="import even if rows were rejected"
     )
-    golden = commands.add_parser("golden-diff", help="explain how the golden answers changed")
-    golden.add_argument(
-        "--before", type=Path, help="folder with responses.json and preview-catalog.json"
-    )
-    golden.add_argument("--after", type=Path, help="folder captured with GOLDEN_OUTPUT_FOLDER")
-    golden.add_argument(
-        "--before-database",
-        type=Path,
-        help="backup of the database the before answers came from; explains rankings that moved",
-    )
-    golden.add_argument("--output", type=Path, help="report path without extension")
     arguments = parser.parse_args()
     try:
         sys.exit(run_command(arguments))

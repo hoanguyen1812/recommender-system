@@ -30,10 +30,9 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     id: "closest-match",
     term: "Closest match",
-    technical:
-      "Content-based recommender (Dice overlap for ingredients; TF-IDF, category and nutrition similarity for recipes)",
+    technical: "Content-based recommender (Dice overlap for ingredients; TF-IDF and nutrition similarity for recipes)",
     definition:
-      "Compares recipes by what is in them. For your ingredients it balances how much of your list a recipe uses with how much of the recipe you already have. For a recipe you like it compares ingredients, description, dish type and nutrition.",
+      "Compares recipes by what is in them. For your ingredients it balances how much of your list a recipe uses with how much of the recipe you already have. For a recipe you like it compares ingredients, description and nutrition.",
     section: "Methods",
   },
   {
@@ -144,14 +143,6 @@ export const GLOSSARY: GlossaryEntry[] = [
     technical: "Pantry staples",
     definition:
       "Salt, pepper, water and similar items most kitchens have. They are left off shopping lists and do not count when matching your ingredients.",
-    section: "Your settings",
-  },
-  {
-    id: "dish-type",
-    term: "Dish type",
-    technical: "Derived category (keyword rules on the recipe name)",
-    definition:
-      "Main, Dessert, Salad and so on. The source data has no usable type, so it is worked out from words in the recipe name, and a few recipes land in the wrong one.",
     section: "Your settings",
   },
 ];

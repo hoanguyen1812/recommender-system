@@ -10,7 +10,6 @@ describe("limits", () => {
     expect(constraints.protein).toEqual({ minimum: 30 });
     expect(constraints.fat).toEqual({ maximum: null });
     expect(constraints.portionGrams).toBe(300);
-    expect(constraints.categories).toEqual(["Main", "Soup & Stew", "Salad"]);
   });
 
   it("reads a relaxation back into limits and keeps what it leaves out", () => {
@@ -27,7 +26,6 @@ describe("limits", () => {
     expect(limits.maxKcal).toBe(800);
     expect(limits.minProtein).toBeNull();
     expect(limits.excludedIngredients).toEqual(["peanut"]);
-    expect(limits.categories).toEqual(NO_LIMITS.categories);
   });
 
   it("round-trips through constraints", () => {

@@ -12,7 +12,6 @@ class AliasRow:
     match_type: str
     confidence: float
     rule: str
-    evidence: str
     approved: str
     note: str
 
@@ -42,7 +41,6 @@ class Rules:
     unclear_names: frozenset[str]
     strip_words: tuple[str, ...]
     strip_exceptions: frozenset[str]
-    keep_words: frozenset[str]
     fresh_herbs: frozenset[str]
     doubled_words: frozenset[str]
     emphasis_words: frozenset[str]
@@ -85,7 +83,6 @@ def load_rules(folder: Path = RULES_FOLDER) -> Rules:
                 match_type=row["match_type"],
                 confidence=float(row["confidence"]),
                 rule=row["rule"],
-                evidence=row["evidence"],
                 approved=row["approved"].strip().lower(),
                 note=row["note"],
             )
@@ -103,7 +100,6 @@ def load_rules(folder: Path = RULES_FOLDER) -> Rules:
         unclear_names=frozenset(read_words(folder / "unclear-names.txt")),
         strip_words=longest_first(read_words(folder / "strip-words.txt")),
         strip_exceptions=frozenset(read_words(folder / "strip-exceptions.txt")),
-        keep_words=frozenset(read_words(folder / "keep-words.txt")),
         fresh_herbs=frozenset(read_words(folder / "fresh-herbs.txt")),
         doubled_words=frozenset(read_words(folder / "doubled-words.txt")),
         emphasis_words=frozenset(read_words(folder / "emphasis-words.txt")),

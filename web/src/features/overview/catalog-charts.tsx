@@ -11,7 +11,7 @@ import { UI_COPY } from "@/content/ui";
 
 const MISSING_BUCKET = UI_COPY.notGiven;
 
-type CountBucket = CatalogStats["categories"][number];
+type CountBucket = CatalogStats["ratings"][number];
 
 export function bucketsToBars(buckets: CountBucket[]): BarDatum[] {
   return buckets.map((bucket) => ({
@@ -42,14 +42,6 @@ export function CatalogCharts() {
     <div className="grid gap-4 lg:grid-cols-2">
       <BarChartCard
         {...common}
-        {...copy.dishTypes}
-        titleInfo="dish-type"
-        data={bucketsToBars(data.categories)}
-        orientation="bars"
-        categoryWidth={140}
-      />
-      <BarChartCard
-        {...common}
         {...copy.ingredients}
         titleInfo="basics"
         data={bucketsToBars(data.topIngredients)}
@@ -76,7 +68,6 @@ export function CatalogCharts() {
         {...copy.calories}
         titleInfo="per-100-g"
         data={bucketsToBars(data.kcalPerHundredGrams)}
-        className="lg:col-span-2"
       />
     </div>
   );

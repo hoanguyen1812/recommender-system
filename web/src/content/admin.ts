@@ -64,7 +64,6 @@ export const ADMIN_COPY = {
       exclude: "Avoid",
       diet: "Diet",
       maxDurationMinutes: "Time limit",
-      categories: "Dish types",
       maxMissing: "Missing at most",
       sort: "Sort",
     },
@@ -91,7 +90,6 @@ export const ADMIN_COPY = {
     columns: {
       id: "Id",
       name: "Recipe",
-      category: "Dish type",
       kcal: "kcal",
       protein: "Protein g",
       carbohydrates: "Carbs g",

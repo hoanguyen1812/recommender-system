@@ -31,9 +31,9 @@ This is the Phase 1 preview: suggestions come from a sample of 728 real recipes,
 ## 1:50 Plan your week (1 min 15 s)
 
 - Open **Plan your week** from the menu. It opens on **Busy weekday, high protein**. The chips above the plan show the limits in plain words: *Ready in 30 min or less*, *Calories: no more than 700 kcal*, *Protein: at least 30 g*.
-- Each meal says why it is there: *Meets all 4 of your limits*, the protein next to *your goal*, and the ingredients it shares with other meals.
+- Each meal says why it is there: *Meets all 3 of your limits*, the protein next to *your goal*, and the ingredients it shares with other meals.
 - **Reuse ingredients**: switch **Off**, then **A little**. The shopping list gets shorter and more items show "×2" or "×3".
-- **Try this change**: set **Cooking time** all the way down (10 min) and turn off **Main** and **Soup & Stew**, keeping only **Salad**. Nothing fits, so the app offers the smallest changes, for example *Allow any dish type*. Click **Apply** on one.
+- **Try this change**: set **Cooking time** all the way down (10 min), open **Nutrition goals and limits** and set **Protein per portion, at least** all the way up (60 g). Too few meals fit, so the app offers the smallest changes, for example *Remove the time limit*. Click **Apply** on one.
 - Click **Busy weekday, high protein** to go back.
 - Click **Save plan**. The name follows the week ("Week of …"); keep **Next week** and save. Meal 1 goes on Monday, meal 2 on Tuesday, and so on.
 

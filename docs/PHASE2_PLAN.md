@@ -31,6 +31,14 @@ The API contract did not change: `web/src/lib/api/openapi.json` and the generate
 
 ### 2. The methods (as built in the archive)
 
+**Category (dish type) belongs to the recommender, not to the data (D73, 2026-12-16).** The source's category column is `Recipes` for every row, so the cleaned files, the `dataset_*` tables and the preview have no category. The proposal still asks for one (R3, R5), so in Phase 2:
+
+- The `ml/` service works out the category from the recipe's own content when it trains, as a model feature next to TF-IDF. The archive does this with keyword rules on the recipe name (`ml/src/recsys/data/categories.py`).
+- It stays in the service's own trained files. Nothing writes it to `data/clean/` or to SQLite.
+- The methods below use it as they describe: the filter, the 0.1 similarity weight and the planner's default dish types. Until then the preview uses 5/9, 2/9 and 2/9 for ingredients, description and nutrition, and its planners can suggest desserts and drinks.
+- Showing it in the app again needs the API contract to bring it back (`category` on recipes, `categories` in the limits).
+- Check that it helps: on its own it scored 0.000 in the ablation (§3), and about 12% of recipes fell into Other.
+
 | Method (id) | Plain name | How it works |
 |---|---|---|
 | `knowledge_based` | Fits your limits | Hard filter on time, per-portion kcal/protein/carbs/fat, exclusions (whole-word match), dish type and servings. Ranked by MAUT: nutrients nearer the goal score higher (tolerance = the target), shorter time scores higher (reference: the limit or 120 min; unknown = 0.5). User weights 0–10, default 1 |

@@ -23,7 +23,6 @@ export const searchFiltersSchema = z.object({
   exclude: z.array(ingredientName).max(30),
   diet: dietSchema.nullable(),
   maxDurationMinutes: z.number().min(5).max(1440).nullable(),
-  categories: z.array(z.string().trim().min(1).max(40)).max(20),
   maxMissing: z.number().int().min(0).max(2).nullable(),
   sort: fridgeSortSchema,
 });
@@ -62,7 +61,6 @@ export const limitsSnapshotSchema = z.object({
   minProtein: z.number().min(0).max(500).nullable(),
   maxCarbohydrates: z.number().min(0).max(1000).nullable(),
   maxFat: z.number().min(0).max(1000).nullable(),
-  categories: z.array(z.string().trim().min(1).max(40)).max(20),
   excludedIngredients: z.array(ingredientName).max(30),
 });
 

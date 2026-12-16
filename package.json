@@ -8,7 +8,6 @@
     "postinstall": "npm ci --prefix web && npm ci --prefix tools/knowledge-map",
     "data:review": "uv run --project data-cleaning python -m recipe_cleaning review",
     "data:rebuild": "uv run --project data-cleaning python -m recipe_cleaning rebuild",
-    "golden:diff": "uv run --project data-cleaning python -m recipe_cleaning golden-diff",
     "dev": "npm run dev --prefix web",
     "build:web": "npm run build --prefix web",
     "test": "npm test --prefix web",

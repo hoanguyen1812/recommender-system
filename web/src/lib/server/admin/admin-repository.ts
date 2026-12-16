@@ -123,7 +123,6 @@ export class AdminRepository {
       .select({
         id: datasetRecipes.id,
         name: datasetRecipes.name,
-        category: datasetRecipes.category,
         kcal: datasetRecipes.kcal,
         protein: datasetRecipes.protein,
         carbohydrates: datasetRecipes.carbohydrates,

@@ -6,7 +6,6 @@ import Link from "next/link";
 import { EmptyState } from "@/components/feedback/empty-state";
 import { ErrorState } from "@/components/feedback/error-state";
 import { RecipeFacts } from "@/components/recipes/recipe-meta";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -76,12 +75,9 @@ function RecipeBody({ recipe }: { recipe: Recipe }) {
   return (
     <article className="flex flex-col gap-6">
       <header className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="secondary">{recipe.category}</Badge>
-          <span className="text-helper text-muted-foreground">
-            {fillTemplate(DETAIL_COPY.ingredientCount, { count: formatInteger(recipe.ingredientCount) })}
-          </span>
-        </div>
+        <p className="text-helper text-muted-foreground">
+          {fillTemplate(DETAIL_COPY.ingredientCount, { count: formatInteger(recipe.ingredientCount) })}
+        </p>
         <h1 className="text-page tracking-tight text-balance">{recipe.name}</h1>
         <RecipeFacts recipe={recipe} />
         {recipe.description ? (

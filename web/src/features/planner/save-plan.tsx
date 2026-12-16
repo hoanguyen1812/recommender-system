@@ -51,7 +51,6 @@ function snapshotOf(settings: PlannerSettings): PlannerSettingsSnapshot {
     ...settings,
     limits: {
       ...settings.limits,
-      categories: [...settings.limits.categories],
       excludedIngredients: [...settings.limits.excludedIngredients],
     },
   };

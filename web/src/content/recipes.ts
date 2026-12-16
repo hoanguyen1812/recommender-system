@@ -1,8 +1,6 @@
 export const EXPLORER_COPY = {
   searchLabel: "Search by name",
   searchPlaceholder: "e.g. lasagna, chicken curry",
-  dishType: "Dish type",
-  allDishTypes: "All dish types",
   sortLabel: "Sort by",
   sorts: {
     relevance: "Best match",
@@ -13,7 +11,7 @@ export const EXPLORER_COPY = {
   kcalPerHundredGrams: "{kcal} kcal / 100 g",
   count: "{count} recipes",
   updating: " · updating…",
-  noResults: { title: "No recipes match", body: "Try fewer words or another dish type." },
+  noResults: { title: "No recipes match", body: "Try fewer or different words." },
   pagesLabel: "Pages",
   previous: "Previous",
   next: "Next",
@@ -41,7 +39,7 @@ export const DETAIL_COPY = {
 
 export const SIMILAR_COPY = {
   title: "More like this",
-  intro: "Recipes with similar ingredients, description, dish type and nutrition. The name is never used.",
+  intro: "Recipes with similar ingredients, description and nutrition. The name is never used.",
   keepLimits: "Only as quick and light as this one",
   keepLimitsHint: "Hide recipes that take longer or have more calories per portion.",
   whyItMatches: "Why it matches",

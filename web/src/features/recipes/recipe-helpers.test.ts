@@ -15,18 +15,17 @@ describe("explorer URL state", () => {
   it("reads defaults for missing or invalid values", () => {
     expect(explorerStateFrom(new URLSearchParams("sort=bogus&page=-2"))).toEqual({
       search: "",
-      category: null,
       sort: "relevance",
       page: 1,
     });
   });
 
   it("writes only non-default values and reads them back", () => {
-    const state = { search: "lasagna", category: "Main", sort: "rating" as const, page: 3 };
+    const state = { search: "lasagna", sort: "rating" as const, page: 3 };
     const query = explorerSearchParams(state);
-    expect(query).toBe("q=lasagna&category=Main&sort=rating&page=3");
+    expect(query).toBe("q=lasagna&sort=rating&page=3");
     expect(explorerStateFrom(new URLSearchParams(query))).toEqual(state);
-    expect(explorerSearchParams({ search: "", category: null, sort: "relevance", page: 1 })).toBe("");
+    expect(explorerSearchParams({ search: "", sort: "relevance", page: 1 })).toBe("");
   });
 });
 
@@ -48,7 +47,7 @@ describe("similarRequestFor", () => {
 });
 
 describe("explorer sorting", () => {
-  const state = { search: "", category: null, sort: "relevance" as const, page: 1 };
+  const state = { search: "", sort: "relevance" as const, page: 1 };
 
   it("sorts by rating and hides Best match when there is no search", () => {
     expect(effectiveSort(state)).toBe("rating");

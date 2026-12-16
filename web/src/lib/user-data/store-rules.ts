@@ -20,7 +20,6 @@ export function searchQueryKey(search: SaveSearchRequest): string {
     exclude: sortedUnique(filters.exclude),
     diet: filters.diet,
     maxDurationMinutes: filters.maxDurationMinutes,
-    categories: sortedUnique(filters.categories),
     maxMissing: filters.maxMissing,
   });
 }

@@ -285,14 +285,10 @@ export interface components {
             medianDurationMinutes: number;
             /** Mediankcalperhundredgrams */
             medianKcalPerHundredGrams: number;
-            /** Categories */
-            categories: number;
         };
         /** CatalogStats */
         CatalogStats: {
             kpis: components["schemas"]["CatalogKpis"];
-            /** Categories */
-            categories: components["schemas"]["CountBucket"][];
             /** Ratings */
             ratings: components["schemas"]["CountBucket"][];
             /** Kcalperhundredgrams */
@@ -368,11 +364,6 @@ export interface components {
             fat: components["schemas"]["RangeSchema"];
             /** Excludedingredients */
             excludedIngredients?: string[];
-            /**
-             * Categories
-             * @description Allowed categories. Empty means any; missing means the endpoint default.
-             */
-            categories?: string[] | null;
             /** Minservings */
             minServings?: number | null;
         };
@@ -572,8 +563,6 @@ export interface components {
             id: number;
             /** Name */
             name: string;
-            /** Category */
-            category: string;
             /** Rating */
             rating: number | null;
             /** Durationminutes */
@@ -619,8 +608,6 @@ export interface components {
             id: number;
             /** Name */
             name: string;
-            /** Category */
-            category: string;
             /** Rating */
             rating: number | null;
             /** Durationminutes */
@@ -837,11 +824,6 @@ export interface components {
             diet?: components["schemas"]["Diet"] | null;
             /** Maxdurationminutes */
             maxDurationMinutes?: number | null;
-            /**
-             * Categories
-             * @default []
-             */
-            categories: string[];
         };
         /** FridgeRequest */
         FridgeRequest: {
@@ -916,8 +898,6 @@ export interface components {
             maxDurationMinutes?: number | null;
             /** Diet */
             diet?: components["schemas"]["Diet"] | null;
-            /** Categories */
-            categories?: string[];
             /** Exclude */
             exclude?: string[];
         };
@@ -1083,7 +1063,6 @@ export interface operations {
         parameters: {
             query?: {
                 search?: string;
-                category?: string | null;
                 sort?: components["schemas"]["RecipeSort"];
                 page?: number;
                 pageSize?: number;
@@ -1158,7 +1137,6 @@ export interface operations {
                 maxKcal?: number | null;
                 minProtein?: number | null;
                 exclude?: string[];
-                categories?: string[] | null;
             };
             header?: never;
             path: {

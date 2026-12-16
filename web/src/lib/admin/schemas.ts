@@ -72,7 +72,6 @@ export const userSavedDataSchema = z.object({
 export const recipeFeaturesSchema = z.object({
   id: z.number().int(),
   name: z.string(),
-  category: z.string(),
   kcal: z.number(),
   protein: z.number(),
   carbohydrates: z.number(),

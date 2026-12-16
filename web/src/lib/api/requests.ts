@@ -63,7 +63,6 @@ export interface SimilarRequest {
 
 export interface RecipeListRequest {
   search?: string;
-  category?: string;
   sort?: Schemas["RecipeSort"];
   page?: number;
   pageSize?: number;

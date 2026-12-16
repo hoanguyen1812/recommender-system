@@ -15,7 +15,6 @@ import {
 export interface StoredRecipe {
   id: number;
   name: string;
-  category: string;
   rating: number | null;
   durationMinutes: number | null;
   servings: number;
@@ -33,7 +32,6 @@ type RecipeSort = z.infer<typeof recipeSortSchema>;
 export interface RecipePageQuery {
   words: readonly string[];
   phrase: string;
-  category: string | undefined;
   sort: RecipeSort;
   offset: number;
   limit: number;
@@ -62,7 +60,6 @@ function storedRecipe(row: RecipeRow, ingredients: readonly string[], directions
   return {
     id: row.id,
     name: row.name,
-    category: row.category,
     rating: row.avgRating,
     durationMinutes: row.durationMinutes,
     servings: row.servings,
@@ -107,9 +104,6 @@ function pageOrder(sort: RecipeSort, phrase: string): SQL[] {
 
 function pageFilter(query: RecipePageQuery): SQL | undefined {
   const conditions = query.words.map((word) => sql`instr(${datasetRecipes.nameLower}, ${word}) > 0`);
-  if (query.category) {
-    conditions.push(eq(datasetRecipes.category, query.category));
-  }
   return and(...conditions);
 }
 

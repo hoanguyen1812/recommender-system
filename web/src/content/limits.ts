@@ -56,9 +56,6 @@ export function appliedLimitLabels(values: ConstraintValues): string[] {
     labels.push(...nutrientLabels(key, values[key]));
   }
   labels.push(...exclusionLabels(values.excludedIngredients ?? []));
-  if (values.categories && values.categories.length > 0) {
-    labels.push(`Dish type: ${values.categories.join(", ")}`);
-  }
   if (values.minServings != null) {
     labels.push(`Serves at least ${formatInteger(values.minServings)}`);
   }
@@ -104,15 +101,6 @@ function exclusionChanges(before: ConstraintValues, after: ConstraintValues): st
     .map((ingredient) => `Allow ${ingredient}`);
 }
 
-function categoryChange(before: ConstraintValues, after: ConstraintValues): string[] {
-  const hadCategories = (before.categories ?? []).length > 0;
-  const hasCategories = (after.categories ?? []).length > 0;
-  if (hadCategories && !hasCategories) {
-    return ["Allow any dish type"];
-  }
-  return [];
-}
-
 function servingsChange(before: ConstraintValues, after: ConstraintValues): string[] {
   const was = before.minServings;
   const now = after.minServings;
@@ -130,29 +118,17 @@ export function relaxationChanges(before: ConstraintValues, after: ConstraintVal
     ...durationChange(before, after),
     ...NUTRIENT_KEYS.flatMap((key) => nutrientChanges(key, before[key], after[key])),
     ...exclusionChanges(before, after),
-    ...categoryChange(before, after),
     ...servingsChange(before, after),
   ];
 }
-
-const SINGLE_LIMIT_REASON = "Meets your limit";
 
 const REASON_REWRITES: [RegExp, string][] = [
   [/\(target ([^)]+)\)/, "(your goal: $1)"],
   [/^Free of everyone's exclusions \((\d+)\)$/, "Avoids all $1 ingredients people can't eat"],
   [/^Fits every member: lowest match (\d+%)$/, "Even the least keen person: $1 match"],
   [/apart from staples$/, "apart from basics"],
-  [/^Also in (.+)$/, "Same dish type ($1)"],
 ];
 
-function onlyDishTypeApplies(values: ConstraintValues): boolean {
-  const labels = appliedLimitLabels(values);
-  return labels.length === 1 && (values.categories ?? []).length > 0;
-}
-
-export function friendlyReason(reason: string, values: ConstraintValues, dishType: string): string {
-  if (reason === SINGLE_LIMIT_REASON && onlyDishTypeApplies(values)) {
-    return `One of your dish types (${dishType})`;
-  }
+export function friendlyReason(reason: string): string {
   return REASON_REWRITES.reduce((text, [pattern, replacement]) => text.replace(pattern, replacement), reason);
 }

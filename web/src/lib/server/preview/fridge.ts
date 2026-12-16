@@ -37,7 +37,6 @@ export interface FridgeSettings {
   exclude: string[];
   diet: Diet | null;
   maxDurationMinutes: number | null;
-  categories: string[];
   maxMissing: number | null;
 }
 
@@ -80,10 +79,6 @@ function fitsTime(recipe: RecipeDetail, maxDurationMinutes: number | null): bool
   return recipe.durationMinutes !== null && recipe.durationMinutes <= maxDurationMinutes;
 }
 
-function fitsCategory(recipe: RecipeDetail, categories: readonly string[]): boolean {
-  return categories.length === 0 || categories.includes(recipe.category);
-}
-
 function avoidsExclusions(recipe: RecipeDetail, exclude: readonly string[]): boolean {
   return exclude.every((term) => !recipeMentions(recipe, term));
 }
@@ -91,7 +86,6 @@ function avoidsExclusions(recipe: RecipeDetail, exclude: readonly string[]): boo
 function passesHardFilters(recipe: RecipeDetail, settings: FridgeSettings): boolean {
   return (
     fitsTime(recipe, settings.maxDurationMinutes) &&
-    fitsCategory(recipe, settings.categories) &&
     fitsDiet(recipe, settings.diet) &&
     avoidsExclusions(recipe, settings.exclude)
   );
@@ -266,7 +260,6 @@ function applyPatch(settings: FridgeSettings, patch: FridgePatch): FridgeSetting
     maxMissing: patch.maxMissing === undefined ? settings.maxMissing : patch.maxMissing,
     maxDurationMinutes: patch.maxDurationMinutes === undefined ? settings.maxDurationMinutes : patch.maxDurationMinutes,
     diet: patch.diet === undefined ? settings.diet : patch.diet,
-    categories: patch.categories ?? settings.categories,
     exclude: patch.exclude ?? settings.exclude,
   };
 }
@@ -294,9 +287,6 @@ function candidateSuggestions(settings: FridgeSettings): Omit<FridgeSuggestion, 
   }
   if (settings.diet !== null) {
     candidates.push({ kind: "remove_filter", label: `Remove the ${settings.diet} filter`, patch: { diet: null } });
-  }
-  if (settings.categories.length > 0) {
-    candidates.push({ kind: "remove_filter", label: "Show every dish type", patch: { categories: [] } });
   }
   for (const term of settings.exclude) {
     candidates.push({
@@ -330,7 +320,6 @@ function appliedFor(settings: FridgeSettings) {
   const constraints = resolveConstraints({
     maxDurationMinutes: settings.maxDurationMinutes,
     excludedIngredients: settings.exclude,
-    categories: settings.categories,
   });
   const applied = appliedConstraints(constraints);
   const labels = [...applied.labels];
@@ -376,7 +365,6 @@ export function fridgeSettingsFrom(request: FridgeRequest): {
       exclude: uniqueCleanTerms(request.exclude),
       diet: request.filters.diet ?? null,
       maxDurationMinutes: request.filters.maxDurationMinutes ?? null,
-      categories: [...request.filters.categories],
       maxMissing: request.maxMissing,
     },
   };

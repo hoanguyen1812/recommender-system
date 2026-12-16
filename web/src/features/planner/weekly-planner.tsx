@@ -191,11 +191,7 @@ function PlannedMeals({ plan }: { plan: WeeklyPlanResponse }) {
       {plan.meals.map((meal, index) => (
         <li key={meal.recipe.id} className="flex flex-col gap-1.5">
           <p className="text-helper font-medium text-muted-foreground">{DAY_NAMES[index]}</p>
-          <RecommendationCard
-            recipe={meal.recipe}
-            rank={index + 1}
-            reasons={meal.reasons.map((reason) => friendlyReason(reason, plan.applied.values, meal.recipe.category))}
-          />
+          <RecommendationCard recipe={meal.recipe} rank={index + 1} reasons={meal.reasons.map(friendlyReason)} />
         </li>
       ))}
     </ol>

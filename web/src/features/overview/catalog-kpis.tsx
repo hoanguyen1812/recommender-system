@@ -33,14 +33,13 @@ export function kpisFrom(stats: CatalogStats): Kpi[] {
       hint: fillTemplate(labels.time.hint, { share: formatShare(kpis.durationKnownShare) }),
     },
     { ...labels.calories, value: `${formatInteger(kpis.medianKcalPerHundredGrams)} kcal` },
-    { ...labels.dishTypes, value: formatInteger(kpis.categories) },
   ];
 }
 
-const KPI_COUNT = 6;
+const KPI_COUNT = 5;
 
 function KpiGrid({ children }: { children: ReactNode }) {
-  return <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-6">{children}</div>;
+  return <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-5">{children}</div>;
 }
 
 function KpiSkeletons() {

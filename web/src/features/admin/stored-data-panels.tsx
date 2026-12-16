@@ -35,7 +35,6 @@ function fridgeFields(settings: FridgeSettings): [string, string][] {
     [fields.exclude, listOrNone(settings.exclude)],
     [fields.diet, valueOrNone(settings.diet)],
     [fields.maxDurationMinutes, durationLimit],
-    [fields.categories, listOrNone(settings.categories)],
     [fields.maxMissing, valueOrNone(settings.maxMissing)],
     [fields.sort, settings.sort],
   ];

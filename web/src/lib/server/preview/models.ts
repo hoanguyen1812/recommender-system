@@ -19,7 +19,7 @@ export const DEFAULT_RATING_WEIGHT = 0.1;
 const COVERAGE_TIE_BREAK = 1e-3;
 const MAX_NUTRITION_DISTANCE = 2;
 const SIMILAR_NUTRITION_THRESHOLD = 0.9;
-const SIMILARITY_WEIGHTS = { ingredients: 0.5, description: 0.2, category: 0.1, nutrition: 0.2 };
+const SIMILARITY_WEIGHTS = { ingredients: 5 / 9, description: 2 / 9, nutrition: 2 / 9 };
 const DURATION_REFERENCE_MINUTES = 120;
 const UNKNOWN_DURATION_UTILITY = 0.5;
 const MAX_KNOWLEDGE_REASONS = 3;
@@ -193,7 +193,6 @@ function similarityParts(seed: RecipeDetail, recipe: RecipeDetail): Breakdown {
   return {
     ingredients: cosine(ingredientVector(seed), ingredientVector(recipe)),
     description: cosine(descriptionVector(seed), descriptionVector(recipe)),
-    category: seed.category === recipe.category ? 1 : 0,
     nutrition: 1 - distance / MAX_NUTRITION_DISTANCE,
   };
 }
@@ -204,9 +203,6 @@ function similarityReasons(seed: RecipeDetail, recipe: RecipeDetail, breakdown: 
   const reasons: string[] = [];
   if (shared.length > 0) {
     reasons.push(`Shares ${countOf(shared.length, "ingredient")} with ${seed.name}: ${listed(shared)}`);
-  }
-  if (breakdown.category === 1) {
-    reasons.push(`Also in ${recipe.category}`);
   }
   if ((breakdown.nutrition ?? 0) >= SIMILAR_NUTRITION_THRESHOLD) {
     reasons.push("Similar nutrition per 100 g");
@@ -221,7 +217,6 @@ export function similarityModel(seed: RecipeDetail): Model {
       const total =
         SIMILARITY_WEIGHTS.ingredients * parts.ingredients +
         SIMILARITY_WEIGHTS.description * parts.description +
-        SIMILARITY_WEIGHTS.category * parts.category +
         SIMILARITY_WEIGHTS.nutrition * parts.nutrition;
       return { total, parts };
     },

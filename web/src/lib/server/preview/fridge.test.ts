@@ -134,16 +134,15 @@ describe("fridge recommendations", () => {
     }
   });
 
-  it("applies the time, category and diet filters", () => {
+  it("applies the time and diet filters", () => {
     const items = allItems({
       ingredients: ["tomato", "onion", "garlic", "pasta"],
-      filters: { maxDurationMinutes: 30, categories: ["Main", "Side"], diet: "vegetarian" },
+      filters: { maxDurationMinutes: 30, diet: "vegetarian" },
     });
     expect(items.length).toBeGreaterThan(0);
     for (const item of items) {
       expect(item.recipe.durationMinutes).not.toBeNull();
       expect(item.recipe.durationMinutes ?? Number.POSITIVE_INFINITY).toBeLessThanOrEqual(30);
-      expect(["Main", "Side"]).toContain(item.recipe.category);
       expect(fitsDiet(recipe(item.recipe.id), "vegetarian")).toBe(true);
     }
   });

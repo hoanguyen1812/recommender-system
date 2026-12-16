@@ -21,10 +21,6 @@ class DuplicateMarks:
     renamed_groups: int = 0
     near_groups: int = 0
 
-    @property
-    def recipes_in_groups(self) -> int:
-        return len(self.group_of)
-
 
 def groups_by(shapes: list[RecipeShape], key) -> list[list[RecipeShape]]:
     grouped: dict[object, list[RecipeShape]] = defaultdict(list)

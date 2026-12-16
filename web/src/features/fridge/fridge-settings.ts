@@ -15,7 +15,6 @@ export const fridgeSettingsSchema = z.object({
   exclude: z.array(z.string()).max(30),
   diet: dietSchema.nullable(),
   maxDurationMinutes: z.number().nullable(),
-  categories: z.array(z.string()),
   maxMissing: z.number().int().min(0).max(2).nullable(),
   sort: fridgeSortSchema,
 });
@@ -29,7 +28,6 @@ export const DEFAULT_FRIDGE_SETTINGS: FridgeSettings = {
   exclude: [],
   diet: null,
   maxDurationMinutes: null,
-  categories: [],
   maxMissing: null,
   sort: "best",
 };
@@ -45,7 +43,6 @@ export function fridgeRequestFrom(settings: FridgeSettings): FridgeRequest | nul
     filters: {
       diet: settings.diet,
       maxDurationMinutes: settings.maxDurationMinutes,
-      categories: settings.categories,
     },
     maxMissing: settings.maxMissing,
     sort: settings.sort,
@@ -58,7 +55,6 @@ export function activeFilterCount(settings: FridgeSettings): number {
     settings.exclude.length > 0,
     settings.diet !== null,
     settings.maxDurationMinutes !== null,
-    settings.categories.length > 0,
     settings.maxMissing !== null,
   ];
   return active.filter(Boolean).length;
@@ -70,7 +66,6 @@ export function withoutFilters(settings: FridgeSettings): FridgeSettings {
     exclude: [],
     diet: null,
     maxDurationMinutes: null,
-    categories: [],
     maxMissing: null,
   };
 }
@@ -85,7 +80,6 @@ export function withPatch(settings: FridgeSettings, patch: FridgePatch): FridgeS
     maxMissing: patch.maxMissing === undefined ? settings.maxMissing : patch.maxMissing,
     maxDurationMinutes: patch.maxDurationMinutes === undefined ? settings.maxDurationMinutes : patch.maxDurationMinutes,
     diet: patch.diet === undefined ? settings.diet : patch.diet,
-    categories: patch.categories ?? settings.categories,
     exclude: patch.exclude ?? settings.exclude,
   };
 }
@@ -117,7 +111,6 @@ export function withSavedSearch(settings: FridgeSettings, search: SaveSearchRequ
     exclude: [...search.filters.exclude],
     diet: search.filters.diet,
     maxDurationMinutes: search.filters.maxDurationMinutes,
-    categories: [...search.filters.categories],
     maxMissing: search.filters.maxMissing,
     sort: search.filters.sort,
   };

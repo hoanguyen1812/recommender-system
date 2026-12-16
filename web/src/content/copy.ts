@@ -102,11 +102,9 @@ export const OVERVIEW_COPY = {
     rating: { label: "Average rating", hint: "{share} of recipes have a rating" },
     time: { label: "Typical cooking time", hint: "{share} of recipes list a time" },
     calories: { label: "Typical calories", hint: "Per 100 g of food" },
-    dishTypes: { label: "Dish types", hint: "Main, Dessert, Salad and more" },
   },
   charts: {
     countLabel: "Recipes",
-    dishTypes: { title: "Recipes by dish type", description: "Most recipes are mains, desserts or baked goods." },
     ingredients: { title: "Most used ingredients", description: "Basics like salt and water are left out." },
     rating: { title: "Ratings", description: "{unrated} recipes have no rating (grey). Most ratings are high." },
     time: {

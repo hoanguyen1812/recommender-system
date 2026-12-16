@@ -13,7 +13,6 @@ import type {
 export const recipeSummaryFixture: RecipeSummary = {
   id: 42,
   name: "Garlic Chicken Stir Fry",
-  category: "Main",
   rating: 4.6,
   durationMinutes: 30,
   servings: 4,
@@ -48,9 +47,7 @@ export const catalogStatsFixture: CatalogStats = {
     durationKnownShare: 0.69,
     medianDurationMinutes: 45,
     medianKcalPerHundredGrams: 174,
-    categories: 8,
   },
-  categories: [{ label: "Main", count: 20000 }],
   ratings: [{ label: "4-5", count: 30000 }],
   kcalPerHundredGrams: [{ label: "100-200", count: 25000 }],
   durations: [{ label: "30-60", count: 15000 }],
@@ -144,5 +141,5 @@ export const shortGroupPlanFixture: GroupPlanResponse = {
   dishes: [],
   shoppingList: [],
   feasibleCount: 0,
-  relaxations: [{ changes: ["Allow any category"], resultCount: 9, constraints: { ...noLimits, categories: [] } }],
+  relaxations: [{ changes: ["Remove the time limit"], resultCount: 9, constraints: noLimits }],
 };

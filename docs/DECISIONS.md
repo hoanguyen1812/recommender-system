@@ -328,3 +328,19 @@ Each entry records the decision, the alternatives considered and why this one wa
 - **Why:** the course asks for a database that stores user–item interactions and for content-based user profiles; explicit stars are the signal the decks use for both (ws_2026_1 pp. 14–20, ws_2026_3 pp. 29–31). Collecting them now, with the same store contract and tests as the other saved data, gives Phase 2 real input without touching today's results.
 - **Details approved with the plan (2026-12-14):** a click saves at once, arrow keys save after a 600 ms pause (one log row instead of one per key press); the SQLite store refuses recipe ids that are not in `dataset_recipes` (422); the drawer header writes **Average** before the dataset rating, and no other page changes. The number is D70 because D69 was already taken.
 - **Outcome:** built as planned (`docs/USER_DATA_PLAN.md` §10). The 559 golden responses are unchanged; the Phase 2 design is in `docs/PHASE2_PLAN.md` §7.
+
+## D73 Dish type is removed (2026-12-16)
+- **Decision:** the app no longer has a dish type (Main, Dessert, Salad and so on). The filters, badges, fridge card icons, chart, glossary entry, API fields, the planners' default dish types and the `category` column of `dataset_recipes` are gone. The source's own column stays as `source_category`.
+- **Why:** it was not in the data set. `recipe_category_name` is `Recipes` for all 58,424 rows, so the import guessed a dish type from words in the recipe name; 7,253 recipes ended up as Other and some in the wrong type. In the Phase 2 ablation, dish type on its own scored 0.000 NDCG@10.
+- **The proposal still asks for a category:** it names category for "More recipes like this" (R3) and as a filter of the knowledge-based recommender (R5). The recommender in Phase 2 will work it out itself, inside the `ml/` service (`docs/PHASE2_PLAN.md` §2). It is never saved to the cleaned files or to the `dataset_*` tables, so the data holds only what the source gives. This replaces D5, D9 and D14 for the data and the preview.
+- **Similarity:** the 0.1 weight of dish type is shared out in proportion, so ingredients, description and nutrition now weigh 5/9, 2/9 and 2/9 (before 0.5, 0.2 and 0.2).
+- **Cost:** the weekly and group planners used to allow only Main, Soup & Stew and Salad. Now they can pick breakfasts, desserts and drinks: **Light and quick** includes a milkshake. Until Phase 2, the limits are the only way to steer them.
+- **Saved data:** older saved searches and plans still open; their dish types are ignored. Running an old search again can list it a second time, because the key that finds repeats no longer contains dish types.
+- **Migration:** `0002_remove_dish_type.sql` drops the column on the next `npm run data:rebuild`. The app also runs on a database that still has it.
+- **Outcome:** the golden snapshots were recorded again: 339 cases instead of 559, because the 220 searches by dish type are gone. Only answers that used dish type changed.
+
+## D74 The data-cleaning scripts are smaller (2026-12-16)
+- **Decision:** the golden diff is removed (`golden_diff.py`, `dataset_changes.py`, their tests and `npm run golden:diff`), along with unused code and the unused word list `rules/keep-words.txt`. Nothing new is added.
+- **Why:** the golden diff was about 860 lines to explain one large data change (D60 to D68), which is done and approved. The parity test in `web/src/test/golden/` still fails on any changed answer, and git shows the difference.
+- **Kept:** the eight steps, every cleaning rule, the import's safety checks and the review loop with its answers.
+- **Outcome:** `recipes.clean.jsonl` and `ingredients.clean.json` are byte for byte the same as before. Only the rules fingerprint in `manifest.json` changed, because a rule file is gone.

@@ -46,10 +46,8 @@ const WEEKEND_LONGEST_MINUTES = 360;
 const AGGREGATIONS = GROUP_COPY.balance.options;
 const SERVINGS_REASON_PATTERN = /^Serves \d+: make it x\d+/;
 
-function dishReasons(dish: GroupPlanResponse["dishes"][number], plan: GroupPlanResponse): string[] {
-  return dish.reasons
-    .filter((reason) => !SERVINGS_REASON_PATTERN.test(reason))
-    .map((reason) => friendlyReason(reason, plan.applied.values, dish.recipe.category));
+function dishReasons(dish: GroupPlanResponse["dishes"][number]): string[] {
+  return dish.reasons.filter((reason) => !SERVINGS_REASON_PATTERN.test(reason)).map(friendlyReason);
 }
 
 function isAggregation(value: string): value is GroupAggregation {
@@ -180,7 +178,7 @@ function GroupResults({
             <RecommendationCard
               recipe={dish.recipe}
               rank={index + 1}
-              reasons={dishReasons(dish, plan)}
+              reasons={dishReasons(dish)}
               aside={
                 dish.servingsScale > 1 ? (
                   <Badge variant="outline">
@@ -211,7 +209,6 @@ export function GroupPlanner() {
     setSettings({
       ...settings,
       maxDurationMinutes: values.maxDurationMinutes ?? null,
-      categories: values.categories ?? settings.categories,
     });
   }
 

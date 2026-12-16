@@ -73,7 +73,7 @@ describe("response schemas", () => {
       feasibleCount: 0,
       averagePerPortion: null,
       applied: {
-        values: { kcal: {}, protein: {}, carbohydrates: {}, fat: {}, categories: null },
+        values: { kcal: {}, protein: {}, carbohydrates: {}, fat: {} },
         labels: [],
       },
       relaxations: [],

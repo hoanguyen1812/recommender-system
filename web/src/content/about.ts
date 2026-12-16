@@ -40,8 +40,8 @@ export const ABOUT_COPY = {
       ratings:
         "Only 80% of recipes have a rating. Unrated recipes are shown as unrated; Closest match + ratings treats them as average.",
       times: "Only 69% of recipes give a cooking time. When you set a time limit, recipes without a time are left out.",
-      dishTypes:
-        "The source's category column has one value for every recipe, so dish types are worked out from recipe names with keyword rules. Some recipes get the wrong dish type.",
+      categories:
+        "The source's category column has one value for every recipe, so the app cannot tell a main dish from a dessert. Meal plans and menus can contain both.",
       nutrition:
         "Nutrition is stored per 100 g. Per-portion values use the portion size you choose (300 g by default), not the recipe's own servings.",
     },
@@ -82,7 +82,7 @@ export const ARCHITECTURE_LAYERS = [
     title: "Database",
     where: "A SQLite database on the server",
     points: [
-      "Real recipes with derived dish types; the pages use a sample of them until the next phase",
+      "Real recipes; the pages use a sample of them until the next phase",
       "Saved searches, weekly plans, fridge settings and an activity log for each role",
     ],
   },

@@ -171,22 +171,6 @@
             }
           },
           {
-            "name": "category",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Category"
-            }
-          },
-          {
             "name": "sort",
             "in": "query",
             "required": false,
@@ -439,25 +423,6 @@
               },
               "maxItems": 30,
               "title": "Exclude"
-            }
-          },
-          {
-            "name": "categories",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Categories"
             }
           }
         ],
@@ -823,10 +788,6 @@
           "medianKcalPerHundredGrams": {
             "type": "number",
             "title": "Mediankcalperhundredgrams"
-          },
-          "categories": {
-            "type": "integer",
-            "title": "Categories"
           }
         },
         "type": "object",
@@ -837,8 +798,7 @@
           "meanRating",
           "durationKnownShare",
           "medianDurationMinutes",
-          "medianKcalPerHundredGrams",
-          "categories"
+          "medianKcalPerHundredGrams"
         ],
         "title": "CatalogKpis"
       },
@@ -846,13 +806,6 @@
         "properties": {
           "kpis": {
             "$ref": "#/components/schemas/CatalogKpis"
-          },
-          "categories": {
-            "items": {
-              "$ref": "#/components/schemas/CountBucket"
-            },
-            "type": "array",
-            "title": "Categories"
           },
           "ratings": {
             "items": {
@@ -884,7 +837,7 @@
           }
         },
         "type": "object",
-        "required": ["kpis", "categories", "ratings", "kcalPerHundredGrams", "durations", "topIngredients"],
+        "required": ["kpis", "ratings", "kcalPerHundredGrams", "durations", "topIngredients"],
         "title": "CatalogStats"
       },
       "ConstraintSearchRequest": {
@@ -1016,21 +969,6 @@
             "type": "array",
             "maxItems": 30,
             "title": "Excludedingredients"
-          },
-          "categories": {
-            "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Categories",
-            "description": "Allowed categories. Empty means any; missing means the endpoint default."
           },
           "minServings": {
             "anyOf": [
@@ -1526,10 +1464,6 @@
             "type": "string",
             "title": "Name"
           },
-          "category": {
-            "type": "string",
-            "title": "Category"
-          },
           "rating": {
             "anyOf": [
               {
@@ -1601,7 +1535,6 @@
         "required": [
           "id",
           "name",
-          "category",
           "rating",
           "durationMinutes",
           "servings",
@@ -1658,10 +1591,6 @@
             "type": "string",
             "title": "Name"
           },
-          "category": {
-            "type": "string",
-            "title": "Category"
-          },
           "rating": {
             "anyOf": [
               {
@@ -1704,7 +1633,6 @@
         "required": [
           "id",
           "name",
-          "category",
           "rating",
           "durationMinutes",
           "servings",
@@ -2192,15 +2120,6 @@
               }
             ],
             "title": "Maxdurationminutes"
-          },
-          "categories": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "maxItems": 20,
-            "title": "Categories",
-            "default": []
           }
         },
         "type": "object",
@@ -2424,13 +2343,6 @@
               }
             ],
             "title": "Diet"
-          },
-          "categories": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Categories"
           },
           "exclude": {
             "items": {

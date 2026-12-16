@@ -1,5 +1,4 @@
 import json
-from collections import Counter
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -7,13 +6,12 @@ from pathlib import Path
 from recipe_cleaning.clean_files import CleanFiles, CleanFilesLocation, read_clean_files
 from recipe_cleaning.database import (
     DatasetWrite,
-    ImportRecipe,
     ImportRun,
     WriteSummary,
     rebuild_dataset_tables,
-    to_import_recipe,
 )
 from recipe_cleaning.database_safety import backup_database
+from recipe_cleaning.models import CleanRecipe
 from recipe_cleaning.paths import (
     PREVIEW_SAMPLE_IDS_FILE,
     RULES_FOLDER,
@@ -40,7 +38,6 @@ class ImportInput:
     started_at: datetime
     backup: Path | None
     clean_files: CleanFiles
-    recipes: list[ImportRecipe]
     sample_ids: list[int]
 
 
@@ -56,30 +53,28 @@ def read_sample_ids(sample_file: Path = PREVIEW_SAMPLE_IDS_FILE) -> list[int]:
     return json.loads(sample_file.read_text(encoding="utf-8"))
 
 
-def data_profile(recipes: list[ImportRecipe]) -> dict[str, object]:
-    cleaned = [item.recipe for item in recipes]
+def data_profile(recipes: list[CleanRecipe]) -> dict[str, object]:
     return {
         "recipesWithMergedIngredientEntries": sum(
-            1 for recipe in cleaned if recipe.merged_ingredient_entries > 0
+            1 for recipe in recipes if recipe.merged_ingredient_entries > 0
         ),
-        "mergedIngredientEntries": sum(recipe.merged_ingredient_entries for recipe in cleaned),
+        "mergedIngredientEntries": sum(recipe.merged_ingredient_entries for recipe in recipes),
         "durationOverLimitTreatedAsUnknown": sum(
             1
-            for recipe in cleaned
+            for recipe in recipes
             if recipe.duration_minutes_raw is not None
             and recipe.duration_minutes_raw > MAX_PLAUSIBLE_DURATION_MINUTES
         ),
-        "missingDuration": sum(1 for recipe in cleaned if recipe.duration_minutes_raw is None),
-        "missingRating": sum(1 for recipe in cleaned if recipe.avg_rating is None),
-        "missingAuthor": sum(1 for recipe in cleaned if recipe.author_url is None),
-        "recipesWithoutDirections": sum(1 for recipe in cleaned if not recipe.directions),
-        "recipesWithQualityFlags": sum(1 for recipe in cleaned if recipe.quality_flags),
-        "categories": dict(Counter(item.category for item in recipes)),
+        "missingDuration": sum(1 for recipe in recipes if recipe.duration_minutes_raw is None),
+        "missingRating": sum(1 for recipe in recipes if recipe.avg_rating is None),
+        "missingAuthor": sum(1 for recipe in recipes if recipe.author_url is None),
+        "recipesWithoutDirections": sum(1 for recipe in recipes if not recipe.directions),
+        "recipesWithQualityFlags": sum(1 for recipe in recipes if recipe.quality_flags),
     }
 
 
-def preview_sample_check(recipes: list[ImportRecipe], sample_ids: list[int]) -> dict[str, object]:
-    imported_ids = {item.recipe.id for item in recipes}
+def preview_sample_check(recipes: list[CleanRecipe], sample_ids: list[int]) -> dict[str, object]:
+    imported_ids = {recipe.id for recipe in recipes}
     missing = [recipe_id for recipe_id in sample_ids if recipe_id not in imported_ids]
     return {
         "expected": len(sample_ids),
@@ -99,6 +94,7 @@ def build_report(
     facts: ImportInput, summary: WriteSummary | None, finished_at: datetime
 ) -> dict[str, object]:
     manifest = facts.clean_files.manifest
+    recipes = facts.clean_files.recipes
     settings = facts.settings
     return {
         "startedAt": iso_time(facts.started_at),
@@ -113,7 +109,7 @@ def build_report(
                 "bytes": settings.source_csv.stat().st_size,
                 "sha256": manifest.source.sha256,
                 "rowsRead": manifest.rows_read,
-                "rowsImported": len(facts.recipes),
+                "rowsImported": len(recipes),
                 "rowsRejected": manifest.rows_rejected,
                 "rejections": "see data/cleaning-report.json",
             }
@@ -124,11 +120,11 @@ def build_report(
             "ingredientsSha256": manifest.ingredients_sha256,
             "dictionarySha256": manifest.rules_sha256,
             "reviewPending": manifest.review_pending,
-            "recipesImported": len(facts.recipes),
+            "recipesImported": len(recipes),
             "ingredientNames": len(facts.clean_files.aliases),
         },
-        "profile": data_profile(facts.recipes),
-        "previewSample": preview_sample_check(facts.recipes, facts.sample_ids),
+        "profile": data_profile(recipes),
+        "previewSample": preview_sample_check(recipes, facts.sample_ids),
         "tableCounts": summary.table_counts if summary else None,
         "protectedTables": fingerprints_as_json(summary) if summary else None,
         "recipeReferences": "every recipe ID used by app_* tables exists" if summary else None,
@@ -165,7 +161,7 @@ def import_run_record(facts: ImportInput, report: dict) -> ImportRun:
         source_path=str(facts.settings.source_csv),
         source_sha256=manifest.source.sha256,
         rows_read=manifest.rows_read,
-        rows_imported=len(facts.recipes),
+        rows_imported=len(facts.clean_files.recipes),
         rows_rejected=manifest.rows_rejected,
         merged_ingredient_entries=report["profile"]["mergedIngredientEntries"],
         cleaning_version=manifest.cleaning_version,
@@ -189,10 +185,7 @@ def run_import(
         print("No database yet; nothing to back up")
     location = CleanFilesLocation(settings.paths.clean_folder, settings.source_csv, rules_folder)
     clean_files = read_clean_files(location)
-    recipes = [to_import_recipe(recipe) for recipe in clean_files.recipes]
-    facts = ImportInput(
-        settings, started_at, backup, clean_files, recipes, read_sample_ids(sample_file)
-    )
+    facts = ImportInput(settings, started_at, backup, clean_files, read_sample_ids(sample_file))
     unwritten = build_report(facts, None, datetime.now(UTC))
     missing = unwritten["previewSample"]["missing"]
     if missing:
@@ -208,7 +201,7 @@ def run_import(
         written.update(build_report(facts, summary, datetime.now(UTC)))
         return import_run_record(facts, written)
 
-    write = DatasetWrite(recipes, clean_files.aliases, facts.sample_ids, record_run)
+    write = DatasetWrite(clean_files.recipes, clean_files.aliases, facts.sample_ids, record_run)
     rebuild_dataset_tables(settings.database, write)
     print_summary(written)
     write_report(settings.paths.import_report_file, written)

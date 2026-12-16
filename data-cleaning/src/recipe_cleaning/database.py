@@ -5,7 +5,6 @@ from pathlib import Path
 
 from pyuca import Collator
 
-from recipe_cleaning.categories import derive_category
 from recipe_cleaning.database_safety import (
     TableFingerprint,
     changed_tables,
@@ -24,13 +23,6 @@ MAX_EXAMPLES = 5
 
 class DatasetImportError(Exception):
     pass
-
-
-@dataclass(frozen=True)
-class ImportRecipe:
-    recipe: CleanRecipe
-    name_lower: str
-    category: str
 
 
 @dataclass(frozen=True)
@@ -59,14 +51,10 @@ class WriteSummary:
 
 @dataclass(frozen=True)
 class DatasetWrite:
-    recipes: list[ImportRecipe]
+    recipes: list[CleanRecipe]
     aliases: list[IngredientAlias]
     sample_ids: list[int]
     import_run: Callable[[WriteSummary], ImportRun]
-
-
-def to_import_recipe(recipe: CleanRecipe) -> ImportRecipe:
-    return ImportRecipe(recipe, recipe.name.lower(), derive_category(recipe.name))
 
 
 def migration_statements(migrations_folder: Path = MIGRATIONS_FOLDER) -> list[str]:
@@ -83,16 +71,16 @@ def drop_dataset_tables(database: sqlite3.Connection) -> None:
         database.execute(f'drop table "{table}"')
 
 
-def name_sort_ranks(recipes: list[ImportRecipe]) -> dict[int, int]:
+def name_sort_ranks(recipes: list[CleanRecipe]) -> dict[int, int]:
     collator = Collator()
     in_order = sorted(
-        recipes, key=lambda item: (collator.sort_key(item.name_lower), item.recipe.id)
+        recipes, key=lambda recipe: (collator.sort_key(recipe.name.lower()), recipe.id)
     )
-    return {item.recipe.id: rank for rank, item in enumerate(in_order)}
+    return {recipe.id: rank for rank, recipe in enumerate(in_order)}
 
 
-def ingredient_ids(recipes: list[ImportRecipe]) -> dict[str, int]:
-    names = {ingredient.name for item in recipes for ingredient in item.recipe.ingredients}
+def ingredient_ids(recipes: list[CleanRecipe]) -> dict[str, int]:
+    names = {ingredient.name for recipe in recipes for ingredient in recipe.ingredients}
     return {name: number for number, name in enumerate(sorted(names), start=1)}
 
 
@@ -133,26 +121,24 @@ def insert_aliases(
 
 RECIPE_COLUMNS = (
     "id, url, name, name_raw, name_lower, name_sort_rank, description, description_raw, "
-    "directions_raw, ingredients_list_raw, category, source_category, author_url, kcal, protein, "
+    "directions_raw, ingredients_list_raw, source_category, author_url, kcal, protein, "
     "carbohydrates, fat, duration_minutes, duration_minutes_raw, preparation_steps, servings, "
     "ingredient_count, ingredient_count_raw, avg_rating, duplicate_group_id, duplicate_of"
 )
 
 
-def recipe_row(item: ImportRecipe, sort_rank: int) -> tuple:
-    recipe = item.recipe
+def recipe_row(recipe: CleanRecipe, sort_rank: int) -> tuple:
     return (
         recipe.id,
         recipe.url,
         recipe.name,
         recipe.name_raw,
-        item.name_lower,
+        recipe.name.lower(),
         sort_rank,
         recipe.description,
         recipe.description_raw,
         recipe.directions_raw,
         recipe.ingredients_list_raw,
-        item.category,
         recipe.source_category,
         recipe.author_url,
         recipe.kcal,
@@ -172,7 +158,7 @@ def recipe_row(item: ImportRecipe, sort_rank: int) -> tuple:
 
 
 def insert_recipes(
-    database: sqlite3.Connection, recipes: list[ImportRecipe], aliases: list[IngredientAlias]
+    database: sqlite3.Connection, recipes: list[CleanRecipe], aliases: list[IngredientAlias]
 ) -> None:
     sort_ranks = name_sort_ranks(recipes)
     id_by_name = ingredient_ids(recipes)
@@ -181,23 +167,23 @@ def insert_recipes(
     placeholders = ", ".join("?" * len(RECIPE_COLUMNS.split(",")))
     database.executemany(
         f"insert into dataset_recipes ({RECIPE_COLUMNS}) values ({placeholders})",
-        [recipe_row(item, sort_ranks[item.recipe.id]) for item in recipes],
+        [recipe_row(recipe, sort_ranks[recipe.id]) for recipe in recipes],
     )
     database.executemany(
         "insert into dataset_recipe_ingredients (recipe_id, position, ingredient_id, raw_name) "
         "values (?, ?, ?, ?)",
         [
-            (item.recipe.id, position, id_by_name[ingredient.name], ingredient.raw_name)
-            for item in recipes
-            for position, ingredient in enumerate(item.recipe.ingredients)
+            (recipe.id, position, id_by_name[ingredient.name], ingredient.raw_name)
+            for recipe in recipes
+            for position, ingredient in enumerate(recipe.ingredients)
         ],
     )
     database.executemany(
         "insert into dataset_recipe_directions (recipe_id, step_number, text) values (?, ?, ?)",
         [
-            (item.recipe.id, step_number, step)
-            for item in recipes
-            for step_number, step in enumerate(item.recipe.directions, start=1)
+            (recipe.id, step_number, step)
+            for recipe in recipes
+            for step_number, step in enumerate(recipe.directions, start=1)
         ],
     )
     database.executemany(
@@ -205,24 +191,24 @@ def insert_recipes(
         "alias_name, position, merge_rule) values (?, ?, ?, ?, ?, ?)",
         [
             (
-                item.recipe.id,
+                recipe.id,
                 source.source_position,
                 source.raw_name,
                 source.alias_name,
                 source.position,
                 source.merge_rule,
             )
-            for item in recipes
-            for source in item.recipe.ingredient_sources
+            for recipe in recipes
+            for source in recipe.ingredient_sources
         ],
     )
     database.executemany(
         "insert into dataset_recipe_quality_flags (recipe_id, flag, field, detail) "
         "values (?, ?, ?, ?)",
         [
-            (item.recipe.id, flag.flag, flag.field, flag.detail)
-            for item in recipes
-            for flag in item.recipe.quality_flags
+            (recipe.id, flag.flag, flag.field, flag.detail)
+            for recipe in recipes
+            for flag in recipe.quality_flags
         ],
     )
 

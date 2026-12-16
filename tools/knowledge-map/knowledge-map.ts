@@ -3902,11 +3902,11 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
       path: "data-cleaning/src/recipe_cleaning/importer.py",
     },
     {
-      id: "provider-golden-diff",
-      name: "Golden diff (Python, explains changed API answers)",
+      id: "provider-golden-snapshots",
+      name: "Golden snapshots (recorded API answers)",
       kind: "provider",
       status: "done",
-      path: "data-cleaning/src/recipe_cleaning/golden_diff.py",
+      path: "web/src/test/golden/parity.test.ts",
     },
     {
       id: "component-fridge-input",
@@ -4159,7 +4159,7 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
       concept: "content-based-recommendation",
       feature: "provider-models",
       relation: "implements",
-      note: "Closest match ranks recipes by their ingredients, description, dish type and nutrition.",
+      note: "Closest match ranks recipes by their ingredients, description and nutrition.",
     },
     {
       concept: "content-based-recommendation",
@@ -4193,12 +4193,6 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
     },
     {
       concept: "feature-engineering",
-      feature: "provider-dataset-import",
-      relation: "implements",
-      note: "The import derives the dish type from the recipe name, because the source category column is always 'Recipes'.",
-    },
-    {
-      concept: "feature-engineering",
       feature: "provider-data-cleaning",
       relation: "implements",
       note: "Before the import, ingredient names are merged into one canonical name each (spelling, plural and reviewed synonyms), so ingredient features compare like with like.",
@@ -4206,16 +4200,16 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
     },
     {
       concept: "evaluation-validity-criteria",
-      feature: "provider-golden-diff",
+      feature: "provider-golden-snapshots",
       relation: "evaluates",
-      note: "After a data change, the golden diff compares 559 recorded API answers and 728 preview recipes value by value, and accepts a change only when a cleaning rule or an ingredient merge in the same answer explains it; the snapshots are replaced only after a person approves the report.",
+      note: "After a data change, the parity test compares 339 API answers with the recorded ones and fails on any difference; the snapshots are recorded again only after a person reads the change.",
       inferred: true,
     },
     {
       concept: "feature-engineering",
       feature: "component-data-limitations",
       relation: "explains",
-      note: "Dish types are derived from recipe names with keyword rules because the source category is constant.",
+      note: "The source category is the same for every recipe, so it carries no information and is not used as a feature.",
     },
     {
       concept: "nutritional-value-vector",
@@ -4302,7 +4296,7 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
       concept: "user-needs-and-domain-knowledge",
       feature: "component-limits",
       relation: "implements",
-      note: "You state needs (time, calories, protein, exclusions, dish types); domain rules turn them into filters.",
+      note: "You state needs (time, calories, protein, exclusions); domain rules turn them into filters.",
     },
     {
       concept: "constraint-based-recommender",
@@ -4358,7 +4352,7 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
       concept: "attribute-similarity",
       feature: "provider-features",
       relation: "implements",
-      note: "Similarity is a weighted sum of per-attribute similarities (ingredients 0.5, description 0.2, dish type 0.1, nutrition 0.2).",
+      note: "Similarity is a weighted sum of per-attribute similarities (ingredients 5/9, description 2/9, nutrition 2/9).",
     },
     {
       concept: "knowledge-based-interaction-flow",
@@ -4652,7 +4646,7 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
       concept: "constraint-based-recommender",
       feature: "component-fridge-filters",
       relation: "implements",
-      note: "Avoid, diet, cooking time, dish type and missing ingredients allowed are hard rules. A recipe that breaks one is removed.",
+      note: "Avoid, diet, cooking time and missing ingredients allowed are hard rules. A recipe that breaks one is removed.",
     },
     {
       concept: "user-needs-and-domain-knowledge",
@@ -4869,7 +4863,7 @@ export const KNOWLEDGE_MAP: KnowledgeMap = knowledgeMapSchema.parse({
       concept: "item-feature-representation",
       feature: "page-admin",
       relation: "visualises",
-      note: "The Recipe features tab shows the dish type, nutrition, time, rating and ingredients each recipe is stored with.",
+      note: "The Recipe features tab shows the nutrition, time, rating and ingredients each recipe is stored with.",
     },
     {
       concept: "requirement-elicitation",

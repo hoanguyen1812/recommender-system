@@ -20,7 +20,6 @@ export const constraintsInputSchema = z.object({
   carbohydrates: rangeInput.optional(),
   fat: rangeInput.optional(),
   excludedIngredients: z.array(ingredientTerm).max(30).optional(),
-  categories: z.array(z.string()).nullish(),
   minServings: z.number().int().min(1).max(100).nullish(),
 });
 
@@ -67,7 +66,6 @@ export const fridgeRequestSchema = z.object({
     .object({
       diet: dietSchema.nullish(),
       maxDurationMinutes: z.number().min(5).max(1440).nullish(),
-      categories: z.array(z.string().trim().min(1).max(40)).max(20).default([]),
     })
     .prefault({}),
   maxMissing: z.number().int().min(0).max(2).nullable().default(null),
@@ -120,7 +118,6 @@ const queryNumber = z.coerce.number();
 
 export const recipeListParamsSchema = z.object({
   search: z.string().max(100).default(""),
-  category: z.string().optional(),
   sort: recipeSortSchema.default("relevance"),
   page: queryNumber.int().min(1).default(1),
   pageSize: queryNumber.int().min(1).max(100).default(20),
@@ -135,7 +132,6 @@ export const similarParamsSchema = z.object({
   maxKcal: queryNumber.min(0).optional(),
   minProtein: queryNumber.min(0).optional(),
   exclude: z.array(ingredientTerm).max(30).default([]),
-  categories: z.array(z.string()).optional(),
 });
 
 export const portionParamsSchema = z.object({
@@ -151,7 +147,7 @@ export const algorithmParamsSchema = z.object({
   useCase: z.string().optional(),
 });
 
-const ARRAY_PARAMS = new Set(["exclude", "categories"]);
+const ARRAY_PARAMS = new Set(["exclude"]);
 
 export function paramsToObject(params: URLSearchParams): Record<string, string | string[]> {
   const result: Record<string, string | string[]> = {};

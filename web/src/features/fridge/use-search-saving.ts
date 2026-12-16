@@ -28,7 +28,6 @@ export function searchRequestFrom(settings: FridgeSettings, response: FridgeResp
       exclude: settings.exclude,
       diet: settings.diet,
       maxDurationMinutes: settings.maxDurationMinutes,
-      categories: settings.categories,
       maxMissing: settings.maxMissing,
       sort: settings.sort,
     },

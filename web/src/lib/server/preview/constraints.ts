@@ -28,11 +28,10 @@ export interface Constraints {
   carbohydrates: NumericRange;
   fat: NumericRange;
   excludedIngredients: string[];
-  categories: string[];
   minServings: number | null;
 }
 
-type CheckGroup = NutrientName | "duration" | "excluded_ingredients" | "category" | "servings";
+type CheckGroup = NutrientName | "duration" | "excluded_ingredients" | "servings";
 export type BoundKind = "min" | "max";
 
 export interface NumericLimit {
@@ -60,7 +59,7 @@ function cleanedTerms(terms: readonly string[] | undefined): string[] {
   return [...new Set(cleaned)];
 }
 
-export function resolveConstraints(input: ConstraintsInput | undefined, defaultCategories: string[] = []): Constraints {
+export function resolveConstraints(input: ConstraintsInput | undefined): Constraints {
   return {
     portionGrams: input?.portionGrams || DEFAULT_PORTION_GRAMS,
     maxDurationMinutes: input?.maxDurationMinutes ?? null,
@@ -69,7 +68,6 @@ export function resolveConstraints(input: ConstraintsInput | undefined, defaultC
     carbohydrates: rangeFrom(input?.carbohydrates),
     fat: rangeFrom(input?.fat),
     excludedIngredients: cleanedTerms(input?.excludedIngredients),
-    categories: input?.categories == null ? [...defaultCategories] : [...input.categories],
     minServings: input?.minServings ?? null,
   };
 }
@@ -130,22 +128,6 @@ function exclusionChecks(constraints: Constraints): ConstraintCheck[] {
   }));
 }
 
-function categoryChecks(constraints: Constraints): ConstraintCheck[] {
-  if (constraints.categories.length === 0) {
-    return [];
-  }
-  const allowed = new Set(constraints.categories);
-  return [
-    {
-      key: "category",
-      group: "category",
-      label: `category is ${constraints.categories.join(", ")}`,
-      passes: (recipe: RecipeDetail) => allowed.has(recipe.category),
-      limit: null,
-    },
-  ];
-}
-
 function servingsChecks(constraints: Constraints): ConstraintCheck[] {
   const minimum = constraints.minServings;
   if (minimum === null) {
@@ -165,7 +147,6 @@ export function buildChecks(constraints: Constraints): ConstraintCheck[] {
     ...durationChecks(constraints),
     ...NUTRIENT_NAMES.flatMap((nutrient) => nutrientChecks(constraints, nutrient)),
     ...exclusionChecks(constraints),
-    ...categoryChecks(constraints),
     ...servingsChecks(constraints),
   ];
 }

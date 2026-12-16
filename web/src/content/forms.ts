@@ -9,9 +9,6 @@ export const LIMIT_COPY = {
   portionHint: "Nutrition is listed per 100 g. We scale it to this portion.",
   neverInclude: "Never include",
   neverIncludePlaceholder: "e.g. peanut, mushroom",
-  dishType: "Dish type",
-  anyDishType: "Any dish type.",
-  someDishTypes: "Only the dish types you picked.",
 } as const;
 
 export const PLANNER_COPY = {
@@ -49,7 +46,7 @@ export const PLANNER_COPY = {
   },
   noMeals: {
     title: "No meals fit these limits",
-    body: "Loosen a limit or allow more dish types.",
+    body: "Loosen or remove a limit.",
   },
   resultsLabel: "Your plan",
   mealsLabel: "Planned meals",

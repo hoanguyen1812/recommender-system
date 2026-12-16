@@ -51,7 +51,6 @@ function RecipeResults({ search, onSelect }: { search: string; onSelect: (href: 
         <CommandItem key={recipe.id} value={`recipe-${recipe.id}`} onSelect={() => onSelect(`/recipes/${recipe.id}`)}>
           <UtensilsCrossed aria-hidden />
           <span className="truncate">{recipe.name}</span>
-          <CommandShortcut className="shrink-0 tracking-normal">{recipe.category}</CommandShortcut>
         </CommandItem>
       ))}
     </CommandGroup>
