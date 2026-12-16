@@ -11,12 +11,6 @@ export interface QuickAddGroup {
   ingredients: string[];
 }
 
-export interface CourseTerm {
-  term: string;
-  plain: string;
-  source: string;
-}
-
 export const EXAMPLE_FRIDGES: ExampleFridge[] = [
   {
     id: "breakfast",
@@ -183,8 +177,6 @@ export const FRIDGE_COPY = {
     filtersStep:
       "Recipes with anything you avoid, the wrong diet, too long a cooking time or too many missing items are removed first.",
     weight: "{percent} of the score",
-    courseTermsTitle: "Course ideas behind this",
-    source: "Course: {source}",
     phase2: "This is preview scoring. Phase 2 replaces it with the course's own methods, without changing this page.",
   },
 } as const;
@@ -209,48 +201,5 @@ export const FRIDGE_FACTORS: { key: keyof FridgeWeights; label: string; body: st
     key: "quality",
     label: "How people rated it",
     body: "A small nudge for well-rated recipes. Unrated recipes count as average.",
-  },
-];
-
-export const FRIDGE_COURSE_TERMS: CourseTerm[] = [
-  {
-    term: "Content-based recommendation",
-    plain: "Recipes are compared by what is in them, not by what other people did.",
-    source: "ws_2026_3, p. 7–8",
-  },
-  {
-    term: "Constraint-based filtering",
-    plain: "Your filters are hard rules. A recipe that breaks one is removed before scoring.",
-    source: "ws_2026_4, p. 9–11",
-  },
-  {
-    term: "Cascade hybrid",
-    plain: "Rules first, then a similarity score, then a small rating nudge.",
-    source: "ws_2026_5, p. 11–13",
-  },
-  {
-    term: "Dice coefficient",
-    plain: "The course's measure of how much two ingredient lists overlap. Our coverage is its one-sided version.",
-    source: "ws_2026_3, p. 18",
-  },
-  {
-    term: "Cold start",
-    plain: "This works for someone brand new: only today's fridge is needed, no history.",
-    source: "ws_2026_3, p. 19–24; ws_2026_4, p. 7",
-  },
-  {
-    term: "When to use knowledge-based recommenders",
-    plain: "A good fit when you are new, your needs change every time you open the fridge, and you want to know why.",
-    source: "ws_2026_4, p. 7",
-  },
-  {
-    term: "Strengths of knowledge-based systems",
-    plain: "Results change at once when your fridge changes, and strict rules such as allergies are always kept.",
-    source: "ws_2026_4, p. 28",
-  },
-  {
-    term: "Goals of explanations",
-    plain: "The reasons on each card aim at transparency and saving you time.",
-    source: "ws_2026_6, p. 8–14",
   },
 ];
