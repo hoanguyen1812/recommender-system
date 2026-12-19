@@ -58,8 +58,10 @@ web/coverage/
 web/test-results/
 web/playwright-report/
 
-/Requirements/all_recipe.csv
-/Requirements/*.pdf
+# kept on this machine only, never pushed
+/docs/
+/Requirements/
+/prompts/
 /course-map.html
 
 # python
