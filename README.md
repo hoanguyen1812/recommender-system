@@ -31,7 +31,7 @@ npm run setup:python
 npm run dev
 ```
 
-Then open <http://localhost:3000>. `npm install` installs the web dependencies and the knowledge map tools in `tools/knowledge-map/`. `setup:python` makes `.venv` with Flask, pydantic and pytest. `dev` starts Flask on :5000 and the Next.js dev server on :3000, which passes `/api/*` on to Flask (`FLASK_DEV_URL` in `web/.env.example`).
+Then open <http://localhost:3000>. `npm install` installs the web dependencies. `setup:python` makes `.venv` with Flask, pydantic and pytest. `dev` starts Flask on :5000 and the Next.js dev server on :3000, which passes `/api/*` on to Flask (`FLASK_DEV_URL` in `web/.env.example`).
 
 The data set and the pages are in git, so the app runs without rebuilding them. Rebuild them only after a change:
 
@@ -75,13 +75,13 @@ On the first start the app unpacks `dataset/recipes.sqlite.gz` (24 MB) into `REC
 
 The server deploys `main` of this repo as it is, without building anything, so `main` holds every file it needs, the built pages in `frontend/` included. After any change in `web/`, run `npm run build:frontend` and commit `frontend/` and `web/frontend-build.json` with it. Make changes on a branch and merge them to `main` after CI passes, because every push to `main` goes live.
 
-The workflow `.github/workflows/ci.yml` runs on every push and pull request:
+The workflow `.github/workflows/ci.yml` runs on every push and pull request on GitHub, and `.gitlab-ci.yml` runs the same three jobs on every push and merge request on GitLab (on GitLab's shared runners or your own Docker runner):
 
 | Job | What it checks |
 |---|---|
 | Python tests | pytest on Python 3.14 |
 | Web checks | ESLint, Prettier, TypeScript and Vitest, then `npm run check:frontend`: `frontend/` was built from the current `web/` files and nobody changed it since. `web/frontend-build.json` holds the fingerprints of both, written by `npm run build:frontend` |
-| Server smoke check | installs only `requirements.txt` in a fresh venv, imports the app as mod_wsgi does and loads every page, the API and a fridge search under `/group98` (`tools/smoke_check.py`; locally `npm run check:smoke`) |
+| Server smoke check | installs only `requirements.txt` in a fresh venv, imports the app as mod_wsgi does and loads every page, the API and a fridge search under `/group98` (`scripts/smoke_check.py`; locally `npm run check:smoke`) |
 
 ## Architecture
 
@@ -288,7 +288,7 @@ Decisions: D56–D59 in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ## Documents
 
-`docs/`, `Requirements/` and `prompts/` stay on this machine: they are in `.gitignore`, so the links below work only in a local copy.
+`docs/`, `Requirements/`, `prompts/` and `tools/` (the Course map tooling; `npm run setup:knowledge-map` installs it) stay on this machine: they are in `.gitignore`, so the links below work only in a local copy.
 
 - `docs/REQUIREMENTS_SUMMARY.md`: requirements checklist, data profile, assumptions
 - `docs/DECISIONS.md`: every design decision, with the reason

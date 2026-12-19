@@ -36,7 +36,7 @@ jobs:
       - run: npm run typecheck --prefix web
       - run: npm test --prefix web
       - name: Check that frontend/ was built from the current web/ files
-        run: node tools/check-frontend.mjs
+        run: node scripts/check-frontend.mjs
 
   server:
     name: Server smoke check
@@ -52,4 +52,4 @@ jobs:
           /tmp/server-venv/bin/pip install -r requirements.txt
       - name: Import the app as mod_wsgi does and load it under /group98
         working-directory: /tmp
-        run: /tmp/server-venv/bin/python -I "$GITHUB_WORKSPACE/tools/smoke_check.py" "$GITHUB_WORKSPACE"
+        run: /tmp/server-venv/bin/python -I "$GITHUB_WORKSPACE/scripts/smoke_check.py" "$GITHUB_WORKSPACE"

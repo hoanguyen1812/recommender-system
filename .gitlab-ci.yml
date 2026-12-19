@@ -1,0 +1,49 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+stages:
+  - test
+
+default:
+  interruptible: true
+
+python-tests:
+  stage: test
+  image: python:3.14
+  variables:
+    PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  cache:
+    key:
+      files: [requirements-dev.txt]
+    paths: [.cache/pip/]
+  script:
+    - pip install -r requirements-dev.txt
+    - python -m pytest
+
+web-checks:
+  stage: test
+  image: node:24
+  cache:
+    key:
+      files: [web/package-lock.json]
+    paths: [.npm/]
+  script:
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    - npm ci --prefix web --cache .npm --prefer-offline
+    - npm run lint --prefix web
+    - npm run typecheck --prefix web
+    - npm test --prefix web
+    - node scripts/check-frontend.mjs
+
+server-smoke-check:
+  stage: test
+  image: python:3.14
+  script:
+    - python -m venv /tmp/server-venv
+    - /tmp/server-venv/bin/pip install -r requirements.txt
+    - cd /tmp
+    - /tmp/server-venv/bin/python -I "$CI_PROJECT_DIR/scripts/smoke_check.py" "$CI_PROJECT_DIR"
