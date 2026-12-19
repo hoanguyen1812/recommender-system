@@ -1,0 +1,110 @@
+name: CI and deploy
+
+on:
+  push:
+    branches-ignore: [deploy]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest
+
+  web:
+    name: Web checks and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --prefix web
+      - run: npm run lint --prefix web
+      - run: npm run typecheck --prefix web
+      - run: npm test --prefix web
+      - run: npm run build --prefix web
+      - run: node tools/publish-frontend.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontend
+          path: frontend/
+          retention-days: 7
+
+  deploy:
+    name: Build and deploy
+    needs: [python, web]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: deploy-${{ github.ref }}
+      cancel-in-progress: false
+    env:
+      PUSH_TO_DEPLOY_BRANCH: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+      DEPLOY_BRANCH: deploy
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontend
+          path: source/frontend
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Check out the deploy branch
+        if: env.PUSH_TO_DEPLOY_BRANCH == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q deploy
+          cd deploy
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads origin "$DEPLOY_BRANCH" > /dev/null; then
+            git fetch -q --depth 1 origin "$DEPLOY_BRANCH"
+            git checkout -q -b "$DEPLOY_BRANCH" FETCH_HEAD
+          else
+            echo "The $DEPLOY_BRANCH branch does not exist yet. Starting it empty."
+            git checkout -q --orphan "$DEPLOY_BRANCH"
+          fi
+      - name: Build the deploy files
+        run: node source/tools/build-deploy-repo.mjs "$GITHUB_WORKSPACE/deploy"
+      - name: Install only requirements.txt, as the server does
+        run: |
+          python -m venv /tmp/server-venv
+          /tmp/server-venv/bin/pip install -r deploy/requirements.txt
+      - name: Smoke check under /group98
+        working-directory: /tmp
+        run: /tmp/server-venv/bin/python -I "$GITHUB_WORKSPACE/deploy/scripts/smoke_check.py" "$GITHUB_WORKSPACE/deploy"
+      - name: Push to the deploy branch
+        if: env.PUSH_TO_DEPLOY_BRANCH == 'true'
+        working-directory: deploy
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The build is the same as the one deployed. Nothing to push."
+            exit 0
+          fi
+          source_subject="$(git -C ../source log -1 --format=%s)"
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Build from recommender-system@${GITHUB_SHA::7}" -m "$source_subject"
+          git push origin "HEAD:$DEPLOY_BRANCH"

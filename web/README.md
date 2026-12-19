@@ -4,26 +4,26 @@ The Next.js UI of the recipe recommender. It has no server code: `npm run build`
 
 ## Layout
 
-| Path              | What it holds                                                                           |
-| ----------------- | --------------------------------------------------------------------------------------- |
-| `src/app/`        | Pages (all static; a recipe opens at `/recipes/view?id=<id>`)                           |
-| `src/lib/api/`    | Browser API client, zod response schemas, TanStack Query hooks, generated OpenAPI types |
-| `src/lib/base-path.ts` | The URL prefix the app is served under; every `/api` call goes through `apiUrl()`  |
-| `src/features/`   | Page-level features                                                                     |
-| `src/components/` | Layout, shared feedback states and shadcn/ui primitives (`ui/`)                         |
+| Path                   | What it holds                                                                           |
+| ---------------------- | --------------------------------------------------------------------------------------- |
+| `src/app/`             | Pages (all static; a recipe opens at `/recipes/view?id=<id>`)                           |
+| `src/lib/api/`         | Browser API client, zod response schemas, TanStack Query hooks, generated OpenAPI types |
+| `src/lib/base-path.ts` | The URL prefix the app is served under; every `/api` call goes through `apiUrl()`       |
+| `src/features/`        | Page-level features                                                                     |
+| `src/components/`      | Layout, shared feedback states and shadcn/ui primitives (`ui/`)                         |
 
 ## Scripts
 
 Run these inside `web/`, or use the root scripts that wrap them.
 
-| Script              | Purpose                                                                                                      |
-| ------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Script              | Purpose                                                                                                        |
+| ------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `npm run dev`       | Next.js dev server on port 3000; it forwards `/api` to Flask on port 5000 (the root `npm run dev` starts both) |
-| `npm run build`     | Static export to `out/`, built with the base path placeholder `/__recsys_base__`                            |
-| `npm test`          | Vitest unit and component tests                                                                              |
-| `npm run lint`      | ESLint with zero warnings allowed                                                                            |
-| `npm run typecheck` | Route type generation and `tsc --noEmit`, including the zod and OpenAPI contract check                       |
-| `npm run api:types` | Regenerates `schema.d.ts` from `openapi.json`                                                                |
+| `npm run build`     | Static export to `out/`, built with the base path placeholder `/__recsys_base__`                               |
+| `npm test`          | Vitest unit and component tests                                                                                |
+| `npm run lint`      | ESLint with zero warnings allowed                                                                              |
+| `npm run typecheck` | Route type generation and `tsc --noEmit`, including the zod and OpenAPI contract check                         |
+| `npm run api:types` | Regenerates `schema.d.ts` from `openapi.json`                                                                  |
 
 ## URL prefix
 

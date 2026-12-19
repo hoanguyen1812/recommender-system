@@ -54,7 +54,7 @@ Behind a corporate proxy, point Node at your CA bundle with `$env:NODE_EXTRA_CA_
 
 ## Deployment
 
-The course server (Apache2 + mod_wsgi, Python 3.14, one process with a few threads) installs `requirements.txt`, imports `app` from `app.py` and serves it under `/group98`. Every push to `main` deploys. The template's checklist, item by item:
+The course server (Apache2 + mod_wsgi, Python 3.14, one process with a few threads) installs `requirements.txt`, imports `app` from `app.py` and serves it under `/group98`, and redeploys on every push to its branch (see *Automatic deploys* below). The template's checklist, item by item:
 
 | Checklist item | How this repo meets it |
 |---|---|
@@ -69,7 +69,19 @@ The course server (Apache2 + mod_wsgi, Python 3.14, one process with a few threa
 | No extra servers or ports, debug off | one WSGI app; `debug` is never on outside `npm run dev` |
 | Logging | the `logging` module, to the server's error log |
 
-On the first start the app unpacks `dataset/recipes.sqlite.gz` (24 MB) into `RECSYS_DATA_DIR/dataset/` after checking its SHA-256 against the manifest, then opens it read-only. That takes about 5 s; later starts reuse the file. The process uses about 325 MB of memory. The GitHub workflow `.github/workflows/flask-app.yml` installs `requirements.txt` on Linux with Python 3.14, imports the app as mod_wsgi does and loads the pages under `/group98`.
+On the first start the app unpacks `dataset/recipes.sqlite.gz` (24 MB) into `RECSYS_DATA_DIR/dataset/` after checking its SHA-256 against the manifest, then opens it read-only. That takes about 5 s; later starts reuse the file. The process uses about 325 MB of memory.
+
+### Automatic deploys
+
+The repo is for both development and deployment. The workflow `.github/workflows/ci.yml` runs on every push and pull request:
+
+1. **Python tests:** pytest on Python 3.14.
+2. **Web checks and build:** ESLint, Prettier, TypeScript and Vitest, then the static export of `web/` into `frontend/`.
+3. **Build and deploy:** after both pass, `tools/build-deploy-repo.mjs` copies only what the server needs into a folder: `app.py`, `requirements.txt`, `recipe_app/`, the freshly built `frontend/`, `dataset/`, and from `tools/deploy-repo/` a README, `.gitignore`, `.gitattributes` and `scripts/smoke_check.py`. It also writes `BUILD_INFO.json` with the source commit. Then it installs that folder's `requirements.txt` in a fresh venv and runs the smoke check, which loads every page, the API and a fridge search under `/group98`. **On a push to `main` only**, it commits the folder to the `deploy` branch, unless nothing changed.
+
+The `deploy` branch holds only those files, and nobody edits it by hand. Point the server at `recommender-system`, branch `deploy`. Until the course team has switched, the server deploys `main`, which also holds every file it needs, so rebuild and commit `frontend/` (`npm run build:frontend`) with any change to `web/`. Once the server uses `deploy`, `frontend/` can leave `main`.
+
+To look at a build locally, `npm run deploy:prepare` writes the same folder to `../recommender-system-deploy` (or the folder you pass after `--`); `.venv\Scripts\python.exe tools/deploy-repo/smoke_check.py ../recommender-system-deploy` checks it.
 
 ## Architecture
 
@@ -88,7 +100,7 @@ flowchart LR
 
 - `app.py` and `recipe_app/`: the Flask app. `engine/` holds the methods and the queries on the data set, `api/` the routes, `user_data/` the saved data and the Admin pages, `site.py` serves the static pages. It follows the API contract in `web/src/lib/api/openapi.json`.
 - `web/`: Next.js 16 (App Router, TypeScript strict), Tailwind v4, shadcn/ui, Recharts, built as a static export (`output: "export"`). The browser only talks to `/api/*` on the same origin. All visible text lives in `web/src/content/`. A recipe's page is `/recipes/view?id=<id>`, because a static export cannot have a page per recipe.
-- `frontend/`: the built pages, in git, because the server has no Node.
+- `frontend/`: the built pages (`npm run build:frontend`). The server has no Node, so CI builds them for the `deploy` branch; `main` keeps a copy until the server deploys from `deploy`.
 - `dataset/`: the data set the app reads, in git: the tables and columns the app uses, gzipped, with a manifest of row counts and the SHA-256.
 - `data-cleaning/`: all data tools, in Python: cleaning, backup and import in one command (`npm run data:rebuild`, steps in `clean_and_import.py`), the export for the app (`npm run data:export`, `export_dataset.py`) and the review loop, with the rule files in `data-cleaning/rules/` and the migrations of the `dataset_*` tables in `data-cleaning/migrations/`; see [`data-cleaning/README.md`](data-cleaning/README.md).
 

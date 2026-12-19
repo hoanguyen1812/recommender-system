@@ -14,6 +14,7 @@
     "dev:web": "npm run dev --prefix web",
     "build:web": "npm run build --prefix web",
     "build:frontend": "npm run build --prefix web && node tools/publish-frontend.mjs",
+    "deploy:prepare": "node tools/build-deploy-repo.mjs",
     "test": "npm test --prefix web",
     "test:api": "node tools/run-python.mjs -m pytest",
     "test:cleaning": "uv run --directory data-cleaning pytest",
