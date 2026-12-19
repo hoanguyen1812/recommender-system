@@ -26,7 +26,7 @@ export const ABOUT_COPY = {
     title: "For researchers",
     intro: "How this preview is built, how the tasks map to the project proposal, and what the data cannot tell us.",
     architecture: "Architecture",
-    architectureLabel: "Request path, from browser to preview data",
+    architectureLabel: "Request path, from browser to the recipe data",
     useCases: "Tasks and the proposal's use cases",
     noPeopleLikeYou: "Why there are no “people like you” suggestions",
     noPeopleLikeYouPoints: [
@@ -36,7 +36,7 @@ export const ABOUT_COPY = {
     limitations: "Data limitations",
     limitationPoints: {
       users:
-        "The full data set has 58,424 recipes but no users, ratings by person or orders: only an average rating per recipe and no count of how many people rated it. This preview uses a sample of them.",
+        "The full data set has 58,424 recipes but no users, ratings by person or orders: only an average rating per recipe and no count of how many people rated it. The app uses all of them.",
       ratings:
         "Only 80% of recipes have a rating. Unrated recipes are shown as unrated; Closest match + ratings treats them as average.",
       times: "Only 69% of recipes give a cooking time. When you set a time limit, recipes without a time are left out.",
@@ -65,24 +65,24 @@ export const ABOUT_COPY = {
 export const ARCHITECTURE_LAYERS = [
   {
     title: "Browser",
-    where: "Next.js pages, React, TanStack Query",
+    where: "Next.js pages exported as static files, React, TanStack Query",
     points: ["Task pages and starting points", "Talks only to /api on the same origin"],
   },
   {
-    title: "Backend for frontend",
-    where: "Next.js route handlers, :3000",
-    points: ["Validates every request with zod", "Same API contract the recommendation service will use"],
+    title: "Backend",
+    where: "Flask (Python), which also serves the pages",
+    points: ["Validates every request with pydantic", "Same API contract the recommendation service will use"],
   },
   {
     title: "Preview engine",
-    where: "Inside the route handlers",
+    where: "Inside the Flask app",
     points: ["Simplified methods and planners", "Same reasons and change suggestions as the full version"],
   },
   {
     title: "Database",
     where: "A SQLite database on the server",
     points: [
-      "Real recipes; the pages use a sample of them until the next phase",
+      "All 58,424 real recipes, read-only",
       "Saved searches, weekly plans, fridge settings and an activity log for each role",
     ],
   },

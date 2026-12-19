@@ -1,0 +1,52 @@
+{
+  "exampleFridges": [
+    {
+      "id": "breakfast",
+      "label": "Breakfast basics",
+      "ingredients": ["egg", "milk", "bread", "cheddar cheese", "bacon", "banana"]
+    },
+    {
+      "id": "chicken",
+      "label": "Leftover chicken",
+      "ingredients": ["chicken", "rice", "onion", "garlic", "carrot", "soy sauce", "green onion", "broccoli"]
+    },
+    {
+      "id": "vegetarian",
+      "label": "Vegetarian staples",
+      "ingredients": [
+        "tomato",
+        "onion",
+        "garlic",
+        "pasta",
+        "parmesan cheese",
+        "bell pepper",
+        "zucchini",
+        "black bean",
+        "lemon",
+        "basil"
+      ]
+    }
+  ],
+  "quickAddGroups": [
+    {
+      "label": "Dairy & eggs",
+      "ingredients": ["egg", "milk", "cheddar cheese", "cream cheese", "sour cream", "parmesan cheese"]
+    },
+    {
+      "label": "Vegetables",
+      "ingredients": ["onion", "garlic", "tomato", "carrot", "potato", "bell pepper", "broccoli", "spinach"]
+    },
+    {
+      "label": "Meat & fish",
+      "ingredients": ["chicken", "ground beef", "bacon", "salmon", "shrimp"]
+    },
+    {
+      "label": "Grains & pasta",
+      "ingredients": ["rice", "pasta", "bread", "flour tortilla"]
+    },
+    {
+      "label": "Tins & jars",
+      "ingredients": ["tomato sauce", "black bean", "chicken broth", "soy sauce", "coconut milk", "peanut butter"]
+    }
+  ]
+}

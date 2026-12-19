@@ -200,7 +200,7 @@ export const SCREENSHOT_TARGETS: readonly ScreenshotTarget[] = [
   { feature: "page-recipes", route: "/recipes" },
   {
     feature: "page-recipe-detail",
-    route: "/recipes/135599",
+    route: "/recipes/view?id=135599",
     storage: USER_ROLE,
     savedData: { ...SAVED_USER_DATA, ratings: [RATED_LASAGNA] },
     prepare: async (page) => {
@@ -235,7 +235,7 @@ export const SCREENSHOT_TARGETS: readonly ScreenshotTarget[] = [
   },
   {
     feature: "component-why-it-matches",
-    route: "/recipes/135599",
+    route: "/recipes/view?id=135599",
     prepare: async (page) => {
       await page.getByText("Why it matches", { exact: true }).first().click();
     },

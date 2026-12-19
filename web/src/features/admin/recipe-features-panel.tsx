@@ -15,6 +15,7 @@ import { ADMIN_PAGE_SIZE, type RecipeFeatures } from "@/lib/admin/schemas";
 import { formatDecimal, formatInteger, formatMinutes } from "@/lib/format";
 
 import { Pager, QueryView } from "./admin-parts";
+import { recipeHref } from "@/lib/recipe-links";
 
 const copy = ADMIN_COPY.recipes;
 const SEARCH_DEBOUNCE_MS = 250;
@@ -29,7 +30,7 @@ function RecipeRow({ recipe }: { recipe: RecipeFeatures }) {
       <TableCell className="tabular-nums">{recipe.id}</TableCell>
       <TableCell className="min-w-48">
         <div className="flex flex-col items-start gap-1">
-          <Link href={`/recipes/${recipe.id}`} className="underline-offset-4 hover:underline">
+          <Link href={recipeHref(recipe.id)} className="underline-offset-4 hover:underline">
             {recipe.name}
           </Link>
           {recipe.inPreview ? <Badge variant="secondary">{copy.inPreview}</Badge> : null}

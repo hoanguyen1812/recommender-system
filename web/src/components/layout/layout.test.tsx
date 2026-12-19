@@ -29,14 +29,14 @@ describe("isActive", () => {
   });
 
   it("matches nested routes but not shared prefixes", () => {
-    expect(isActive("/recipes", "/recipes/42")).toBe(true);
+    expect(isActive("/recipes", "/recipes/view")).toBe(true);
     expect(isActive("/planner", "/plannerx")).toBe(false);
   });
 });
 
 describe("SidebarNav", () => {
   it("marks the current page", () => {
-    navigation.pathname = "/recipes/42";
+    navigation.pathname = "/recipes/view";
     renderWithProviders(<SidebarNav />);
     expect(screen.getByRole("link", { name: "Browse recipes" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current");
@@ -78,7 +78,7 @@ describe("CommandMenu", () => {
     await user.click(screen.getByRole("button", { name: /Search recipes and pages/ }));
     await user.type(await screen.findByPlaceholderText("Type a page or recipe name…"), "garlic");
     await user.click(await screen.findByRole("option", { name: /Garlic Chicken Stir Fry/ }));
-    expect(navigation.push).toHaveBeenCalledWith("/recipes/42");
+    expect(navigation.push).toHaveBeenCalledWith("/recipes/view?id=42");
     await waitFor(() =>
       expect(fetchMock).toHaveBeenCalledWith(
         "/api/recipes?search=garlic&pageSize=8",

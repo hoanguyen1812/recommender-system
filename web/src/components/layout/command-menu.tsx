@@ -25,6 +25,7 @@ import { navigationItemsFor } from "@/lib/navigation";
 import { matchesSearch } from "@/lib/search";
 import { UI_COPY } from "@/content/ui";
 import { useRole } from "@/lib/user-data/role-store";
+import { recipeHref } from "@/lib/recipe-links";
 
 const SEARCH_DEBOUNCE_MS = 200;
 
@@ -48,7 +49,7 @@ function RecipeResults({ search, onSelect }: { search: string; onSelect: (href: 
       {isFetching && !data ? <CommandItem disabled>{SITE_COPY.searching}</CommandItem> : null}
       {isError ? <CommandItem disabled>{SITE_COPY.searchUnavailable}</CommandItem> : null}
       {data?.items.map((recipe) => (
-        <CommandItem key={recipe.id} value={`recipe-${recipe.id}`} onSelect={() => onSelect(`/recipes/${recipe.id}`)}>
+        <CommandItem key={recipe.id} value={`recipe-${recipe.id}`} onSelect={() => onSelect(recipeHref(recipe.id))}>
           <UtensilsCrossed aria-hidden />
           <span className="truncate">{recipe.name}</span>
         </CommandItem>

@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import { fridgeResponseSchema } from "@/lib/api/schemas";
-import { fridgeRecommendations } from "@/lib/server/preview/fridge";
-import { fridgeRequestSchema } from "@/lib/server/preview/requests";
+import recordedFridgeResponse from "@/test/fridge-response.fixture.json";
 import { saveSearchRequestSchema } from "@/lib/user-data/schemas";
 
-import { DEFAULT_FRIDGE_SETTINGS, fridgeRequestFrom, withSavedSearch } from "./fridge-settings";
+import { DEFAULT_FRIDGE_SETTINGS, withSavedSearch } from "./fridge-settings";
 import { rankInBucket, searchRequestFrom } from "./use-search-saving";
 
 const settings = {
@@ -17,8 +16,7 @@ const settings = {
 };
 
 function responseFor() {
-  const request = fridgeRequestSchema.parse(fridgeRequestFrom(settings));
-  return fridgeResponseSchema.parse(fridgeRecommendations(request));
+  return fridgeResponseSchema.parse(recordedFridgeResponse);
 }
 
 describe("saving a fridge search", () => {

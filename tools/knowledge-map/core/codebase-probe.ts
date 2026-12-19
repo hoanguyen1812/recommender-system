@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import type { CodebaseProbe } from "./validate.ts";
@@ -38,12 +38,45 @@ function resolveRoute(directory: string, segments: readonly string[]): boolean {
   return routeGroupDirectories(directory).some((group) => resolveRoute(group, segments));
 }
 
+const API_PREFIX = "api";
+const FLASK_ROUTE_DECORATOR = /@blueprint\.(?:get|post|put|patch|delete)\("([^"]+)"\)/g;
+
+export function flaskApiRoutes(sources: readonly string[]): string[][] {
+  return sources.flatMap((source) =>
+    [...source.matchAll(FLASK_ROUTE_DECORATOR)].map((match) => [API_PREFIX, ...match[1].split("/").filter(Boolean)]),
+  );
+}
+
+function isFlaskVariable(segment: string): boolean {
+  return segment.startsWith("<") && segment.endsWith(">");
+}
+
+export function matchesFlaskRoute(pattern: readonly string[], segments: readonly string[]): boolean {
+  return (
+    pattern.length === segments.length &&
+    pattern.every((part, index) => isFlaskVariable(part) || part === segments[index])
+  );
+}
+
+function readFlaskRouteFiles(apiDirectory: string): string[] {
+  if (!existsSync(apiDirectory)) {
+    return [];
+  }
+  return readdirSync(apiDirectory)
+    .filter((name) => name.endsWith(".py"))
+    .map((name) => readFileSync(join(apiDirectory, name), "utf8"));
+}
+
 export function createCodebaseProbe(repoRoot: string): CodebaseProbe {
   const appDirectory = join(repoRoot, "web", "src", "app");
+  const apiRoutes = flaskApiRoutes(readFlaskRouteFiles(join(repoRoot, "recipe_app", "api")));
   return {
     fileExists: (pathFromRepoRoot) => existsSync(join(repoRoot, pathFromRepoRoot)),
     routeExists: (route) => {
       const segments = withoutHashOrQuery(route).split("/").filter(Boolean);
+      if (segments[0] === API_PREFIX) {
+        return apiRoutes.some((pattern) => matchesFlaskRoute(pattern, segments));
+      }
       return resolveRoute(appDirectory, segments);
     },
   };

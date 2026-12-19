@@ -7,7 +7,7 @@ export const APP_PAGES = [
   { name: "Cook for a group", path: "/group" },
   { name: "Browse recipes", path: "/recipes" },
   { name: "My kitchen", path: "/kitchen" },
-  { name: "Recipe", path: "/recipes/135599" },
+  { name: "Recipe", path: "/recipes/view?id=135599" },
   { name: "Compare methods", path: "/compare" },
   { name: "How it works", path: "/about" },
   { name: "Stored data", path: "/admin" },

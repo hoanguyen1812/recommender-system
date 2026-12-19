@@ -27,6 +27,7 @@ import type { MealPlan, MealPlanItem } from "@/lib/user-data/schemas";
 import { formatDayMonth } from "@/lib/week";
 
 import { PlanEditor } from "./plan-editor";
+import { recipeHref } from "@/lib/recipe-links";
 
 const copy = KITCHEN_COPY.plans;
 
@@ -105,7 +106,7 @@ function MealPlanCard({ plan }: { plan: MealPlan }) {
                 {planDay.items.map((item) => (
                   <Link
                     key={`${item.position}-${item.recipeId}`}
-                    href={`/recipes/${item.recipeId}`}
+                    href={recipeHref(item.recipeId)}
                     className="text-primary underline-offset-4 hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
                   >
                     {item.recipeName}

@@ -21,6 +21,7 @@ import type { RecipeSummary } from "@/lib/api/schemas";
 import { fillTemplate } from "@/content/copy";
 import { EXPLORER_COPY } from "@/content/recipes";
 import { formatInteger } from "@/lib/format";
+import { recipeHref } from "@/lib/recipe-links";
 
 export const PAGE_SIZE = 20;
 const SEARCH_DEBOUNCE_MS = 300;
@@ -90,7 +91,7 @@ function RecipeRow({ recipe }: { recipe: RecipeSummary }) {
   return (
     <li className="flex flex-col gap-1.5 px-4 py-3 sm:flex-row sm:items-center sm:gap-4">
       <div className="min-w-0 flex-1">
-        <Link href={`/recipes/${recipe.id}`} className="font-medium hover:underline">
+        <Link href={recipeHref(recipe.id)} className="font-medium hover:underline">
           {recipe.name}
         </Link>
       </div>

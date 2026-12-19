@@ -14,6 +14,7 @@ import { formatDateTime } from "@/lib/format";
 import { SAVING_ROLES, type SavingRole } from "@/lib/user-data/schemas";
 
 import { Pager, QueryView } from "./admin-parts";
+import { recipeHref } from "@/lib/recipe-links";
 
 const copy = ADMIN_COPY.interactions;
 const ANY = "any";
@@ -106,7 +107,7 @@ function RecipeCell({ event }: { event: AdminInteraction }) {
     return null;
   }
   return (
-    <Link href={`/recipes/${event.recipeId}`} className="underline-offset-4 hover:underline">
+    <Link href={recipeHref(event.recipeId)} className="underline-offset-4 hover:underline">
       {name ?? event.recipeId}
     </Link>
   );

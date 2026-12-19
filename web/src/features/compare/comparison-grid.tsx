@@ -16,6 +16,7 @@ import { useShowsMatchScore } from "@/hooks/use-shows-match-score";
 import type { RecipeSummary, UseCase } from "@/lib/api/schemas";
 import { formatInteger } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { recipeHref } from "@/lib/recipe-links";
 
 export interface RankedRecipe {
   recipe: RecipeSummary;
@@ -75,7 +76,7 @@ function RankedRow({ item, rank, listCount, showsMatchScore }: RankedRowProps) {
       <span className="w-6 shrink-0 text-right text-helper text-muted-foreground tabular-nums">{rank}</span>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <Link
-          href={`/recipes/${item.recipe.id}`}
+          href={recipeHref(item.recipe.id)}
           title={item.recipe.name}
           className="line-clamp-2 text-body leading-snug font-medium hover:underline"
         >

@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import type { FridgeSettings } from "@/features/fridge/fridge-settings";
+import { BASE_PATH } from "@/lib/base-path";
 
 import {
   errorBodySchema,
@@ -57,7 +58,7 @@ export class ApiUserDataStore implements UserDataStore {
   private readonly send: FetchFunction;
   private readonly baseUrl: string;
 
-  constructor(send: FetchFunction = browserFetch, baseUrl = "") {
+  constructor(send: FetchFunction = browserFetch, baseUrl = BASE_PATH) {
     this.send = send;
     this.baseUrl = baseUrl;
   }

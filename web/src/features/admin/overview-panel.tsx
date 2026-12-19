@@ -12,6 +12,7 @@ import { useAdminOverview } from "@/lib/admin/queries";
 import { formatDateTime, formatInteger } from "@/lib/format";
 
 import { AdminSection, QueryView } from "./admin-parts";
+import { recipeHref } from "@/lib/recipe-links";
 
 const copy = ADMIN_COPY.overview;
 
@@ -105,7 +106,7 @@ function MostOpened({ overview }: { overview: AdminOverview }) {
         {overview.mostOpenedRecipes.map((recipe) => (
           <TableRow key={recipe.recipeId}>
             <TableCell>
-              <Link href={`/recipes/${recipe.recipeId}`} className="underline-offset-4 hover:underline">
+              <Link href={recipeHref(recipe.recipeId)} className="underline-offset-4 hover:underline">
                 {recipe.recipeName}
               </Link>
             </TableCell>

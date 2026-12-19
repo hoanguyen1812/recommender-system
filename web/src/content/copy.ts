@@ -7,7 +7,7 @@ export interface PageCopy {
 
 export const SITE_COPY = {
   name: "Recipe Recommender",
-  tagline: "Preview with sample recipes",
+  tagline: "Preview with all 58,424 recipes",
   metaDescription:
     "Find recipes that fit your week, your fridge and your guests, and see how the suggestions are made.",
   searchButton: "Search recipes and pages…",

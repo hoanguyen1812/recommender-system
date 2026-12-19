@@ -1,6 +1,7 @@
 import type { z } from "zod";
 
 import { errorBodySchema } from "@/lib/api/schemas";
+import { apiUrl } from "@/lib/base-path";
 
 export interface FieldIssue {
   field: string;
@@ -69,7 +70,7 @@ async function requestJson<T>(
   init: RequestInit,
   extraHeaders: Record<string, string> = {},
 ): Promise<T> {
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(apiUrl(path), {
     ...init,
     headers: { Accept: "application/json", "Content-Type": "application/json", ...extraHeaders },
   });

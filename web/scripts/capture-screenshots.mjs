@@ -13,7 +13,7 @@ const PAGES = [
   { name: "pantry", path: "/pantry" },
   { name: "group", path: "/group" },
   { name: "recipes", path: "/recipes" },
-  { name: "recipe-detail", path: "/recipes/135599" },
+  { name: "recipe-detail", path: "/recipes/view?id=135599" },
   { name: "compare", path: "/compare" },
   { name: "about", path: "/about" },
 ];
@@ -43,7 +43,7 @@ const STATES = [
 const EMPTY_STATES = [
   { name: "recipes-no-match", path: "/recipes?search=zzzzqqq" },
   { name: "pantry-start", path: "/pantry" },
-  { name: "recipe-missing", path: "/recipes/99999999" },
+  { name: "recipe-missing", path: "/recipes/view?id=99999999" },
 ];
 
 async function scrollThroughPage(page) {

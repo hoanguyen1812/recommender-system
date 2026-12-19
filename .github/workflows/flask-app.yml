@@ -1,0 +1,37 @@
+name: Flask app
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install only requirements.txt, as the server does
+        run: |
+          python -m venv /tmp/server-venv
+          /tmp/server-venv/bin/pip install -r requirements.txt
+      - name: Import the app the way the server's app.wsgi does
+        working-directory: /tmp
+        run: |
+          mkdir -p /tmp/group-data
+          RECSYS_DATA_DIR=/tmp/group-data /tmp/server-venv/bin/python -c "
+          import sys
+          sys.path.insert(0, '${{ github.workspace }}')
+          from app import app as application
+          client = application.test_client()
+          for path in ['/', '/pantry', '/api/health', '/api/stats']:
+              response = client.get(path, base_url='http://localhost/group98')
+              assert response.status_code == 200, (path, response.status_code)
+              assert b'__recsys_base__' not in response.data, path
+          print('app.wsgi import and prefix check passed')
+          "
+      - name: Run the tests
+        run: |
+          pip install -r requirements-dev.txt
+          python -m pytest

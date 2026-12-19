@@ -1,0 +1,13 @@
+{
+  "file": "recipes.sqlite.gz",
+  "databaseSha256": "5fccf03d0f373e668a583cf2df0860c0411775d4ba95a1ac959ec6b6aa69be30",
+  "databaseBytes": 72978432,
+  "rowCounts": {
+    "dataset_recipes": 58424,
+    "dataset_ingredients": 3055,
+    "dataset_ingredient_aliases": 3322,
+    "dataset_recipe_ingredients": 511394,
+    "dataset_recipe_directions": 190968,
+    "dataset_preview_sample": 728
+  }
+}

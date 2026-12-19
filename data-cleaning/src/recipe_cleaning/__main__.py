@@ -8,6 +8,7 @@ from recipe_cleaning.clean_and_import import (
     print_result,
     step_1_read_and_check_csv,
 )
+from recipe_cleaning.export_dataset import export_dataset
 from recipe_cleaning.import_database import CleanFilesError, DatasetImportError, MissingSampleError
 from recipe_cleaning.ingredients import FalseFriendError
 from recipe_cleaning.rules import RULES_FOLDER, load_rules, output_paths, source_csv_path
@@ -39,9 +40,23 @@ def run_review(apply: bool) -> int:
     return 0
 
 
+def run_export() -> int:
+    result = export_dataset()
+    megabytes = 1024 * 1024
+    print(
+        f"Wrote {result.compressed_file} ({result.compressed_bytes / megabytes:.1f} MB, "
+        f"{result.database_bytes / megabytes:.1f} MB unpacked)"
+    )
+    for table, rows in result.row_counts.items():
+        print(f"  {table}: {rows:,} rows")
+    return 0
+
+
 def run_command(arguments: argparse.Namespace) -> int:
     if arguments.command == "review":
         return run_review(arguments.apply)
+    if arguments.command == "export":
+        return run_export()
     return clean_and_import(arguments.allow_rejects)
 
 
@@ -58,6 +73,7 @@ def main() -> None:
     rebuild.add_argument(
         ALLOW_REJECTS, action="store_true", help="import even if rows were rejected"
     )
+    commands.add_parser("export", help="write the read-only dataset for the Flask app to dataset/")
     arguments = parser.parse_args()
     try:
         sys.exit(run_command(arguments))

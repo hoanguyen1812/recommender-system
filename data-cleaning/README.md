@@ -185,7 +185,7 @@ All of this is in `import_database.py`. The import never trusts the files blindl
 2. Checks the SHA-256 fingerprints in `data/clean/manifest.json`: the CSV and the rule files must be the ones that were cleaned, and the cleaned files must not have been edited since (`read_clean_files`).
 3. Reads every line back with the same pydantic models that wrote it. An unknown or missing field stops the import with its line number.
 4. Ranks the names for sorting with `pyuca`, which gives the same order as JavaScript's `localeCompare` in the app.
-5. In one transaction (`rebuild_dataset_tables`): drops and recreates only the `dataset_*` tables, using the migrations in `web/drizzle/dataset/`, so the web app and the import share one schema. Then it inserts the rows.
+5. In one transaction (`rebuild_dataset_tables`): drops and recreates only the `dataset_*` tables, using the SQL migrations in `data-cleaning/migrations/`. The Flask app reads the same schema from the exported copy in `dataset/`. Then it inserts the rows.
 6. Before it commits, it checks that there are no broken foreign keys, that every `app_*` and `kb_*` table is unchanged (row-by-row fingerprints), and that no saved plan or search points to a recipe that no longer exists. Any problem rolls everything back.
 
 The 728 recipes the app shows are listed in `reference/preview-sample-ids.json`. The import stops if one of them is missing.

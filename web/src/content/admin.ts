@@ -86,7 +86,7 @@ export const ADMIN_COPY = {
   recipes: {
     intro: "The features each recipe is stored with. Nutrition is per 100 g.",
     searchLabel: "Search recipe names",
-    previewOnly: "Only the preview sample the pages use",
+    previewOnly: "Only recipes the pages use",
     columns: {
       id: "Id",
       name: "Recipe",
@@ -98,7 +98,7 @@ export const ADMIN_COPY = {
       rating: "Rating",
       ingredients: "Ingredients",
     },
-    inPreview: "In preview",
+    inPreview: "Used by the pages",
     unknown: "–",
     empty: "No recipe name contains that text.",
   },

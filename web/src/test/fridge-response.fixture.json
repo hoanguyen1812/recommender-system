@@ -1,0 +1,2275 @@
+{
+  "fridge": {
+    "resolved": [
+      {
+        "input": "chicken",
+        "canonical": "chicken"
+      },
+      {
+        "input": "rice",
+        "canonical": "rice"
+      },
+      {
+        "input": "onion",
+        "canonical": "onion"
+      },
+      {
+        "input": "garlic",
+        "canonical": "garlic"
+      },
+      {
+        "input": "broccoli",
+        "canonical": "broccoli"
+      }
+    ],
+    "unknown": [],
+    "staples": ["olive oil", "vegetable oil", "butter", "white sugar", "flour", "baking powder", "baking soda"]
+  },
+  "counts": {
+    "cookNow": 5,
+    "almostThere": 28,
+    "shoppingNeeded": 100
+  },
+  "buckets": {
+    "cookNow": [
+      {
+        "recipe": {
+          "id": 102740,
+          "name": "Garlic, Lemon and Rosemary Crusted Chicken",
+          "rating": 4.0,
+          "durationMinutes": 25.0,
+          "servings": 4,
+          "ingredientCount": 2,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 402.0,
+            "protein": 69.1944,
+            "carbohydrates": 16.587690000000002,
+            "fat": 3.3175499999999998
+          }
+        },
+        "bucket": "cook_now",
+        "matched": [
+          {
+            "name": "chicken breast",
+            "via": "chicken"
+          },
+          {
+            "name": "garlic",
+            "via": null
+          }
+        ],
+        "missing": [],
+        "staplesUsed": [],
+        "have": 2,
+        "need": 2,
+        "matchRatio": 1.0,
+        "score": 0.8674999999999999,
+        "breakdown": {
+          "coverage": 1.0,
+          "fridgeShare": 0.4,
+          "fewMissing": 1.0,
+          "quality": 0.75
+        },
+        "reasons": [
+          "Uses your chicken and garlic.",
+          "You have everything you need.",
+          "Your chicken works for chicken breast."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 88177,
+          "name": "Easy Roasted Broccoli",
+          "rating": 5.0,
+          "durationMinutes": 30.0,
+          "servings": 4,
+          "ingredientCount": 3,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 186.0,
+            "protein": 8.2779,
+            "carbohydrates": 19.21656,
+            "fat": 10.93866
+          }
+        },
+        "bucket": "cook_now",
+        "matched": [
+          {
+            "name": "broccoli",
+            "via": null
+          }
+        ],
+        "missing": [],
+        "staplesUsed": ["ground pepper", "olive oil"],
+        "have": 1,
+        "need": 1,
+        "matchRatio": 1.0,
+        "score": 0.8400000000000001,
+        "breakdown": {
+          "coverage": 1.0,
+          "fridgeShare": 0.2,
+          "fewMissing": 1.0,
+          "quality": 1.0
+        },
+        "reasons": ["Uses your broccoli.", "You have everything you need.", "Ready in 30 minutes."]
+      },
+      {
+        "recipe": {
+          "id": 14649,
+          "name": "Baked Garlic",
+          "rating": 4.63636,
+          "durationMinutes": 33.0,
+          "servings": 8,
+          "ingredientCount": 2,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 696.0,
+            "protein": 17.107950000000002,
+            "carbohydrates": 84.3177,
+            "fat": 36.660000000000004
+          }
+        },
+        "bucket": "cook_now",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          }
+        ],
+        "missing": [],
+        "staplesUsed": ["butter"],
+        "have": 1,
+        "need": 1,
+        "matchRatio": 1.0,
+        "score": 0.8354545,
+        "breakdown": {
+          "coverage": 1.0,
+          "fridgeShare": 0.2,
+          "fewMissing": 1.0,
+          "quality": 0.90909
+        },
+        "reasons": ["Uses your garlic.", "You have everything you need."]
+      },
+      {
+        "recipe": {
+          "id": 43911,
+          "name": "Cheesy Chicken with Pasta",
+          "rating": 2.0,
+          "durationMinutes": 35.0,
+          "servings": 4,
+          "ingredientCount": 4,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 360.0,
+            "protein": 26.500349999999997,
+            "carbohydrates": 34.352399999999996,
+            "fat": 11.20539
+          }
+        },
+        "bucket": "cook_now",
+        "matched": [
+          {
+            "name": "chicken breast",
+            "via": "chicken"
+          },
+          {
+            "name": "chicken",
+            "via": null
+          }
+        ],
+        "missing": [],
+        "staplesUsed": ["water", "butter"],
+        "have": 2,
+        "need": 2,
+        "matchRatio": 1.0,
+        "score": 0.8424999999999999,
+        "breakdown": {
+          "coverage": 1.0,
+          "fridgeShare": 0.4,
+          "fewMissing": 1.0,
+          "quality": 0.25
+        },
+        "reasons": ["Uses your chicken.", "You have everything you need.", "Your chicken works for chicken breast."]
+      },
+      {
+        "recipe": {
+          "id": 183910,
+          "name": "Puerto Rican Steamed Rice",
+          "rating": 4.77778,
+          "durationMinutes": 35.0,
+          "servings": 8,
+          "ingredientCount": 4,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 336.0,
+            "protein": 5.03388,
+            "carbohydrates": 60.1965,
+            "fat": 7.550789999999999
+          }
+        },
+        "bucket": "cook_now",
+        "matched": [
+          {
+            "name": "rice",
+            "via": null
+          }
+        ],
+        "missing": [],
+        "staplesUsed": ["salt", "vegetable oil", "water"],
+        "have": 1,
+        "need": 1,
+        "matchRatio": 1.0,
+        "score": 0.8372222500000001,
+        "breakdown": {
+          "coverage": 1.0,
+          "fridgeShare": 0.2,
+          "fewMissing": 1.0,
+          "quality": 0.944445
+        },
+        "reasons": ["Uses your rice.", "You have everything you need."]
+      }
+    ],
+    "almostThere": [
+      {
+        "recipe": {
+          "id": 99275,
+          "name": "Fried Broccoli",
+          "rating": 4.45098,
+          "durationMinutes": 10.0,
+          "servings": 4,
+          "ingredientCount": 4,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 156.0,
+            "protein": 8.18067,
+            "carbohydrates": 14.31615,
+            "fat": 9.71454
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "broccoli",
+            "via": null
+          }
+        ],
+        "missing": ["red pepper flake"],
+        "staplesUsed": ["olive oil", "salt"],
+        "have": 1,
+        "need": 2,
+        "matchRatio": 0.5,
+        "score": 0.50313725,
+        "breakdown": {
+          "coverage": 0.5,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.8,
+          "quality": 0.8627450000000001
+        },
+        "reasons": ["Uses your broccoli.", "You only need to buy red pepper flake.", "Ready in 10 minutes."]
+      },
+      {
+        "recipe": {
+          "id": 9862,
+          "name": "Asparagus with Tomatoes",
+          "rating": 4.5,
+          "durationMinutes": 12.0,
+          "servings": 4,
+          "ingredientCount": 5,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 114.0,
+            "protein": 5.49198,
+            "carbohydrates": 12.265439999999998,
+            "fat": 6.590400000000001
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          }
+        ],
+        "missing": ["tomato", "asparagus spear"],
+        "staplesUsed": ["salt and pepper", "olive oil"],
+        "have": 1,
+        "need": 3,
+        "matchRatio": 0.3333333333333333,
+        "score": 0.37374999999999997,
+        "breakdown": {
+          "coverage": 0.3333333333333333,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.6,
+          "quality": 0.875
+        },
+        "reasons": ["Uses your garlic.", "You only need to buy tomato and asparagus spear.", "Ready in 12 minutes."]
+      },
+      {
+        "recipe": {
+          "id": 31074,
+          "name": "Broccoli in Roast Chicken Drippings",
+          "rating": 4.47826,
+          "durationMinutes": 15.0,
+          "servings": 4,
+          "ingredientCount": 3,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 480.0,
+            "protein": 7.38978,
+            "carbohydrates": 18.47445,
+            "fat": 44.0028
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          },
+          {
+            "name": "broccoli",
+            "via": null
+          }
+        ],
+        "missing": ["roasted chicken"],
+        "staplesUsed": [],
+        "have": 2,
+        "need": 3,
+        "matchRatio": 0.6666666666666666,
+        "score": 0.64347825,
+        "breakdown": {
+          "coverage": 0.6666666666666666,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.8,
+          "quality": 0.8695649999999999
+        },
+        "reasons": ["Uses your garlic and broccoli.", "You only need to buy roasted chicken.", "Ready in 15 minutes."]
+      },
+      {
+        "recipe": {
+          "id": 222229,
+          "name": "Steamed Broccoli",
+          "rating": null,
+          "durationMinutes": 15.0,
+          "servings": 2,
+          "ingredientCount": 4,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 219.0,
+            "protein": 10.08717,
+            "carbohydrates": 18.67995,
+            "fat": 14.196749999999998
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "broccoli",
+            "via": null
+          }
+        ],
+        "missing": ["bacon"],
+        "staplesUsed": ["ground pepper", "butter"],
+        "have": 1,
+        "need": 2,
+        "matchRatio": 0.5,
+        "score": 0.5053196470475461,
+        "breakdown": {
+          "coverage": 0.5,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.8,
+          "quality": 0.9063929409509208
+        },
+        "reasons": ["Uses your broccoli.", "You only need to buy bacon.", "Ready in 15 minutes."]
+      },
+      {
+        "recipe": {
+          "id": 112039,
+          "name": "Grilled Broccoli--My Kids Beg for Broccoli",
+          "rating": 3.5,
+          "durationMinutes": 15.0,
+          "servings": 6,
+          "ingredientCount": 2,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 456.0,
+            "protein": 4.66668,
+            "carbohydrates": 24.33333,
+            "fat": 40.6668
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "broccoli",
+            "via": null
+          }
+        ],
+        "missing": ["vinaigrette salad dressing"],
+        "staplesUsed": [],
+        "have": 1,
+        "need": 2,
+        "matchRatio": 0.5,
+        "score": 0.49124999999999996,
+        "breakdown": {
+          "coverage": 0.5,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.8,
+          "quality": 0.625
+        },
+        "reasons": ["Uses your broccoli.", "You only need to buy vinaigrette salad dressing.", "Ready in 15 minutes."]
+      },
+      {
+        "recipe": {
+          "id": 3402,
+          "name": "Amazing Garlic Chicken Livers",
+          "rating": 5.0,
+          "durationMinutes": 15.0,
+          "servings": 4,
+          "ingredientCount": 5,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 414.0,
+            "protein": 42.924899999999994,
+            "carbohydrates": 5.69172,
+            "fat": 23.241149999999998
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          }
+        ],
+        "missing": ["lemon juice", "chicken liver"],
+        "staplesUsed": ["olive oil", "salt"],
+        "have": 1,
+        "need": 3,
+        "matchRatio": 0.3333333333333333,
+        "score": 0.37999999999999995,
+        "breakdown": {
+          "coverage": 0.3333333333333333,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.6,
+          "quality": 1.0
+        },
+        "reasons": ["Uses your garlic.", "You only need to buy lemon juice and chicken liver.", "Ready in 15 minutes."]
+      },
+      {
+        "recipe": {
+          "id": 86789,
+          "name": "Easy Lemon and Garlic Broccoli",
+          "rating": 4.42857,
+          "durationMinutes": 20.0,
+          "servings": 4,
+          "ingredientCount": 7,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 258.0,
+            "protein": 7.551690000000001,
+            "carbohydrates": 18.987090000000002,
+            "fat": 19.63437
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          },
+          {
+            "name": "broccoli",
+            "via": null
+          }
+        ],
+        "missing": ["lemon juice"],
+        "staplesUsed": ["salt", "water", "butter", "ground pepper"],
+        "have": 2,
+        "need": 3,
+        "matchRatio": 0.6666666666666666,
+        "score": 0.6428571249999999,
+        "breakdown": {
+          "coverage": 0.6666666666666666,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.8,
+          "quality": 0.8571424999999999
+        },
+        "reasons": ["Uses your garlic and broccoli.", "You only need to buy lemon juice.", "Ready in 20 minutes."]
+      },
+      {
+        "recipe": {
+          "id": 195526,
+          "name": "Roasted Garlic Lemon Broccoli",
+          "rating": 4.41991,
+          "durationMinutes": 25.0,
+          "servings": 6,
+          "ingredientCount": 6,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 141.0,
+            "protein": 8.39808,
+            "carbohydrates": 20.27124,
+            "fat": 5.50218
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          },
+          {
+            "name": "broccoli",
+            "via": null
+          }
+        ],
+        "missing": ["lemon juice"],
+        "staplesUsed": ["olive oil", "ground pepper", "sea salt"],
+        "have": 2,
+        "need": 3,
+        "matchRatio": 0.6666666666666666,
+        "score": 0.642748875,
+        "breakdown": {
+          "coverage": 0.6666666666666666,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.8,
+          "quality": 0.8549775
+        },
+        "reasons": ["Uses your garlic and broccoli.", "You only need to buy lemon juice.", "Ready in 25 minutes."]
+      },
+      {
+        "recipe": {
+          "id": 239344,
+          "name": "Tomato Basil Chicken",
+          "rating": 4.66667,
+          "durationMinutes": 25.0,
+          "servings": 4,
+          "ingredientCount": 6,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 351.0,
+            "protein": 23.46642,
+            "carbohydrates": 39.2124,
+            "fat": 10.768139999999999
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "chicken breast strip",
+            "via": "chicken"
+          },
+          {
+            "name": "rice",
+            "via": null
+          }
+        ],
+        "missing": ["basil", "tomato"],
+        "staplesUsed": ["olive oil", "water"],
+        "have": 2,
+        "need": 4,
+        "matchRatio": 0.5,
+        "score": 0.5158333749999999,
+        "breakdown": {
+          "coverage": 0.5,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.6,
+          "quality": 0.9166675
+        },
+        "reasons": [
+          "Uses your chicken and rice.",
+          "You only need to buy basil and tomato.",
+          "Your chicken works for chicken breast strip."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 113905,
+          "name": "Grilled Tomatoes",
+          "rating": 5.0,
+          "durationMinutes": 25.0,
+          "servings": 16,
+          "ingredientCount": 4,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 84.0,
+            "protein": 2.778006,
+            "carbohydrates": 11.905740000000002,
+            "fat": 3.9685799999999998
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          }
+        ],
+        "missing": ["tomato"],
+        "staplesUsed": ["ground pepper", "olive oil"],
+        "have": 1,
+        "need": 2,
+        "matchRatio": 0.5,
+        "score": 0.51,
+        "breakdown": {
+          "coverage": 0.5,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.8,
+          "quality": 1.0
+        },
+        "reasons": ["Uses your garlic.", "You only need to buy tomato.", "Ready in 25 minutes."]
+      },
+      {
+        "recipe": {
+          "id": 163932,
+          "name": "Onion Salmon",
+          "rating": 3.75,
+          "durationMinutes": 25.0,
+          "servings": 4,
+          "ingredientCount": 3,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 465.0,
+            "protein": 48.723299999999995,
+            "carbohydrates": 5.53191,
+            "fat": 26.1702
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "onion",
+            "via": null
+          }
+        ],
+        "missing": ["salmon fillet"],
+        "staplesUsed": ["black pepper"],
+        "have": 1,
+        "need": 2,
+        "matchRatio": 0.5,
+        "score": 0.49437499999999995,
+        "breakdown": {
+          "coverage": 0.5,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.8,
+          "quality": 0.6875
+        },
+        "reasons": ["Uses your onion.", "You only need to buy salmon fillet.", "Ready in 25 minutes."]
+      },
+      {
+        "recipe": {
+          "id": 11797,
+          "name": "Awesome Broccoli Marinara",
+          "rating": 4.34483,
+          "durationMinutes": 25.0,
+          "servings": 4,
+          "ingredientCount": 5,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 162.0,
+            "protein": 5.50704,
+            "carbohydrates": 15.3123,
+            "fat": 9.67092
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          }
+        ],
+        "missing": ["broccoli floret", "tomato"],
+        "staplesUsed": ["salt and pepper", "olive oil"],
+        "have": 1,
+        "need": 3,
+        "matchRatio": 0.3333333333333333,
+        "score": 0.37181037499999997,
+        "breakdown": {
+          "coverage": 0.3333333333333333,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.6,
+          "quality": 0.8362075
+        },
+        "reasons": ["Uses your garlic.", "You only need to buy broccoli floret and tomato.", "Ready in 25 minutes."]
+      },
+      {
+        "recipe": {
+          "id": 51958,
+          "name": "Chicken with Bouillon",
+          "rating": 4.0,
+          "durationMinutes": 25.0,
+          "servings": 4,
+          "ingredientCount": 3,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 513.0,
+            "protein": 62.575199999999995,
+            "carbohydrates": 0.45675299999999996,
+            "fat": 27.633629999999997
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "chicken breast",
+            "via": "chicken"
+          }
+        ],
+        "missing": ["margarine", "chicken bouillon granule"],
+        "staplesUsed": [],
+        "have": 1,
+        "need": 3,
+        "matchRatio": 0.3333333333333333,
+        "score": 0.36749999999999994,
+        "breakdown": {
+          "coverage": 0.3333333333333333,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.6,
+          "quality": 0.75
+        },
+        "reasons": [
+          "Uses your chicken.",
+          "You only need to buy margarine and chicken bouillon granule.",
+          "Your chicken works for chicken breast."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 103003,
+          "name": "Garlic Roasted Broccoli",
+          "rating": 4.0,
+          "durationMinutes": 30.0,
+          "servings": 4,
+          "ingredientCount": 5,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 207.0,
+            "protein": 8.40573,
+            "carbohydrates": 21.1824,
+            "fat": 12.44046
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          },
+          {
+            "name": "broccoli",
+            "via": null
+          }
+        ],
+        "missing": ["onion powder"],
+        "staplesUsed": ["ground pepper", "olive oil"],
+        "have": 2,
+        "need": 3,
+        "matchRatio": 0.6666666666666666,
+        "score": 0.6375,
+        "breakdown": {
+          "coverage": 0.6666666666666666,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.8,
+          "quality": 0.75
+        },
+        "reasons": ["Uses your garlic and broccoli.", "You only need to buy onion powder.", "Ready in 30 minutes."]
+      },
+      {
+        "recipe": {
+          "id": 195136,
+          "name": "Roasted Broccoli Salad",
+          "rating": 5.0,
+          "durationMinutes": 30.0,
+          "servings": 2,
+          "ingredientCount": 6,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 456.0,
+            "protein": 6.84417,
+            "carbohydrates": 19.16364,
+            "fat": 41.9775
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          },
+          {
+            "name": "broccoli",
+            "via": null
+          }
+        ],
+        "missing": ["lemon juice", "lemon zest"],
+        "staplesUsed": ["ground pepper", "olive oil"],
+        "have": 2,
+        "need": 4,
+        "matchRatio": 0.5,
+        "score": 0.52,
+        "breakdown": {
+          "coverage": 0.5,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.6,
+          "quality": 1.0
+        },
+        "reasons": [
+          "Uses your garlic and broccoli.",
+          "You only need to buy lemon juice and lemon zest.",
+          "Ready in 30 minutes."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 112654,
+          "name": "Grilled Garlic Rabbit",
+          "rating": null,
+          "durationMinutes": 30.0,
+          "servings": 4,
+          "ingredientCount": 2,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 405.0,
+            "protein": 46.332300000000004,
+            "carbohydrates": 8.98203,
+            "fat": 18.78744
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          }
+        ],
+        "missing": ["rabbit"],
+        "staplesUsed": [],
+        "have": 1,
+        "need": 2,
+        "matchRatio": 0.5,
+        "score": 0.5053196470475461,
+        "breakdown": {
+          "coverage": 0.5,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.8,
+          "quality": 0.9063929409509208
+        },
+        "reasons": ["Uses your garlic.", "You only need to buy rabbit.", "Ready in 30 minutes."]
+      },
+      {
+        "recipe": {
+          "id": 108530,
+          "name": "Grandma's Famous Salmon Cakes",
+          "rating": 4.28261,
+          "durationMinutes": 30.0,
+          "servings": 4,
+          "ingredientCount": 5,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 588.0,
+            "protein": 52.717800000000004,
+            "carbohydrates": 4.40913,
+            "fat": 38.9154
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "onion",
+            "via": null
+          }
+        ],
+        "missing": ["egg", "salmon"],
+        "staplesUsed": ["vegetable oil", "ground pepper"],
+        "have": 1,
+        "need": 3,
+        "matchRatio": 0.3333333333333333,
+        "score": 0.37103262499999995,
+        "breakdown": {
+          "coverage": 0.3333333333333333,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.6,
+          "quality": 0.8206525
+        },
+        "reasons": ["Uses your onion.", "You only need to buy egg and salmon.", "Ready in 30 minutes."]
+      },
+      {
+        "recipe": {
+          "id": 49769,
+          "name": "Chicken Italiano",
+          "rating": null,
+          "durationMinutes": 33.0,
+          "servings": 4,
+          "ingredientCount": 6,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 285.0,
+            "protein": 26.60196,
+            "carbohydrates": 32.226,
+            "fat": 4.64196
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "rice",
+            "via": null
+          },
+          {
+            "name": "chicken",
+            "via": null
+          }
+        ],
+        "missing": ["tomato", "basil"],
+        "staplesUsed": ["olive oil", "water"],
+        "have": 2,
+        "need": 4,
+        "matchRatio": 0.5,
+        "score": 0.5153196470475461,
+        "breakdown": {
+          "coverage": 0.5,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.6,
+          "quality": 0.9063929409509208
+        },
+        "reasons": ["Uses your chicken and rice.", "You only need to buy tomato and basil."]
+      },
+      {
+        "recipe": {
+          "id": 119148,
+          "name": "Herb Chicken with Rice",
+          "rating": null,
+          "durationMinutes": 35.0,
+          "servings": 4,
+          "ingredientCount": 4,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 333.0,
+            "protein": 22.43499,
+            "carbohydrates": 42.3771,
+            "fat": 8.13819
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "chicken breast",
+            "via": "chicken"
+          },
+          {
+            "name": "chicken",
+            "via": null
+          }
+        ],
+        "missing": ["margarine"],
+        "staplesUsed": ["water"],
+        "have": 2,
+        "need": 3,
+        "matchRatio": 0.6666666666666666,
+        "score": 0.645319647047546,
+        "breakdown": {
+          "coverage": 0.6666666666666666,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.8,
+          "quality": 0.9063929409509208
+        },
+        "reasons": ["Uses your chicken.", "You only need to buy margarine.", "Your chicken works for chicken breast."]
+      },
+      {
+        "recipe": {
+          "id": 107470,
+          "name": "Gramma's Cream of Broccoli",
+          "rating": 4.1,
+          "durationMinutes": 35.0,
+          "servings": 6,
+          "ingredientCount": 7,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 171.0,
+            "protein": 6.4957199999999995,
+            "carbohydrates": 12.8733,
+            "fat": 10.74744
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "onion",
+            "via": null
+          },
+          {
+            "name": "broccoli",
+            "via": null
+          }
+        ],
+        "missing": ["evaporated milk"],
+        "staplesUsed": ["flour", "salt", "water", "butter"],
+        "have": 2,
+        "need": 3,
+        "matchRatio": 0.6666666666666666,
+        "score": 0.6387499999999999,
+        "breakdown": {
+          "coverage": 0.6666666666666666,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.8,
+          "quality": 0.7749999999999999
+        },
+        "reasons": ["Uses your onion and broccoli.", "You only need to buy evaporated milk."]
+      },
+      {
+        "recipe": {
+          "id": 239766,
+          "name": "Tomato Pepper Sauce",
+          "rating": 4.33333,
+          "durationMinutes": 35.0,
+          "servings": 6,
+          "ingredientCount": 5,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 72.0,
+            "protein": 2.771124,
+            "carbohydrates": 15.2412,
+            "fat": 0.615807
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          },
+          {
+            "name": "onion",
+            "via": null
+          }
+        ],
+        "missing": ["tomato", "red bell pepper"],
+        "staplesUsed": ["salt and pepper"],
+        "have": 2,
+        "need": 4,
+        "matchRatio": 0.5,
+        "score": 0.5116666249999999,
+        "breakdown": {
+          "coverage": 0.5,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.6,
+          "quality": 0.8333325
+        },
+        "reasons": ["Uses your onion and garlic.", "You only need to buy tomato and red bell pepper."]
+      },
+      {
+        "recipe": {
+          "id": 130841,
+          "name": "John's Broccoli and Ziti Casserole",
+          "rating": 2.85714,
+          "durationMinutes": 35.0,
+          "servings": 6,
+          "ingredientCount": 6,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 795.0,
+            "protein": 36.8016,
+            "carbohydrates": 76.761,
+            "fat": 38.0163
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          },
+          {
+            "name": "broccoli",
+            "via": null
+          }
+        ],
+        "missing": ["mozzarella cheese", "ziti pasta"],
+        "staplesUsed": ["salt and pepper", "olive oil"],
+        "have": 2,
+        "need": 4,
+        "matchRatio": 0.5,
+        "score": 0.49321424999999997,
+        "breakdown": {
+          "coverage": 0.5,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.6,
+          "quality": 0.46428499999999995
+        },
+        "reasons": ["Uses your garlic and broccoli.", "You only need to buy mozzarella cheese and ziti pasta."]
+      },
+      {
+        "recipe": {
+          "id": 30709,
+          "name": "Broccoli and Cheese Casserole",
+          "rating": 4.35714,
+          "durationMinutes": 40.0,
+          "servings": 5,
+          "ingredientCount": 4,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 360.0,
+            "protein": 13.54992,
+            "carbohydrates": 43.660799999999995,
+            "fat": 15.293190000000001
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "rice",
+            "via": null
+          },
+          {
+            "name": "broccoli",
+            "via": null
+          }
+        ],
+        "missing": ["nacho cheese sauce"],
+        "staplesUsed": ["water"],
+        "have": 2,
+        "need": 3,
+        "matchRatio": 0.6666666666666666,
+        "score": 0.64196425,
+        "breakdown": {
+          "coverage": 0.6666666666666666,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.8,
+          "quality": 0.8392850000000001
+        },
+        "reasons": ["Uses your rice and broccoli.", "You only need to buy nacho cheese sauce."]
+      },
+      {
+        "recipe": {
+          "id": 21737,
+          "name": "Beets and Greens",
+          "rating": 4.53333,
+          "durationMinutes": 40.0,
+          "servings": 4,
+          "ingredientCount": 5,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 261.0,
+            "protein": 4.47936,
+            "carbohydrates": 27.34773,
+            "fat": 16.2672
+          }
+        },
+        "bucket": "almost_there",
+        "matched": [
+          {
+            "name": "onion",
+            "via": null
+          }
+        ],
+        "missing": ["beet"],
+        "staplesUsed": ["olive oil", "sea salt", "ground pepper"],
+        "have": 1,
+        "need": 2,
+        "matchRatio": 0.5,
+        "score": 0.504166625,
+        "breakdown": {
+          "coverage": 0.5,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.8,
+          "quality": 0.8833325000000001
+        },
+        "reasons": ["Uses your onion.", "You only need to buy beet."]
+      }
+    ],
+    "shoppingNeeded": [
+      {
+        "recipe": {
+          "id": 239203,
+          "name": "Tomato and Bean Soup",
+          "rating": null,
+          "durationMinutes": 7.0,
+          "servings": 4,
+          "ingredientCount": 9,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 195.0,
+            "protein": 5.85567,
+            "carbohydrates": 28.49184,
+            "fat": 8.56503
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "onion",
+            "via": null
+          }
+        ],
+        "missing": ["ketchup", "pepper sauce", "baked bean", "whole tomato"],
+        "staplesUsed": ["vegetable oil", "salt and pepper", "water", "butter"],
+        "have": 1,
+        "need": 5,
+        "matchRatio": 0.2,
+        "score": 0.23531964704754604,
+        "breakdown": {
+          "coverage": 0.2,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.19999999999999996,
+          "quality": 0.9063929409509208
+        },
+        "reasons": [
+          "Uses your onion.",
+          "You need 4 more ingredients: ketchup, pepper sauce, baked bean and 1 more.",
+          "Ready in 7 minutes."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 150307,
+          "name": "Microwave Chicken Teriyaki",
+          "rating": 3.75,
+          "durationMinutes": 10.0,
+          "servings": 1,
+          "ingredientCount": 5,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 381.0,
+            "protein": 39.2286,
+            "carbohydrates": 49.8558,
+            "fat": 3.41118
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "chicken breast",
+            "via": "chicken"
+          }
+        ],
+        "missing": ["soy sauce", "garlic powder", "ketchup"],
+        "staplesUsed": ["white sugar"],
+        "have": 1,
+        "need": 4,
+        "matchRatio": 0.25,
+        "score": 0.284375,
+        "breakdown": {
+          "coverage": 0.25,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.4,
+          "quality": 0.6875
+        },
+        "reasons": [
+          "Uses your chicken.",
+          "You need 3 more ingredients: soy sauce, garlic powder and ketchup.",
+          "Your chicken works for chicken breast."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 176590,
+          "name": "Pig Burger",
+          "rating": 4.90909,
+          "durationMinutes": 10.0,
+          "servings": 1,
+          "ingredientCount": 7,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 729.0,
+            "protein": 39.3276,
+            "carbohydrates": 45.306,
+            "fat": 42.3528
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "chicken breast",
+            "via": "chicken"
+          }
+        ],
+        "missing": ["bacon", "lettuce", "guacamole", "tomato", "bread", "herb tea"],
+        "staplesUsed": [],
+        "have": 1,
+        "need": 7,
+        "matchRatio": 0.14285714285714285,
+        "score": 0.17457791071428572,
+        "breakdown": {
+          "coverage": 0.14285714285714285,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.0,
+          "quality": 0.9772725
+        },
+        "reasons": [
+          "Uses your chicken.",
+          "You need 6 more ingredients: bacon, lettuce, guacamole and 3 more.",
+          "Your chicken works for chicken breast."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 230216,
+          "name": "Sweet 'n Sour Glazed Chicken",
+          "rating": 4.0,
+          "durationMinutes": 10.0,
+          "servings": 8,
+          "ingredientCount": 8,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 267.0,
+            "protein": 40.0899,
+            "carbohydrates": 19.39371,
+            "fat": 2.170938
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "chicken tender",
+            "via": "chicken"
+          }
+        ],
+        "missing": [
+          "soy sauce",
+          "cornstarch",
+          "ground ginger",
+          "ketchup",
+          "brown sugar",
+          "pineapple chunk",
+          "cider vinegar"
+        ],
+        "staplesUsed": [],
+        "have": 1,
+        "need": 8,
+        "matchRatio": 0.125,
+        "score": 0.15250000000000002,
+        "breakdown": {
+          "coverage": 0.125,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.0,
+          "quality": 0.75
+        },
+        "reasons": [
+          "Uses your chicken.",
+          "You need 7 more ingredients: soy sauce, cornstarch, ground ginger and 4 more.",
+          "Your chicken works for chicken tender."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 19491,
+          "name": "BBQ Chicken Tortilla Pizza",
+          "rating": 5.0,
+          "durationMinutes": 15.0,
+          "servings": 1,
+          "ingredientCount": 6,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 384.0,
+            "protein": 38.9973,
+            "carbohydrates": 32.1222,
+            "fat": 14.46096
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "cooked chicken",
+            "via": "chicken"
+          },
+          {
+            "name": "red onion",
+            "via": "onion"
+          }
+        ],
+        "missing": ["barbecue sauce", "cilantro", "whole wheat tortilla", "low fat mozzarella cheese"],
+        "staplesUsed": [],
+        "have": 2,
+        "need": 6,
+        "matchRatio": 0.3333333333333333,
+        "score": 0.36,
+        "breakdown": {
+          "coverage": 0.3333333333333333,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.19999999999999996,
+          "quality": 1.0
+        },
+        "reasons": [
+          "Uses your chicken and onion.",
+          "You need 4 more ingredients: barbecue sauce, cilantro, whole wheat tortilla and 1 more.",
+          "Your chicken works for cooked chicken."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 31326,
+          "name": "Broccoli With Lemon Almond Butter",
+          "rating": 4.12245,
+          "durationMinutes": 15.0,
+          "servings": 4,
+          "ingredientCount": 5,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 492.0,
+            "protein": 10.677,
+            "carbohydrates": 20.19975,
+            "fat": 43.862399999999994
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "broccoli",
+            "via": null
+          }
+        ],
+        "missing": ["lemon zest", "lemon juice", "blanched slivered almond"],
+        "staplesUsed": ["butter"],
+        "have": 1,
+        "need": 4,
+        "matchRatio": 0.25,
+        "score": 0.289030625,
+        "breakdown": {
+          "coverage": 0.25,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.4,
+          "quality": 0.7806124999999999
+        },
+        "reasons": [
+          "Uses your broccoli.",
+          "You need 3 more ingredients: lemon zest, lemon juice and blanched slivered almond.",
+          "Ready in 15 minutes."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 178643,
+          "name": "Pizza Stix",
+          "rating": 4.41176,
+          "durationMinutes": 15.0,
+          "servings": 24,
+          "ingredientCount": 7,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 1089.0,
+            "protein": 52.455,
+            "carbohydrates": 18.754830000000002,
+            "fat": 88.49940000000001
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          }
+        ],
+        "missing": ["egg roll wrapper", "mushroom", "marinara sauce", "string cheese", "pepperoni sausage"],
+        "staplesUsed": ["oil"],
+        "have": 1,
+        "need": 6,
+        "matchRatio": 0.16666666666666666,
+        "score": 0.182647,
+        "breakdown": {
+          "coverage": 0.16666666666666666,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.0,
+          "quality": 0.85294
+        },
+        "reasons": [
+          "Uses your garlic.",
+          "You need 5 more ingredients: egg roll wrapper, mushroom, marinara sauce and 2 more.",
+          "Ready in 15 minutes."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 112628,
+          "name": "Grilled Garlic and Herb Shrimp",
+          "rating": 4.43182,
+          "durationMinutes": 15.0,
+          "servings": 4,
+          "ingredientCount": 9,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 384.0,
+            "protein": 43.3491,
+            "carbohydrates": 11.69739,
+            "fat": 18.0048
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          }
+        ],
+        "missing": ["lemon juice", "dried basil leaf", "brown sugar", "ground paprika", "seasoning blend", "shrimp"],
+        "staplesUsed": ["olive oil", "ground pepper"],
+        "have": 1,
+        "need": 7,
+        "matchRatio": 0.14285714285714285,
+        "score": 0.16861203571428574,
+        "breakdown": {
+          "coverage": 0.14285714285714285,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.0,
+          "quality": 0.857955
+        },
+        "reasons": [
+          "Uses your garlic.",
+          "You need 6 more ingredients: lemon juice, dried basil leaf, brown sugar and 3 more.",
+          "Ready in 15 minutes."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 9165,
+          "name": "Asian Marinated Asparagus",
+          "rating": 5.0,
+          "durationMinutes": 15.0,
+          "servings": 6,
+          "ingredientCount": 11,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 126.0,
+            "protein": 4.962,
+            "carbohydrates": 14.238780000000002,
+            "fat": 6.9036599999999995
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          }
+        ],
+        "missing": [
+          "soy sauce",
+          "cayenne pepper",
+          "ginger",
+          "sesame oil",
+          "rice vinegar",
+          "sesame seed",
+          "asparagus",
+          "agave nectar"
+        ],
+        "staplesUsed": ["vegetable oil", "ice cube"],
+        "have": 1,
+        "need": 9,
+        "matchRatio": 0.1111111111111111,
+        "score": 0.15666666666666668,
+        "breakdown": {
+          "coverage": 0.1111111111111111,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.0,
+          "quality": 1.0
+        },
+        "reasons": [
+          "Uses your garlic.",
+          "You need 8 more ingredients: soy sauce, cayenne pepper, ginger and 5 more.",
+          "Ready in 15 minutes."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 15290,
+          "name": "Baked Potato Latkes",
+          "rating": 5.0,
+          "durationMinutes": 20.0,
+          "servings": 5,
+          "ingredientCount": 8,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 291.0,
+            "protein": 7.072229999999999,
+            "carbohydrates": 34.1601,
+            "fat": 14.67819
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          },
+          {
+            "name": "white onion",
+            "via": "onion"
+          }
+        ],
+        "missing": ["egg", "potato", "peppercorn"],
+        "staplesUsed": ["flour", "salt", "olive oil"],
+        "have": 2,
+        "need": 5,
+        "matchRatio": 0.4,
+        "score": 0.43,
+        "breakdown": {
+          "coverage": 0.4,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.4,
+          "quality": 1.0
+        },
+        "reasons": [
+          "Uses your onion and garlic.",
+          "You need 3 more ingredients: egg, potato and peppercorn.",
+          "Your onion works for white onion."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 31321,
+          "name": "Broccoli with Garlic Butter and Cashews",
+          "rating": 4.58124,
+          "durationMinutes": 20.0,
+          "servings": 6,
+          "ingredientCount": 8,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 381.0,
+            "protein": 10.419989999999999,
+            "carbohydrates": 26.969369999999998,
+            "fat": 29.012520000000002
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          },
+          {
+            "name": "broccoli",
+            "via": null
+          }
+        ],
+        "missing": ["soy sauce", "brown sugar", "white vinegar", "cashew"],
+        "staplesUsed": ["butter", "ground pepper"],
+        "have": 2,
+        "need": 6,
+        "matchRatio": 0.3333333333333333,
+        "score": 0.3547655,
+        "breakdown": {
+          "coverage": 0.3333333333333333,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.19999999999999996,
+          "quality": 0.89531
+        },
+        "reasons": [
+          "Uses your garlic and broccoli.",
+          "You need 4 more ingredients: soy sauce, brown sugar, white vinegar and 1 more.",
+          "Ready in 20 minutes."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 12379,
+          "name": "Bachelors Flamin' Hot Mexican Bean Dip",
+          "rating": 3.5,
+          "durationMinutes": 20.0,
+          "servings": 12,
+          "ingredientCount": 7,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 381.0,
+            "protein": 19.86525,
+            "carbohydrates": 23.330129999999997,
+            "fat": 23.792099999999998
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          },
+          {
+            "name": "onion",
+            "via": null
+          }
+        ],
+        "missing": ["cheese dip", "green tomato", "jalapeno pepper", "black bean"],
+        "staplesUsed": ["olive oil"],
+        "have": 2,
+        "need": 6,
+        "matchRatio": 0.3333333333333333,
+        "score": 0.34125,
+        "breakdown": {
+          "coverage": 0.3333333333333333,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.19999999999999996,
+          "quality": 0.625
+        },
+        "reasons": [
+          "Uses your onion and garlic.",
+          "You need 4 more ingredients: cheese dip, green tomato, jalapeno pepper and 1 more.",
+          "Ready in 20 minutes."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 79806,
+          "name": "Delicious Pizza Sauce Recipe",
+          "rating": 5.0,
+          "durationMinutes": 20.0,
+          "servings": 4,
+          "ingredientCount": 6,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 186.0,
+            "protein": 5.10699,
+            "carbohydrates": 21.88716,
+            "fat": 10.79766
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          }
+        ],
+        "missing": ["parmesan cheese", "tomato", "basil"],
+        "staplesUsed": ["ground pepper", "olive oil"],
+        "have": 1,
+        "need": 4,
+        "matchRatio": 0.25,
+        "score": 0.3,
+        "breakdown": {
+          "coverage": 0.25,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.4,
+          "quality": 1.0
+        },
+        "reasons": [
+          "Uses your garlic.",
+          "You need 3 more ingredients: parmesan cheese, tomato and basil.",
+          "Ready in 20 minutes."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 33845,
+          "name": "Bush's Savory Stewed Tomatoes",
+          "rating": null,
+          "durationMinutes": 20.0,
+          "servings": 4,
+          "ingredientCount": 4,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 171.0,
+            "protein": 8.56866,
+            "carbohydrates": 26.30943,
+            "fat": 2.41371
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "onion",
+            "via": null
+          }
+        ],
+        "missing": ["bacon", "pea", "tomato"],
+        "staplesUsed": [],
+        "have": 1,
+        "need": 4,
+        "matchRatio": 0.25,
+        "score": 0.29531964704754604,
+        "breakdown": {
+          "coverage": 0.25,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.4,
+          "quality": 0.9063929409509208
+        },
+        "reasons": ["Uses your onion.", "You need 3 more ingredients: bacon, pea and tomato.", "Ready in 20 minutes."]
+      },
+      {
+        "recipe": {
+          "id": 232422,
+          "name": "Tahini Chicken",
+          "rating": 5.0,
+          "durationMinutes": 20.0,
+          "servings": 2,
+          "ingredientCount": 11,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 456.0,
+            "protein": 36.4887,
+            "carbohydrates": 25.725030000000004,
+            "fat": 24.11049
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          },
+          {
+            "name": "chicken breast",
+            "via": "chicken"
+          }
+        ],
+        "missing": ["soy sauce", "honey", "chicken bouillon", "ginger", "tahini", "as desired"],
+        "staplesUsed": ["water", "butter", "flour"],
+        "have": 2,
+        "need": 8,
+        "matchRatio": 0.25,
+        "score": 0.28,
+        "breakdown": {
+          "coverage": 0.25,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.0,
+          "quality": 1.0
+        },
+        "reasons": [
+          "Uses your chicken and garlic.",
+          "You need 6 more ingredients: soy sauce, honey, chicken bouillon and 3 more.",
+          "Your chicken works for chicken breast."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 9105,
+          "name": "Asian Grilled Halibut Steaks",
+          "rating": 5.0,
+          "durationMinutes": 20.0,
+          "servings": 4,
+          "ingredientCount": 7,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 456.0,
+            "protein": 52.659000000000006,
+            "carbohydrates": 17.35527,
+            "fat": 18.54195
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          }
+        ],
+        "missing": ["lemon juice", "soy sauce", "brown sugar", "halibut steak"],
+        "staplesUsed": ["butter", "ground pepper"],
+        "have": 1,
+        "need": 5,
+        "matchRatio": 0.2,
+        "score": 0.24,
+        "breakdown": {
+          "coverage": 0.2,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.19999999999999996,
+          "quality": 1.0
+        },
+        "reasons": [
+          "Uses your garlic.",
+          "You need 4 more ingredients: lemon juice, soy sauce, brown sugar and 1 more.",
+          "Ready in 20 minutes."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 86831,
+          "name": "Easy Lemon Chicken",
+          "rating": 3.5,
+          "durationMinutes": 20.0,
+          "servings": 4,
+          "ingredientCount": 11,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 285.0,
+            "protein": 39.753,
+            "carbohydrates": 11.517240000000001,
+            "fat": 8.359290000000001
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          },
+          {
+            "name": "chicken breast",
+            "via": "chicken"
+          }
+        ],
+        "missing": [
+          "lemon juice",
+          "cornstarch",
+          "no calorie sweetener",
+          "ginger",
+          "low sodium soy sauce",
+          "fat-free chicken broth",
+          "red bell pepper",
+          "green bell pepper"
+        ],
+        "staplesUsed": ["vegetable oil"],
+        "have": 2,
+        "need": 10,
+        "matchRatio": 0.2,
+        "score": 0.23125,
+        "breakdown": {
+          "coverage": 0.2,
+          "fridgeShare": 0.4,
+          "fewMissing": 0.0,
+          "quality": 0.625
+        },
+        "reasons": [
+          "Uses your chicken and garlic.",
+          "You need 8 more ingredients: lemon juice, cornstarch, no calorie sweetener and 5 more.",
+          "Your chicken works for chicken breast."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 17844,
+          "name": "Bandito Baked Beans",
+          "rating": 5.0,
+          "durationMinutes": 20.0,
+          "servings": 6,
+          "ingredientCount": 7,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 219.0,
+            "protein": 5.55933,
+            "carbohydrates": 40.271100000000004,
+            "fat": 4.74576
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "onion",
+            "via": null
+          }
+        ],
+        "missing": ["molasses", "picante sauce", "spicy brown mustard", "black bean", "pork and bean"],
+        "staplesUsed": ["vegetable oil"],
+        "have": 1,
+        "need": 6,
+        "matchRatio": 0.16666666666666666,
+        "score": 0.19,
+        "breakdown": {
+          "coverage": 0.16666666666666666,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.0,
+          "quality": 1.0
+        },
+        "reasons": [
+          "Uses your onion.",
+          "You need 5 more ingredients: molasses, picante sauce, spicy brown mustard and 2 more.",
+          "Ready in 20 minutes."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 8585,
+          "name": "Artichoke Hummus",
+          "rating": 5.0,
+          "durationMinutes": 20.0,
+          "servings": 12,
+          "ingredientCount": 10,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 243.0,
+            "protein": 11.40894,
+            "carbohydrates": 37.9413,
+            "fat": 5.57181
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          }
+        ],
+        "missing": ["lemon juice", "tahini", "ground cumin", "basil", "artichoke heart", "cannellini bean"],
+        "staplesUsed": ["salt", "olive oil", "water"],
+        "have": 1,
+        "need": 7,
+        "matchRatio": 0.14285714285714285,
+        "score": 0.1757142857142857,
+        "breakdown": {
+          "coverage": 0.14285714285714285,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.0,
+          "quality": 1.0
+        },
+        "reasons": [
+          "Uses your garlic.",
+          "You need 6 more ingredients: lemon juice, tahini, ground cumin and 3 more.",
+          "Ready in 20 minutes."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 233346,
+          "name": "Tarragon Chicken Salad",
+          "rating": 4.57143,
+          "durationMinutes": 20.0,
+          "servings": 6,
+          "ingredientCount": 8,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 342.0,
+            "protein": 47.058899999999994,
+            "carbohydrates": 7.769159999999999,
+            "fat": 12.43062
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "chicken meat",
+            "via": "chicken"
+          }
+        ],
+        "missing": [
+          "celery",
+          "chive",
+          "dried tarragon",
+          "blanched slivered almond",
+          "reduced fat ice cream",
+          "low fat plain yogurt"
+        ],
+        "staplesUsed": ["salt and pepper"],
+        "have": 1,
+        "need": 7,
+        "matchRatio": 0.14285714285714285,
+        "score": 0.17035716071428572,
+        "breakdown": {
+          "coverage": 0.14285714285714285,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.0,
+          "quality": 0.8928575000000001
+        },
+        "reasons": [
+          "Uses your chicken.",
+          "You need 6 more ingredients: celery, chive, dried tarragon and 3 more.",
+          "Your chicken works for chicken meat."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 8933,
+          "name": "Asian Chicken and Rice Lettuce Wraps",
+          "rating": 5.0,
+          "durationMinutes": 20.0,
+          "servings": 4,
+          "ingredientCount": 8,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 294.0,
+            "protein": 23.83947,
+            "carbohydrates": 34.3545,
+            "fat": 6.5819399999999995
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "jasmine rice",
+            "via": "rice"
+          }
+        ],
+        "missing": [
+          "celery",
+          "green onion",
+          "carrot",
+          "ground chicken",
+          "stir fry oil",
+          "water chestnut",
+          "romaine lettuce"
+        ],
+        "staplesUsed": [],
+        "have": 1,
+        "need": 8,
+        "matchRatio": 0.125,
+        "score": 0.165,
+        "breakdown": {
+          "coverage": 0.125,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.0,
+          "quality": 1.0
+        },
+        "reasons": [
+          "Uses your rice.",
+          "You need 7 more ingredients: celery, green onion, carrot and 4 more.",
+          "Your rice works for jasmine rice."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 7215,
+          "name": "Apple Tomato Salsa",
+          "rating": 5.0,
+          "durationMinutes": 20.0,
+          "servings": 8,
+          "ingredientCount": 10,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 84.0,
+            "protein": 2.486508,
+            "carbohydrates": 19.89207,
+            "fat": 0.828837
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          }
+        ],
+        "missing": ["white vinegar", "lime juice", "chive", "cilantro", "basil", "tomato", "apple", "jicama"],
+        "staplesUsed": ["salt"],
+        "have": 1,
+        "need": 9,
+        "matchRatio": 0.1111111111111111,
+        "score": 0.15666666666666668,
+        "breakdown": {
+          "coverage": 0.1111111111111111,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.0,
+          "quality": 1.0
+        },
+        "reasons": [
+          "Uses your garlic.",
+          "You need 8 more ingredients: white vinegar, lime juice, chive and 5 more.",
+          "Ready in 20 minutes."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 232407,
+          "name": "Tahini-Battered Tofu",
+          "rating": 2.25,
+          "durationMinutes": 20.0,
+          "servings": 4,
+          "ingredientCount": 7,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 303.0,
+            "protein": 20.11935,
+            "carbohydrates": 19.238220000000002,
+            "fat": 18.94449
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "garlic",
+            "via": null
+          }
+        ],
+        "missing": ["soy sauce", "whole wheat flour", "tahini", "egg", "tofu"],
+        "staplesUsed": ["water"],
+        "have": 1,
+        "need": 6,
+        "matchRatio": 0.16666666666666666,
+        "score": 0.155625,
+        "breakdown": {
+          "coverage": 0.16666666666666666,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.0,
+          "quality": 0.3125
+        },
+        "reasons": [
+          "Uses your garlic.",
+          "You need 5 more ingredients: soy sauce, whole wheat flour, tahini and 2 more.",
+          "Ready in 20 minutes."
+        ]
+      },
+      {
+        "recipe": {
+          "id": 218696,
+          "name": "Spicy Pakistani Zucchini",
+          "rating": 4.33333,
+          "durationMinutes": 20.0,
+          "servings": 5,
+          "ingredientCount": 13,
+          "portionGrams": 300,
+          "perPortion": {
+            "kcal": 147.0,
+            "protein": 3.6226200000000004,
+            "carbohydrates": 15.507390000000001,
+            "fat": 9.15189
+          }
+        },
+        "bucket": "shopping_needed",
+        "matched": [
+          {
+            "name": "onion",
+            "via": null
+          }
+        ],
+        "missing": [
+          "chili powder",
+          "garlic powder",
+          "plain yogurt",
+          "ground turmeric",
+          "whole clove",
+          "ground coriander seed",
+          "tomato",
+          "whole peppercorn",
+          "zucchini"
+        ],
+        "staplesUsed": ["salt", "water", "cooking oil"],
+        "have": 1,
+        "need": 10,
+        "matchRatio": 0.1,
+        "score": 0.14166662500000002,
+        "breakdown": {
+          "coverage": 0.1,
+          "fridgeShare": 0.2,
+          "fewMissing": 0.0,
+          "quality": 0.8333325
+        },
+        "reasons": [
+          "Uses your onion.",
+          "You need 9 more ingredients: chili powder, garlic powder, plain yogurt and 6 more.",
+          "Ready in 20 minutes."
+        ]
+      }
+    ]
+  },
+  "applied": {
+    "values": {
+      "portionGrams": 300,
+      "maxDurationMinutes": 45,
+      "kcal": {
+        "minimum": null,
+        "maximum": null
+      },
+      "protein": {
+        "minimum": null,
+        "maximum": null
+      },
+      "carbohydrates": {
+        "minimum": null,
+        "maximum": null
+      },
+      "fat": {
+        "minimum": null,
+        "maximum": null
+      },
+      "excludedIngredients": [],
+      "minServings": null
+    },
+    "labels": ["ready in 45 min or less"]
+  },
+  "suggestions": [],
+  "scoring": {
+    "weights": {
+      "coverage": 0.6,
+      "fridgeShare": 0.2,
+      "fewMissing": 0.15,
+      "quality": 0.05
+    }
+  }
+}

@@ -11,50 +11,86 @@ A local demo of a food-recipe recommender, built for a Master's project. It cove
 
 A hybrid (content + a small rating weight) and two yardsticks (random, highest rated) run alongside. There is no collaborative filtering: the data has no users (see *How it works → For researchers* in the app).
 
-**My kitchen** keeps your recent fridge searches (with the recipes you opened) and your saved weekly plans. Pick a role in the header: **User** or **Admin** saves, **Guest** (the default) saves nothing. There is no password, and the data stays in this browser for now; Phase 2 moves it to SQLite (D51, D52, [`docs/USER_DATA_PLAN.md`](docs/USER_DATA_PLAN.md)). User and Admin can also rate a recipe from 1 to 5 stars in the fridge recipe drawer and on the recipe page; the stars are stored per role for the Phase 2 personalisation and change no ranking today (D70, [`docs/USER_RATINGS_PLAN.md`](docs/USER_RATINGS_PLAN.md)).
+**My kitchen** keeps your recent fridge searches (with the recipes you opened) and your saved weekly plans. Pick a role in the header: **User** or **Admin** saves, **Guest** (the default) saves nothing. There is no password; the server keeps the data in SQLite (D51, D52, [`docs/USER_DATA_PLAN.md`](docs/USER_DATA_PLAN.md)). User and Admin can also rate a recipe from 1 to 5 stars in the fridge recipe drawer and on the recipe page; the stars are stored per role for the Phase 2 personalisation and change no ranking today (D70, [`docs/USER_RATINGS_PLAN.md`](docs/USER_RATINGS_PLAN.md)).
 
-**This is the Phase 1 preview (D47).** The app answers every request itself, from a fixed sample of 728 real recipes and simplified versions of the methods, and every page shows a **Preview data** badge. The whole data set is imported into SQLite (`data/app.db`); the app reads the 728 preview recipes from there (D53). The full recommendation service, the whole data set (58,424 recipes) and the evaluation are Phase 2: see [`docs/PHASE2_PLAN.md`](docs/PHASE2_PLAN.md).
+**The app runs on Flask (D76).** A Python package, `recipe_app/`, answers every `/api/*` call and serves the pages, which are a static export of the Next.js site in `frontend/`. It uses all 58,424 recipes, with the simplified Phase 1 versions of the methods (D47). The full recommendation service and the evaluation are Phase 2: see [`docs/PHASE2_PLAN.md`](docs/PHASE2_PLAN.md). The course server runs it at <https://recsys.uni-regensburg.de/group98> (university network or VPN).
 
 ## Quick start (Windows, PowerShell)
 
-Needs Node.js 22 or later and [uv](https://docs.astral.sh/uv/) (`winget install astral-sh.uv`). uv downloads Python 3.12 and the cleaning packages on first use.
+Needs Python 3.14 (`py -3.14`), Node.js 22 or later and [uv](https://docs.astral.sh/uv/) (`winget install astral-sh.uv`). uv downloads Python 3.12 and the cleaning packages on first use.
 
 ```powershell
 npm install
 ```
 
 ```powershell
-npm run data:rebuild
+npm run setup:python
 ```
 
 ```powershell
 npm run dev
 ```
 
-Then open <http://localhost:3000>. `npm install` installs the web dependencies and the knowledge map tools in `tools/knowledge-map/`. `data:rebuild` backs up `data/app.db`, cleans `Requirements/all_recipe.csv` with the Python pipeline in `data-cleaning/` (about 1 minute) and imports the cleaned file into `data/app.db` (about 30 s). `dev` starts the Next.js app on :3000. Run `data:rebuild` again whenever you want a fresh copy of the data set; it rebuilds only the `dataset_*` tables. If the import has not run, every API call answers 503 with a message that says to run it.
+Then open <http://localhost:3000>. `npm install` installs the web dependencies and the knowledge map tools in `tools/knowledge-map/`. `setup:python` makes `.venv` with Flask, pydantic and pytest. `dev` starts Flask on :5000 and the Next.js dev server on :3000, which passes `/api/*` on to Flask (`FLASK_DEV_URL` in `web/.env.example`).
+
+The data set and the pages are in git, so the app runs without rebuilding them. Rebuild them only after a change:
+
+| After you change | Run |
+|---|---|
+| the CSV or the cleaning rules | `npm run data:rebuild`, then `npm run data:export` |
+| anything in `web/` | `npm run build:frontend` |
+
+`data:rebuild` cleans `Requirements/all_recipe.csv` with the Python pipeline in `data-cleaning/` (about 1 minute) and imports it into `data/app.db` (about 30 s). `data:export` copies the columns the app reads into `dataset/recipes.sqlite.gz` and writes `dataset/manifest.json`. `build:frontend` builds the static site and copies it to `frontend/`.
+
+To run the app the way the server does, under a URL prefix and without Node:
+
+```powershell
+$env:RECSYS_URL_PREFIX = "/group98"; .venv\Scripts\python.exe app.py
+```
+
+Then open <http://127.0.0.1:5000/group98/>. Without `RECSYS_URL_PREFIX` the app is at <http://127.0.0.1:5000/>.
 
 Behind a corporate proxy, point Node at your CA bundle with `$env:NODE_EXTRA_CA_CERTS = "C:\path\to\ca.pem"`. Leave HTTPS verification on.
+
+## Deployment
+
+The course server (Apache2 + mod_wsgi, Python 3.14, one process with a few threads) installs `requirements.txt`, imports `app` from `app.py` and serves it under `/group98`. Every push to `main` deploys. The template's checklist, item by item:
+
+| Checklist item | How this repo meets it |
+|---|---|
+| `app.py` at the root exposes `app` | `app = create_app()`; `app.run()` only under `if __name__ == "__main__"` |
+| `requirements.txt` installs on Python 3.14 | `Flask`, `pydantic`, `pyuca`, pinned; every one has a Python 3.14 Linux wheel |
+| `.gitignore` | ignores `.venv/`, `data/`, caches and `.env` |
+| No hard-coded URL prefix | the pages are built with the placeholder `/__recsys_base__`, which Flask replaces with the request's `SCRIPT_NAME`; API calls and links use it too |
+| Paths from `__file__` | `recipe_app/settings.py` finds `frontend/`, `dataset/` and the migrations from the package folder |
+| Persistent data in `RECSYS_DATA_DIR` | `user-data.db` (saved searches, plans, ratings, log) and the unpacked data set; defaults to `data/` |
+| SQLite tables created by the app | the `app_*` and `kb_*` tables are created on start by the migrations in `recipe_app/user_data/migrations/` |
+| No external calls or downloads | the data set ships in the repo; the pages load no fonts or scripts from other sites |
+| No extra servers or ports, debug off | one WSGI app; `debug` is never on outside `npm run dev` |
+| Logging | the `logging` module, to the server's error log |
+
+On the first start the app unpacks `dataset/recipes.sqlite.gz` (24 MB) into `RECSYS_DATA_DIR/dataset/` after checking its SHA-256 against the manifest, then opens it read-only. That takes about 5 s; later starts reuse the file. The process uses about 325 MB of memory. The GitHub workflow `.github/workflows/flask-app.yml` installs `requirements.txt` on Linux with Python 3.14, imports the app as mod_wsgi does and loads the pages under `/group98`.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  browser["Browser<br/>Next.js pages, TanStack Query"] -->|"/api/* same origin"| bff["Route handlers :3000<br/>zod request validation, error shape"]
-  bff --> engine["Preview engine<br/>simplified knowledge-based, content-based,<br/>hybrid, yardsticks, planners, relaxations"]
-  engine --> repos["Repositories<br/>web/src/lib/server/data/"]
-  repos --> sqlite[("SQLite data/app.db<br/>58,424 recipes; app reads the 728-recipe preview sample<br/>saved data, interaction log, knowledge base")]
-  bff -->|"/api/me/*"| userstore["SqliteUserDataStore<br/>web/src/lib/server/user-data/"]
-  userstore --> sqlite
-  csv[["Requirements/all_recipe.csv"]] -->|"npm run data:rebuild (Python): clean"| clean[["data/clean/<br/>recipes.clean.jsonl"]]
-  clean -->|"npm run data:rebuild (Python): back up and import"| sqlite
-  bff -.->|"Phase 2"| api["Recommendation service<br/>FastAPI + SQLite"]
+  browser["Browser<br/>static pages, TanStack Query"] -->|"pages and /api/*, same origin"| flask["Flask app.py<br/>recipe_app/: pydantic validation, error shape"]
+  flask -->|"pages"| frontend[["frontend/<br/>static export of web/"]]
+  flask --> engine["Engine recipe_app/engine/<br/>simplified knowledge-based, content-based,<br/>hybrid, yardsticks, planners, relaxations"]
+  engine --> dataset[("dataset/recipes.sqlite.gz<br/>58,424 recipes, read-only")]
+  flask -->|"/api/me/*, /api/admin/*"| userdata["recipe_app/user_data/"]
+  userdata --> userdb[("RECSYS_DATA_DIR/user-data.db<br/>saved data, interaction log, knowledge base")]
+  csv[["Requirements/all_recipe.csv"]] -->|"npm run data:rebuild"| appdb[("data/app.db<br/>all cleaned tables")]
+  appdb -->|"npm run data:export"| dataset
+  flask -.->|"Phase 2"| api["Recommendation service"]
 ```
 
-- `web/`: Next.js 16 (App Router, TypeScript strict), Tailwind v4, shadcn/ui, Recharts. The browser only talks to `/api/*` on the same origin. All visible text lives in `web/src/content/`.
-- `web/src/lib/user-data/`: the `UserDataStore` interface for saved searches and plans per role, and `ApiUserDataStore`, which calls `/api/me/*`. `web/src/lib/server/user-data/`: `SqliteUserDataStore`, which keeps them in SQLite with an interaction log.
-- `data-cleaning/`: all data tools, in Python: cleaning, backup and import in one command (`npm run data:rebuild`, steps in `clean_and_import.py`), plus the review loop, with the rule files in `data-cleaning/rules/`; see [`data-cleaning/README.md`](data-cleaning/README.md).
-- `web/src/lib/server/data/`: the Drizzle schema and the repositories that read the data set from SQLite (server-only; no SQL in routes or components). The `dataset_*` tables are defined here and created by the migrations in `web/drizzle/dataset/`, which the Python import runs.
-- `web/src/lib/server/preview/`: the preview engine. It follows the API contract in `web/src/lib/api/openapi.json` and gives the same reasons and change suggestions as the full service, so Phase 2 can swap it out without touching the pages.
+- `app.py` and `recipe_app/`: the Flask app. `engine/` holds the methods and the queries on the data set, `api/` the routes, `user_data/` the saved data and the Admin pages, `site.py` serves the static pages. It follows the API contract in `web/src/lib/api/openapi.json`.
+- `web/`: Next.js 16 (App Router, TypeScript strict), Tailwind v4, shadcn/ui, Recharts, built as a static export (`output: "export"`). The browser only talks to `/api/*` on the same origin. All visible text lives in `web/src/content/`. A recipe's page is `/recipes/view?id=<id>`, because a static export cannot have a page per recipe.
+- `frontend/`: the built pages, in git, because the server has no Node.
+- `dataset/`: the data set the app reads, in git: the tables and columns the app uses, gzipped, with a manifest of row counts and the SHA-256.
+- `data-cleaning/`: all data tools, in Python: cleaning, backup and import in one command (`npm run data:rebuild`, steps in `clean_and_import.py`), the export for the app (`npm run data:export`, `export_dataset.py`) and the review loop, with the rule files in `data-cleaning/rules/` and the migrations of the `dataset_*` tables in `data-cleaning/migrations/`; see [`data-cleaning/README.md`](data-cleaning/README.md).
 
 ## Data in SQLite
 
@@ -64,6 +100,8 @@ One command, `npm run data:rebuild`, runs the whole pipeline in Python (`data-cl
 2. **Back up and import (step 8)** backs up `data/app.db` to `data/backups/`, reads the cleaned files back with the same pydantic models, and writes everything in one transaction. It refuses to run if the cleaned files were made from another CSV or other rules, or were edited by hand (SHA-256 checks). A failed import leaves the previous data in place, and the import stops if it would change any `app_*` or `kb_*` table or orphan a saved recipe. Names are ranked with the Unicode Collation Algorithm, the same order as the app's `localeCompare`.
 
 Lossy cleaning keeps the raw value next to the clean one, and every raw ingredient entry is kept in `dataset_recipe_ingredient_sources`.
+
+`npm run data:export` then writes the part the app reads to `dataset/recipes.sqlite.gz`: every recipe and ingredient, without the raw ingredient entries, the quality flags and `source_category`. The file is the same, byte for byte, each time it is made from the same `data/app.db`.
 
 ```mermaid
 erDiagram
@@ -144,7 +182,7 @@ Every dataset table starts with `dataset_`; the other tables never do, so the im
 
 ## Saved data, interaction log and knowledge base
 
-The same file holds what people enter in the app. The server creates these tables the first time it opens `data/app.db` (migration in `web/drizzle/app/`), so there is no extra setup step. Guests save nothing; Admin and User each have their own rows.
+What people enter in the app is kept in `user-data.db` in `RECSYS_DATA_DIR` (`data/` on your machine). The app creates these tables when it starts (migrations in `recipe_app/user_data/migrations/`), so there is no extra setup step. Saved data in an older `data/app.db` is not copied over. Guests save nothing; Admin and User each have their own rows.
 
 ```mermaid
 erDiagram
@@ -221,7 +259,7 @@ erDiagram
 
 ### Stored data page (Admin)
 
-Switch the role to **Admin** and open **Stored data** (`/admin`) in the sidebar. Its tabs show the table sizes and most opened recipes, the activity log (filter by role and activity), each role's fridge preferences, saved searches and plans, the recipe features (search by name, preview sample only) and the knowledge base. It only reads. The data comes from `GET /api/admin/*`, which answers 403 unless the header is `x-demo-role: admin`.
+Switch the role to **Admin** and open **Stored data** (`/admin`) in the sidebar. Its tabs show the table sizes and most opened recipes, the activity log (filter by role and activity), each role's fridge preferences, saved searches and plans, the recipe features (search by name, optionally only the recipes the pages use) and the knowledge base. It only reads. The data comes from `GET /api/admin/*`, which answers 403 unless the header is `x-demo-role: admin`.
 
 Decisions: D56–D59 in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
@@ -229,7 +267,8 @@ Decisions: D56–D59 in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 | Command | What it runs |
 |---|---|
-| `npm test` | Vitest: components, copy, the preview engine, the API routes, the knowledge-base synonym groups against the false-friend list and the dataset dictionary, and data checks on `data/app.db` (run `npm run data:rebuild` first): integrity (counts, foreign keys, no orphans) and parity (339 API calls answer exactly as the approved snapshots in `web/src/test/golden/`, recorded again after dish type was removed, D73). The saved-data contract (25 tests, ratings included) runs against the browser store, the SQLite store and the `/api/me` routes; the `/api/admin` routes are checked for status codes, paging and filters; the knowledge-base tables are checked against the code rules |
+| `npm test` | Vitest: components, copy, the API client and the browser store of saved data |
+| `npm run test:api` | pytest for the Flask app: every route, the methods, the saved-data contract (ratings included) and the `/api/admin` routes, the knowledge-base tables against the code rules, the data set (counts, no orphans, numbering), serving the pages under a URL prefix, and parity: 340 API calls on the 728-recipe preview sample answer exactly as the approved snapshots in `tests/golden/`, recorded from the TypeScript version before it was removed (D76) |
 | `npm run lint` | ESLint, Prettier and TypeScript |
 | `npm run test:cleaning` | pytest for the Python data tools: the import (user tables untouched, rollback on failure, the preview sample), reading the cleaned files back, every text and ingredient rule on real examples, the false-friend guard, idempotence (Hypothesis), the rule files, duplicates, the review files and the contract with the import |
 | `npm run lint:cleaning` | Ruff for the Python code |

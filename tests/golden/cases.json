@@ -1,0 +1,3623 @@
+[
+ {
+  "name": "health",
+  "path": "health"
+ },
+ {
+  "name": "stats",
+  "path": "stats"
+ },
+ {
+  "name": "algorithms:",
+  "path": "algorithms"
+ },
+ {
+  "name": "algorithms:pantry",
+  "path": "algorithms?useCase=pantry"
+ },
+ {
+  "name": "algorithms:similar",
+  "path": "algorithms?useCase=similar"
+ },
+ {
+  "name": "algorithms:constraints",
+  "path": "algorithms?useCase=constraints"
+ },
+ {
+  "name": "algorithms:weekly_plan",
+  "path": "algorithms?useCase=weekly_plan"
+ },
+ {
+  "name": "algorithms:group",
+  "path": "algorithms?useCase=group"
+ },
+ {
+  "name": "algorithms:unknown",
+  "path": "algorithms?useCase=unknown"
+ },
+ {
+  "name": "ingredients::10",
+  "path": "ingredients?search=&limit=10"
+ },
+ {
+  "name": "ingredients::50",
+  "path": "ingredients?search=&limit=50"
+ },
+ {
+  "name": "ingredients:egg:10",
+  "path": "ingredients?search=egg&limit=10"
+ },
+ {
+  "name": "ingredients:egg:50",
+  "path": "ingredients?search=egg&limit=50"
+ },
+ {
+  "name": "ingredients:eggs:10",
+  "path": "ingredients?search=eggs&limit=10"
+ },
+ {
+  "name": "ingredients:eggs:50",
+  "path": "ingredients?search=eggs&limit=50"
+ },
+ {
+  "name": "ingredients:chick:10",
+  "path": "ingredients?search=chick&limit=10"
+ },
+ {
+  "name": "ingredients:chick:50",
+  "path": "ingredients?search=chick&limit=50"
+ },
+ {
+  "name": "ingredients:icken:10",
+  "path": "ingredients?search=icken&limit=10"
+ },
+ {
+  "name": "ingredients:icken:50",
+  "path": "ingredients?search=icken&limit=50"
+ },
+ {
+  "name": "ingredients:tomato:10",
+  "path": "ingredients?search=tomato&limit=10"
+ },
+ {
+  "name": "ingredients:tomato:50",
+  "path": "ingredients?search=tomato&limit=50"
+ },
+ {
+  "name": "ingredients:tomatoes:10",
+  "path": "ingredients?search=tomatoes&limit=10"
+ },
+ {
+  "name": "ingredients:tomatoes:50",
+  "path": "ingredients?search=tomatoes&limit=50"
+ },
+ {
+  "name": "ingredients:fresh basil:10",
+  "path": "ingredients?search=fresh%20basil&limit=10"
+ },
+ {
+  "name": "ingredients:fresh basil:50",
+  "path": "ingredients?search=fresh%20basil&limit=50"
+ },
+ {
+  "name": "ingredients:basil:10",
+  "path": "ingredients?search=basil&limit=10"
+ },
+ {
+  "name": "ingredients:basil:50",
+  "path": "ingredients?search=basil&limit=50"
+ },
+ {
+  "name": "ingredients:scallion:10",
+  "path": "ingredients?search=scallion&limit=10"
+ },
+ {
+  "name": "ingredients:scallion:50",
+  "path": "ingredients?search=scallion&limit=50"
+ },
+ {
+  "name": "ingredients:green onion:10",
+  "path": "ingredients?search=green%20onion&limit=10"
+ },
+ {
+  "name": "ingredients:green onion:50",
+  "path": "ingredients?search=green%20onion&limit=50"
+ },
+ {
+  "name": "ingredients:cheese:10",
+  "path": "ingredients?search=cheese&limit=10"
+ },
+ {
+  "name": "ingredients:cheese:50",
+  "path": "ingredients?search=cheese&limit=50"
+ },
+ {
+  "name": "ingredients:ched:10",
+  "path": "ingredients?search=ched&limit=10"
+ },
+ {
+  "name": "ingredients:ched:50",
+  "path": "ingredients?search=ched&limit=50"
+ },
+ {
+  "name": "ingredients:garlic:10",
+  "path": "ingredients?search=garlic&limit=10"
+ },
+ {
+  "name": "ingredients:garlic:50",
+  "path": "ingredients?search=garlic&limit=50"
+ },
+ {
+  "name": "ingredients:salt:10",
+  "path": "ingredients?search=salt&limit=10"
+ },
+ {
+  "name": "ingredients:salt:50",
+  "path": "ingredients?search=salt&limit=50"
+ },
+ {
+  "name": "ingredients:pepper:10",
+  "path": "ingredients?search=pepper&limit=10"
+ },
+ {
+  "name": "ingredients:pepper:50",
+  "path": "ingredients?search=pepper&limit=50"
+ },
+ {
+  "name": "ingredients:beef:10",
+  "path": "ingredients?search=beef&limit=10"
+ },
+ {
+  "name": "ingredients:beef:50",
+  "path": "ingredients?search=beef&limit=50"
+ },
+ {
+  "name": "ingredients:ground beef:10",
+  "path": "ingredients?search=ground%20beef&limit=10"
+ },
+ {
+  "name": "ingredients:ground beef:50",
+  "path": "ingredients?search=ground%20beef&limit=50"
+ },
+ {
+  "name": "ingredients:zzz:10",
+  "path": "ingredients?search=zzz&limit=10"
+ },
+ {
+  "name": "ingredients:zzz:50",
+  "path": "ingredients?search=zzz&limit=50"
+ },
+ {
+  "name": "ingredients:crème:10",
+  "path": "ingredients?search=cr%C3%A8me&limit=10"
+ },
+ {
+  "name": "ingredients:crème:50",
+  "path": "ingredients?search=cr%C3%A8me&limit=50"
+ },
+ {
+  "name": "resolve:0",
+  "path": "ingredients/resolve",
+  "body": {
+   "terms": [
+    "egg",
+    "Eggs",
+    "2 cups flour",
+    "fresh basil",
+    "scallions",
+    "unobtainium"
+   ]
+  }
+ },
+ {
+  "name": "resolve:1",
+  "path": "ingredients/resolve",
+  "body": {
+   "terms": [
+    "chicken breast",
+    "tomatoes",
+    "cheddar",
+    "zzz"
+   ]
+  }
+ },
+ {
+  "name": "recipe:1",
+  "path": "recipes/1"
+ },
+ {
+  "name": "recipe:1:250g",
+  "path": "recipes/1?portionGrams=250"
+ },
+ {
+  "name": "recipe:3",
+  "path": "recipes/3"
+ },
+ {
+  "name": "recipe:3:250g",
+  "path": "recipes/3?portionGrams=250"
+ },
+ {
+  "name": "recipe:11",
+  "path": "recipes/11"
+ },
+ {
+  "name": "recipe:11:250g",
+  "path": "recipes/11?portionGrams=250"
+ },
+ {
+  "name": "recipe:19",
+  "path": "recipes/19"
+ },
+ {
+  "name": "recipe:19:250g",
+  "path": "recipes/19?portionGrams=250"
+ },
+ {
+  "name": "recipe:278",
+  "path": "recipes/278"
+ },
+ {
+  "name": "recipe:278:250g",
+  "path": "recipes/278?portionGrams=250"
+ },
+ {
+  "name": "recipe:287",
+  "path": "recipes/287"
+ },
+ {
+  "name": "recipe:287:250g",
+  "path": "recipes/287?portionGrams=250"
+ },
+ {
+  "name": "recipe:523",
+  "path": "recipes/523"
+ },
+ {
+  "name": "recipe:523:250g",
+  "path": "recipes/523?portionGrams=250"
+ },
+ {
+  "name": "recipe:1277",
+  "path": "recipes/1277"
+ },
+ {
+  "name": "recipe:1277:250g",
+  "path": "recipes/1277?portionGrams=250"
+ },
+ {
+  "name": "recipe:2072",
+  "path": "recipes/2072"
+ },
+ {
+  "name": "recipe:2072:250g",
+  "path": "recipes/2072?portionGrams=250"
+ },
+ {
+  "name": "recipe:3821",
+  "path": "recipes/3821"
+ },
+ {
+  "name": "recipe:3821:250g",
+  "path": "recipes/3821?portionGrams=250"
+ },
+ {
+  "name": "recipe:11919",
+  "path": "recipes/11919"
+ },
+ {
+  "name": "recipe:11919:250g",
+  "path": "recipes/11919?portionGrams=250"
+ },
+ {
+  "name": "recipe:12936",
+  "path": "recipes/12936"
+ },
+ {
+  "name": "recipe:12936:250g",
+  "path": "recipes/12936?portionGrams=250"
+ },
+ {
+  "name": "recipe:33845",
+  "path": "recipes/33845"
+ },
+ {
+  "name": "recipe:33845:250g",
+  "path": "recipes/33845?portionGrams=250"
+ },
+ {
+  "name": "recipe:61693",
+  "path": "recipes/61693"
+ },
+ {
+  "name": "recipe:61693:250g",
+  "path": "recipes/61693?portionGrams=250"
+ },
+ {
+  "name": "recipe:79036",
+  "path": "recipes/79036"
+ },
+ {
+  "name": "recipe:79036:250g",
+  "path": "recipes/79036?portionGrams=250"
+ },
+ {
+  "name": "recipe:135599",
+  "path": "recipes/135599"
+ },
+ {
+  "name": "recipe:135599:250g",
+  "path": "recipes/135599?portionGrams=250"
+ },
+ {
+  "name": "recipe:254999",
+  "path": "recipes/254999"
+ },
+ {
+  "name": "recipe:254999:250g",
+  "path": "recipes/254999?portionGrams=250"
+ },
+ {
+  "name": "recipe:2",
+  "path": "recipes/2"
+ },
+ {
+  "name": "recipe:2:250g",
+  "path": "recipes/2?portionGrams=250"
+ },
+ {
+  "name": "recipe:999999999",
+  "path": "recipes/999999999"
+ },
+ {
+  "name": "recipe:999999999:250g",
+  "path": "recipes/999999999?portionGrams=250"
+ },
+ {
+  "name": "recipe:abc",
+  "path": "recipes/abc"
+ },
+ {
+  "name": "recipe:abc:250g",
+  "path": "recipes/abc?portionGrams=250"
+ },
+ {
+  "name": "recipes::relevance",
+  "path": "recipes?search=&sort=relevance&pageSize=50"
+ },
+ {
+  "name": "recipes::rating",
+  "path": "recipes?search=&sort=rating&pageSize=50"
+ },
+ {
+  "name": "recipes::name",
+  "path": "recipes?search=&sort=name&pageSize=50"
+ },
+ {
+  "name": "recipes::duration",
+  "path": "recipes?search=&sort=duration&pageSize=50"
+ },
+ {
+  "name": "recipes:soup:relevance",
+  "path": "recipes?search=soup&sort=relevance&pageSize=50"
+ },
+ {
+  "name": "recipes:soup:rating",
+  "path": "recipes?search=soup&sort=rating&pageSize=50"
+ },
+ {
+  "name": "recipes:soup:name",
+  "path": "recipes?search=soup&sort=name&pageSize=50"
+ },
+ {
+  "name": "recipes:soup:duration",
+  "path": "recipes?search=soup&sort=duration&pageSize=50"
+ },
+ {
+  "name": "recipes:chicken:relevance",
+  "path": "recipes?search=chicken&sort=relevance&pageSize=50"
+ },
+ {
+  "name": "recipes:chicken:rating",
+  "path": "recipes?search=chicken&sort=rating&pageSize=50"
+ },
+ {
+  "name": "recipes:chicken:name",
+  "path": "recipes?search=chicken&sort=name&pageSize=50"
+ },
+ {
+  "name": "recipes:chicken:duration",
+  "path": "recipes?search=chicken&sort=duration&pageSize=50"
+ },
+ {
+  "name": "recipes:Chicken Soup:relevance",
+  "path": "recipes?search=Chicken+Soup&sort=relevance&pageSize=50"
+ },
+ {
+  "name": "recipes:Chicken Soup:rating",
+  "path": "recipes?search=Chicken+Soup&sort=rating&pageSize=50"
+ },
+ {
+  "name": "recipes:Chicken Soup:name",
+  "path": "recipes?search=Chicken+Soup&sort=name&pageSize=50"
+ },
+ {
+  "name": "recipes:Chicken Soup:duration",
+  "path": "recipes?search=Chicken+Soup&sort=duration&pageSize=50"
+ },
+ {
+  "name": "recipes:chick:relevance",
+  "path": "recipes?search=chick&sort=relevance&pageSize=50"
+ },
+ {
+  "name": "recipes:chick:rating",
+  "path": "recipes?search=chick&sort=rating&pageSize=50"
+ },
+ {
+  "name": "recipes:chick:name",
+  "path": "recipes?search=chick&sort=name&pageSize=50"
+ },
+ {
+  "name": "recipes:chick:duration",
+  "path": "recipes?search=chick&sort=duration&pageSize=50"
+ },
+ {
+  "name": "recipes:icken:relevance",
+  "path": "recipes?search=icken&sort=relevance&pageSize=50"
+ },
+ {
+  "name": "recipes:icken:rating",
+  "path": "recipes?search=icken&sort=rating&pageSize=50"
+ },
+ {
+  "name": "recipes:icken:name",
+  "path": "recipes?search=icken&sort=name&pageSize=50"
+ },
+ {
+  "name": "recipes:icken:duration",
+  "path": "recipes?search=icken&sort=duration&pageSize=50"
+ },
+ {
+  "name": "recipes:pie:relevance",
+  "path": "recipes?search=pie&sort=relevance&pageSize=50"
+ },
+ {
+  "name": "recipes:pie:rating",
+  "path": "recipes?search=pie&sort=rating&pageSize=50"
+ },
+ {
+  "name": "recipes:pie:name",
+  "path": "recipes?search=pie&sort=name&pageSize=50"
+ },
+ {
+  "name": "recipes:pie:duration",
+  "path": "recipes?search=pie&sort=duration&pageSize=50"
+ },
+ {
+  "name": "recipes:lasagna:relevance",
+  "path": "recipes?search=lasagna&sort=relevance&pageSize=50"
+ },
+ {
+  "name": "recipes:lasagna:rating",
+  "path": "recipes?search=lasagna&sort=rating&pageSize=50"
+ },
+ {
+  "name": "recipes:lasagna:name",
+  "path": "recipes?search=lasagna&sort=name&pageSize=50"
+ },
+ {
+  "name": "recipes:lasagna:duration",
+  "path": "recipes?search=lasagna&sort=duration&pageSize=50"
+ },
+ {
+  "name": "recipes:3:relevance",
+  "path": "recipes?search=3&sort=relevance&pageSize=50"
+ },
+ {
+  "name": "recipes:3:rating",
+  "path": "recipes?search=3&sort=rating&pageSize=50"
+ },
+ {
+  "name": "recipes:3:name",
+  "path": "recipes?search=3&sort=name&pageSize=50"
+ },
+ {
+  "name": "recipes:3:duration",
+  "path": "recipes?search=3&sort=duration&pageSize=50"
+ },
+ {
+  "name": "recipes:zzz:relevance",
+  "path": "recipes?search=zzz&sort=relevance&pageSize=50"
+ },
+ {
+  "name": "recipes:zzz:rating",
+  "path": "recipes?search=zzz&sort=rating&pageSize=50"
+ },
+ {
+  "name": "recipes:zzz:name",
+  "path": "recipes?search=zzz&sort=name&pageSize=50"
+ },
+ {
+  "name": "recipes:zzz:duration",
+  "path": "recipes?search=zzz&sort=duration&pageSize=50"
+ },
+ {
+  "name": "recipes:®:relevance",
+  "path": "recipes?search=%C2%AE&sort=relevance&pageSize=50"
+ },
+ {
+  "name": "recipes:®:rating",
+  "path": "recipes?search=%C2%AE&sort=rating&pageSize=50"
+ },
+ {
+  "name": "recipes:®:name",
+  "path": "recipes?search=%C2%AE&sort=name&pageSize=50"
+ },
+ {
+  "name": "recipes:®:duration",
+  "path": "recipes?search=%C2%AE&sort=duration&pageSize=50"
+ },
+ {
+  "name": "recipes:paging:1",
+  "path": "recipes?sort=name&pageSize=50&page=1&portionGrams=400"
+ },
+ {
+  "name": "recipes:paging:2",
+  "path": "recipes?sort=name&pageSize=50&page=2&portionGrams=400"
+ },
+ {
+  "name": "recipes:paging:8",
+  "path": "recipes?sort=name&pageSize=50&page=8&portionGrams=400"
+ },
+ {
+  "name": "recipes:paging:15",
+  "path": "recipes?sort=name&pageSize=50&page=15&portionGrams=400"
+ },
+ {
+  "name": "recipes:paging:16",
+  "path": "recipes?sort=name&pageSize=50&page=16&portionGrams=400"
+ },
+ {
+  "name": "fridge:0:defaults",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "egg",
+    "milk",
+    "bread",
+    "cheddar cheese",
+    "bacon",
+    "banana"
+   ]
+  }
+ },
+ {
+  "name": "fridge:0:max-missing-0",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "egg",
+    "milk",
+    "bread",
+    "cheddar cheese",
+    "bacon",
+    "banana"
+   ],
+   "maxMissing": 0
+  }
+ },
+ {
+  "name": "fridge:0:max-missing-1",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "egg",
+    "milk",
+    "bread",
+    "cheddar cheese",
+    "bacon",
+    "banana"
+   ],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "fridge:0:max-missing-2",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "egg",
+    "milk",
+    "bread",
+    "cheddar cheese",
+    "bacon",
+    "banana"
+   ],
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:0:vegetarian-30min",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "egg",
+    "milk",
+    "bread",
+    "cheddar cheese",
+    "bacon",
+    "banana"
+   ],
+   "filters": {
+    "diet": "vegetarian",
+    "maxDurationMinutes": 30
+   }
+  }
+ },
+ {
+  "name": "fridge:0:vegan",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "egg",
+    "milk",
+    "bread",
+    "cheddar cheese",
+    "bacon",
+    "banana"
+   ],
+   "filters": {
+    "diet": "vegan"
+   },
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:0:quickest",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "egg",
+    "milk",
+    "bread",
+    "cheddar cheese",
+    "bacon",
+    "banana"
+   ],
+   "sort": "quickest"
+  }
+ },
+ {
+  "name": "fridge:0:fewest-missing",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "egg",
+    "milk",
+    "bread",
+    "cheddar cheese",
+    "bacon",
+    "banana"
+   ],
+   "sort": "fewest_missing",
+   "count": 50
+  }
+ },
+ {
+  "name": "fridge:0:top-rated-exclude",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "egg",
+    "milk",
+    "bread",
+    "cheddar cheese",
+    "bacon",
+    "banana"
+   ],
+   "sort": "top_rated",
+   "exclude": [
+    "garlic",
+    "onion"
+   ]
+  }
+ },
+ {
+  "name": "fridge:0:no-staples",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "egg",
+    "milk",
+    "bread",
+    "cheddar cheese",
+    "bacon",
+    "banana"
+   ],
+   "pantryStaples": [],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "fridge:1:defaults",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ]
+  }
+ },
+ {
+  "name": "fridge:1:max-missing-0",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "maxMissing": 0
+  }
+ },
+ {
+  "name": "fridge:1:max-missing-1",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "fridge:1:max-missing-2",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:1:vegetarian-30min",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "filters": {
+    "diet": "vegetarian",
+    "maxDurationMinutes": 30
+   }
+  }
+ },
+ {
+  "name": "fridge:1:vegan",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "filters": {
+    "diet": "vegan"
+   },
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:1:quickest",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "sort": "quickest"
+  }
+ },
+ {
+  "name": "fridge:1:fewest-missing",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "sort": "fewest_missing",
+   "count": 50
+  }
+ },
+ {
+  "name": "fridge:1:top-rated-exclude",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "sort": "top_rated",
+   "exclude": [
+    "garlic",
+    "onion"
+   ]
+  }
+ },
+ {
+  "name": "fridge:1:no-staples",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "pantryStaples": [],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "fridge:2:defaults",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tomato",
+    "onion",
+    "garlic",
+    "pasta",
+    "parmesan cheese",
+    "bell pepper",
+    "zucchini",
+    "black bean",
+    "lemon",
+    "basil"
+   ]
+  }
+ },
+ {
+  "name": "fridge:2:max-missing-0",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tomato",
+    "onion",
+    "garlic",
+    "pasta",
+    "parmesan cheese",
+    "bell pepper",
+    "zucchini",
+    "black bean",
+    "lemon",
+    "basil"
+   ],
+   "maxMissing": 0
+  }
+ },
+ {
+  "name": "fridge:2:max-missing-1",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tomato",
+    "onion",
+    "garlic",
+    "pasta",
+    "parmesan cheese",
+    "bell pepper",
+    "zucchini",
+    "black bean",
+    "lemon",
+    "basil"
+   ],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "fridge:2:max-missing-2",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tomato",
+    "onion",
+    "garlic",
+    "pasta",
+    "parmesan cheese",
+    "bell pepper",
+    "zucchini",
+    "black bean",
+    "lemon",
+    "basil"
+   ],
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:2:vegetarian-30min",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tomato",
+    "onion",
+    "garlic",
+    "pasta",
+    "parmesan cheese",
+    "bell pepper",
+    "zucchini",
+    "black bean",
+    "lemon",
+    "basil"
+   ],
+   "filters": {
+    "diet": "vegetarian",
+    "maxDurationMinutes": 30
+   }
+  }
+ },
+ {
+  "name": "fridge:2:vegan",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tomato",
+    "onion",
+    "garlic",
+    "pasta",
+    "parmesan cheese",
+    "bell pepper",
+    "zucchini",
+    "black bean",
+    "lemon",
+    "basil"
+   ],
+   "filters": {
+    "diet": "vegan"
+   },
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:2:quickest",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tomato",
+    "onion",
+    "garlic",
+    "pasta",
+    "parmesan cheese",
+    "bell pepper",
+    "zucchini",
+    "black bean",
+    "lemon",
+    "basil"
+   ],
+   "sort": "quickest"
+  }
+ },
+ {
+  "name": "fridge:2:fewest-missing",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tomato",
+    "onion",
+    "garlic",
+    "pasta",
+    "parmesan cheese",
+    "bell pepper",
+    "zucchini",
+    "black bean",
+    "lemon",
+    "basil"
+   ],
+   "sort": "fewest_missing",
+   "count": 50
+  }
+ },
+ {
+  "name": "fridge:2:top-rated-exclude",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tomato",
+    "onion",
+    "garlic",
+    "pasta",
+    "parmesan cheese",
+    "bell pepper",
+    "zucchini",
+    "black bean",
+    "lemon",
+    "basil"
+   ],
+   "sort": "top_rated",
+   "exclude": [
+    "garlic",
+    "onion"
+   ]
+  }
+ },
+ {
+  "name": "fridge:2:no-staples",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tomato",
+    "onion",
+    "garlic",
+    "pasta",
+    "parmesan cheese",
+    "bell pepper",
+    "zucchini",
+    "black bean",
+    "lemon",
+    "basil"
+   ],
+   "pantryStaples": [],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "fridge:3:defaults",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "potato",
+    "onion"
+   ]
+  }
+ },
+ {
+  "name": "fridge:3:max-missing-0",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "potato",
+    "onion"
+   ],
+   "maxMissing": 0
+  }
+ },
+ {
+  "name": "fridge:3:max-missing-1",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "potato",
+    "onion"
+   ],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "fridge:3:max-missing-2",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "potato",
+    "onion"
+   ],
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:3:vegetarian-30min",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "potato",
+    "onion"
+   ],
+   "filters": {
+    "diet": "vegetarian",
+    "maxDurationMinutes": 30
+   }
+  }
+ },
+ {
+  "name": "fridge:3:vegan",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "potato",
+    "onion"
+   ],
+   "filters": {
+    "diet": "vegan"
+   },
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:3:quickest",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "potato",
+    "onion"
+   ],
+   "sort": "quickest"
+  }
+ },
+ {
+  "name": "fridge:3:fewest-missing",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "potato",
+    "onion"
+   ],
+   "sort": "fewest_missing",
+   "count": 50
+  }
+ },
+ {
+  "name": "fridge:3:top-rated-exclude",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "potato",
+    "onion"
+   ],
+   "sort": "top_rated",
+   "exclude": [
+    "garlic",
+    "onion"
+   ]
+  }
+ },
+ {
+  "name": "fridge:3:no-staples",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "potato",
+    "onion"
+   ],
+   "pantryStaples": [],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "fridge:4:defaults",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "salmon",
+    "lemon",
+    "dill",
+    "butter"
+   ]
+  }
+ },
+ {
+  "name": "fridge:4:max-missing-0",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "salmon",
+    "lemon",
+    "dill",
+    "butter"
+   ],
+   "maxMissing": 0
+  }
+ },
+ {
+  "name": "fridge:4:max-missing-1",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "salmon",
+    "lemon",
+    "dill",
+    "butter"
+   ],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "fridge:4:max-missing-2",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "salmon",
+    "lemon",
+    "dill",
+    "butter"
+   ],
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:4:vegetarian-30min",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "salmon",
+    "lemon",
+    "dill",
+    "butter"
+   ],
+   "filters": {
+    "diet": "vegetarian",
+    "maxDurationMinutes": 30
+   }
+  }
+ },
+ {
+  "name": "fridge:4:vegan",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "salmon",
+    "lemon",
+    "dill",
+    "butter"
+   ],
+   "filters": {
+    "diet": "vegan"
+   },
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:4:quickest",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "salmon",
+    "lemon",
+    "dill",
+    "butter"
+   ],
+   "sort": "quickest"
+  }
+ },
+ {
+  "name": "fridge:4:fewest-missing",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "salmon",
+    "lemon",
+    "dill",
+    "butter"
+   ],
+   "sort": "fewest_missing",
+   "count": 50
+  }
+ },
+ {
+  "name": "fridge:4:top-rated-exclude",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "salmon",
+    "lemon",
+    "dill",
+    "butter"
+   ],
+   "sort": "top_rated",
+   "exclude": [
+    "garlic",
+    "onion"
+   ]
+  }
+ },
+ {
+  "name": "fridge:4:no-staples",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "salmon",
+    "lemon",
+    "dill",
+    "butter"
+   ],
+   "pantryStaples": [],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "fridge:5:defaults",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "flour",
+    "sugar",
+    "butter",
+    "egg",
+    "milk"
+   ]
+  }
+ },
+ {
+  "name": "fridge:5:max-missing-0",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "flour",
+    "sugar",
+    "butter",
+    "egg",
+    "milk"
+   ],
+   "maxMissing": 0
+  }
+ },
+ {
+  "name": "fridge:5:max-missing-1",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "flour",
+    "sugar",
+    "butter",
+    "egg",
+    "milk"
+   ],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "fridge:5:max-missing-2",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "flour",
+    "sugar",
+    "butter",
+    "egg",
+    "milk"
+   ],
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:5:vegetarian-30min",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "flour",
+    "sugar",
+    "butter",
+    "egg",
+    "milk"
+   ],
+   "filters": {
+    "diet": "vegetarian",
+    "maxDurationMinutes": 30
+   }
+  }
+ },
+ {
+  "name": "fridge:5:vegan",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "flour",
+    "sugar",
+    "butter",
+    "egg",
+    "milk"
+   ],
+   "filters": {
+    "diet": "vegan"
+   },
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:5:quickest",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "flour",
+    "sugar",
+    "butter",
+    "egg",
+    "milk"
+   ],
+   "sort": "quickest"
+  }
+ },
+ {
+  "name": "fridge:5:fewest-missing",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "flour",
+    "sugar",
+    "butter",
+    "egg",
+    "milk"
+   ],
+   "sort": "fewest_missing",
+   "count": 50
+  }
+ },
+ {
+  "name": "fridge:5:top-rated-exclude",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "flour",
+    "sugar",
+    "butter",
+    "egg",
+    "milk"
+   ],
+   "sort": "top_rated",
+   "exclude": [
+    "garlic",
+    "onion"
+   ]
+  }
+ },
+ {
+  "name": "fridge:5:no-staples",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "flour",
+    "sugar",
+    "butter",
+    "egg",
+    "milk"
+   ],
+   "pantryStaples": [],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "fridge:6:defaults",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tofu",
+    "soy sauce",
+    "ginger",
+    "rice"
+   ]
+  }
+ },
+ {
+  "name": "fridge:6:max-missing-0",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tofu",
+    "soy sauce",
+    "ginger",
+    "rice"
+   ],
+   "maxMissing": 0
+  }
+ },
+ {
+  "name": "fridge:6:max-missing-1",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tofu",
+    "soy sauce",
+    "ginger",
+    "rice"
+   ],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "fridge:6:max-missing-2",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tofu",
+    "soy sauce",
+    "ginger",
+    "rice"
+   ],
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:6:vegetarian-30min",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tofu",
+    "soy sauce",
+    "ginger",
+    "rice"
+   ],
+   "filters": {
+    "diet": "vegetarian",
+    "maxDurationMinutes": 30
+   }
+  }
+ },
+ {
+  "name": "fridge:6:vegan",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tofu",
+    "soy sauce",
+    "ginger",
+    "rice"
+   ],
+   "filters": {
+    "diet": "vegan"
+   },
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:6:quickest",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tofu",
+    "soy sauce",
+    "ginger",
+    "rice"
+   ],
+   "sort": "quickest"
+  }
+ },
+ {
+  "name": "fridge:6:fewest-missing",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tofu",
+    "soy sauce",
+    "ginger",
+    "rice"
+   ],
+   "sort": "fewest_missing",
+   "count": 50
+  }
+ },
+ {
+  "name": "fridge:6:top-rated-exclude",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tofu",
+    "soy sauce",
+    "ginger",
+    "rice"
+   ],
+   "sort": "top_rated",
+   "exclude": [
+    "garlic",
+    "onion"
+   ]
+  }
+ },
+ {
+  "name": "fridge:6:no-staples",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "tofu",
+    "soy sauce",
+    "ginger",
+    "rice"
+   ],
+   "pantryStaples": [],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "fridge:7:defaults",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "ground beef",
+    "tortilla",
+    "cheddar cheese",
+    "salsa",
+    "black beans"
+   ]
+  }
+ },
+ {
+  "name": "fridge:7:max-missing-0",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "ground beef",
+    "tortilla",
+    "cheddar cheese",
+    "salsa",
+    "black beans"
+   ],
+   "maxMissing": 0
+  }
+ },
+ {
+  "name": "fridge:7:max-missing-1",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "ground beef",
+    "tortilla",
+    "cheddar cheese",
+    "salsa",
+    "black beans"
+   ],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "fridge:7:max-missing-2",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "ground beef",
+    "tortilla",
+    "cheddar cheese",
+    "salsa",
+    "black beans"
+   ],
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:7:vegetarian-30min",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "ground beef",
+    "tortilla",
+    "cheddar cheese",
+    "salsa",
+    "black beans"
+   ],
+   "filters": {
+    "diet": "vegetarian",
+    "maxDurationMinutes": 30
+   }
+  }
+ },
+ {
+  "name": "fridge:7:vegan",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "ground beef",
+    "tortilla",
+    "cheddar cheese",
+    "salsa",
+    "black beans"
+   ],
+   "filters": {
+    "diet": "vegan"
+   },
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:7:quickest",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "ground beef",
+    "tortilla",
+    "cheddar cheese",
+    "salsa",
+    "black beans"
+   ],
+   "sort": "quickest"
+  }
+ },
+ {
+  "name": "fridge:7:fewest-missing",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "ground beef",
+    "tortilla",
+    "cheddar cheese",
+    "salsa",
+    "black beans"
+   ],
+   "sort": "fewest_missing",
+   "count": 50
+  }
+ },
+ {
+  "name": "fridge:7:top-rated-exclude",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "ground beef",
+    "tortilla",
+    "cheddar cheese",
+    "salsa",
+    "black beans"
+   ],
+   "sort": "top_rated",
+   "exclude": [
+    "garlic",
+    "onion"
+   ]
+  }
+ },
+ {
+  "name": "fridge:7:no-staples",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "ground beef",
+    "tortilla",
+    "cheddar cheese",
+    "salsa",
+    "black beans"
+   ],
+   "pantryStaples": [],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "fridge:8:defaults",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "eggs",
+    "scallions",
+    "fresh basil",
+    "tomatoes"
+   ]
+  }
+ },
+ {
+  "name": "fridge:8:max-missing-0",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "eggs",
+    "scallions",
+    "fresh basil",
+    "tomatoes"
+   ],
+   "maxMissing": 0
+  }
+ },
+ {
+  "name": "fridge:8:max-missing-1",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "eggs",
+    "scallions",
+    "fresh basil",
+    "tomatoes"
+   ],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "fridge:8:max-missing-2",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "eggs",
+    "scallions",
+    "fresh basil",
+    "tomatoes"
+   ],
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:8:vegetarian-30min",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "eggs",
+    "scallions",
+    "fresh basil",
+    "tomatoes"
+   ],
+   "filters": {
+    "diet": "vegetarian",
+    "maxDurationMinutes": 30
+   }
+  }
+ },
+ {
+  "name": "fridge:8:vegan",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "eggs",
+    "scallions",
+    "fresh basil",
+    "tomatoes"
+   ],
+   "filters": {
+    "diet": "vegan"
+   },
+   "maxMissing": 2
+  }
+ },
+ {
+  "name": "fridge:8:quickest",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "eggs",
+    "scallions",
+    "fresh basil",
+    "tomatoes"
+   ],
+   "sort": "quickest"
+  }
+ },
+ {
+  "name": "fridge:8:fewest-missing",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "eggs",
+    "scallions",
+    "fresh basil",
+    "tomatoes"
+   ],
+   "sort": "fewest_missing",
+   "count": 50
+  }
+ },
+ {
+  "name": "fridge:8:top-rated-exclude",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "eggs",
+    "scallions",
+    "fresh basil",
+    "tomatoes"
+   ],
+   "sort": "top_rated",
+   "exclude": [
+    "garlic",
+    "onion"
+   ]
+  }
+ },
+ {
+  "name": "fridge:8:no-staples",
+  "path": "fridge/recommendations",
+  "body": {
+   "ingredients": [
+    "eggs",
+    "scallions",
+    "fresh basil",
+    "tomatoes"
+   ],
+   "pantryStaples": [],
+   "maxMissing": 1
+  }
+ },
+ {
+  "name": "pantry:random:0:none",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "random",
+   "k": 15
+  }
+ },
+ {
+  "name": "pantry:random:0:quick-light",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "random",
+   "k": 15,
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   }
+  }
+ },
+ {
+  "name": "pantry:random:0:protein-rich",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "random",
+   "k": 15,
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   }
+  }
+ },
+ {
+  "name": "pantry:random:1:none",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "random",
+   "k": 15
+  }
+ },
+ {
+  "name": "pantry:random:1:quick-light",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "random",
+   "k": 15,
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   }
+  }
+ },
+ {
+  "name": "pantry:random:1:protein-rich",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "random",
+   "k": 15,
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   }
+  }
+ },
+ {
+  "name": "pantry:top_rated:0:none",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "top_rated",
+   "k": 15
+  }
+ },
+ {
+  "name": "pantry:top_rated:0:quick-light",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "top_rated",
+   "k": 15,
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   }
+  }
+ },
+ {
+  "name": "pantry:top_rated:0:protein-rich",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "top_rated",
+   "k": 15,
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   }
+  }
+ },
+ {
+  "name": "pantry:top_rated:1:none",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "top_rated",
+   "k": 15
+  }
+ },
+ {
+  "name": "pantry:top_rated:1:quick-light",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "top_rated",
+   "k": 15,
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   }
+  }
+ },
+ {
+  "name": "pantry:top_rated:1:protein-rich",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "top_rated",
+   "k": 15,
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   }
+  }
+ },
+ {
+  "name": "pantry:content_based:0:none",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "content_based",
+   "k": 15
+  }
+ },
+ {
+  "name": "pantry:content_based:0:quick-light",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "content_based",
+   "k": 15,
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   }
+  }
+ },
+ {
+  "name": "pantry:content_based:0:protein-rich",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "content_based",
+   "k": 15,
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   }
+  }
+ },
+ {
+  "name": "pantry:content_based:1:none",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "content_based",
+   "k": 15
+  }
+ },
+ {
+  "name": "pantry:content_based:1:quick-light",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "content_based",
+   "k": 15,
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   }
+  }
+ },
+ {
+  "name": "pantry:content_based:1:protein-rich",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "content_based",
+   "k": 15,
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   }
+  }
+ },
+ {
+  "name": "pantry:content_coverage:0:none",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "content_coverage",
+   "k": 15
+  }
+ },
+ {
+  "name": "pantry:content_coverage:0:quick-light",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "content_coverage",
+   "k": 15,
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   }
+  }
+ },
+ {
+  "name": "pantry:content_coverage:0:protein-rich",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "content_coverage",
+   "k": 15,
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   }
+  }
+ },
+ {
+  "name": "pantry:content_coverage:1:none",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "content_coverage",
+   "k": 15
+  }
+ },
+ {
+  "name": "pantry:content_coverage:1:quick-light",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "content_coverage",
+   "k": 15,
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   }
+  }
+ },
+ {
+  "name": "pantry:content_coverage:1:protein-rich",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "content_coverage",
+   "k": 15,
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   }
+  }
+ },
+ {
+  "name": "pantry:content_tfidf:0:none",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "content_tfidf",
+   "k": 15
+  }
+ },
+ {
+  "name": "pantry:content_tfidf:0:quick-light",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "content_tfidf",
+   "k": 15,
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   }
+  }
+ },
+ {
+  "name": "pantry:content_tfidf:0:protein-rich",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "content_tfidf",
+   "k": 15,
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   }
+  }
+ },
+ {
+  "name": "pantry:content_tfidf:1:none",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "content_tfidf",
+   "k": 15
+  }
+ },
+ {
+  "name": "pantry:content_tfidf:1:quick-light",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "content_tfidf",
+   "k": 15,
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   }
+  }
+ },
+ {
+  "name": "pantry:content_tfidf:1:protein-rich",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "content_tfidf",
+   "k": 15,
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   }
+  }
+ },
+ {
+  "name": "pantry:hybrid:0:none",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "hybrid",
+   "k": 15
+  }
+ },
+ {
+  "name": "pantry:hybrid:0:quick-light",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "hybrid",
+   "k": 15,
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   }
+  }
+ },
+ {
+  "name": "pantry:hybrid:0:protein-rich",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "chicken",
+    "rice",
+    "onion",
+    "garlic",
+    "carrot",
+    "soy sauce",
+    "green onion",
+    "broccoli"
+   ],
+   "algorithm": "hybrid",
+   "k": 15,
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   }
+  }
+ },
+ {
+  "name": "pantry:hybrid:1:none",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "hybrid",
+   "k": 15
+  }
+ },
+ {
+  "name": "pantry:hybrid:1:quick-light",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "hybrid",
+   "k": 15,
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   }
+  }
+ },
+ {
+  "name": "pantry:hybrid:1:protein-rich",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg",
+    "spinach",
+    "feta"
+   ],
+   "algorithm": "hybrid",
+   "k": 15,
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   }
+  }
+ },
+ {
+  "name": "similar:random:3821",
+  "path": "recipes/3821/similar?algorithm=random&k=12"
+ },
+ {
+  "name": "similar:random:3821:limited",
+  "path": "recipes/3821/similar?algorithm=random&maxDurationMinutes=45&maxKcal=700&exclude=garlic"
+ },
+ {
+  "name": "similar:random:1277",
+  "path": "recipes/1277/similar?algorithm=random&k=12"
+ },
+ {
+  "name": "similar:random:1277:limited",
+  "path": "recipes/1277/similar?algorithm=random&maxDurationMinutes=45&maxKcal=700&exclude=garlic"
+ },
+ {
+  "name": "similar:random:135599",
+  "path": "recipes/135599/similar?algorithm=random&k=12"
+ },
+ {
+  "name": "similar:random:135599:limited",
+  "path": "recipes/135599/similar?algorithm=random&maxDurationMinutes=45&maxKcal=700&exclude=garlic"
+ },
+ {
+  "name": "similar:random:11",
+  "path": "recipes/11/similar?algorithm=random&k=12"
+ },
+ {
+  "name": "similar:random:11:limited",
+  "path": "recipes/11/similar?algorithm=random&maxDurationMinutes=45&maxKcal=700&exclude=garlic"
+ },
+ {
+  "name": "similar:top_rated:3821",
+  "path": "recipes/3821/similar?algorithm=top_rated&k=12"
+ },
+ {
+  "name": "similar:top_rated:3821:limited",
+  "path": "recipes/3821/similar?algorithm=top_rated&maxDurationMinutes=45&maxKcal=700&exclude=garlic"
+ },
+ {
+  "name": "similar:top_rated:1277",
+  "path": "recipes/1277/similar?algorithm=top_rated&k=12"
+ },
+ {
+  "name": "similar:top_rated:1277:limited",
+  "path": "recipes/1277/similar?algorithm=top_rated&maxDurationMinutes=45&maxKcal=700&exclude=garlic"
+ },
+ {
+  "name": "similar:top_rated:135599",
+  "path": "recipes/135599/similar?algorithm=top_rated&k=12"
+ },
+ {
+  "name": "similar:top_rated:135599:limited",
+  "path": "recipes/135599/similar?algorithm=top_rated&maxDurationMinutes=45&maxKcal=700&exclude=garlic"
+ },
+ {
+  "name": "similar:top_rated:11",
+  "path": "recipes/11/similar?algorithm=top_rated&k=12"
+ },
+ {
+  "name": "similar:top_rated:11:limited",
+  "path": "recipes/11/similar?algorithm=top_rated&maxDurationMinutes=45&maxKcal=700&exclude=garlic"
+ },
+ {
+  "name": "similar:content_based:3821",
+  "path": "recipes/3821/similar?algorithm=content_based&k=12"
+ },
+ {
+  "name": "similar:content_based:3821:limited",
+  "path": "recipes/3821/similar?algorithm=content_based&maxDurationMinutes=45&maxKcal=700&exclude=garlic"
+ },
+ {
+  "name": "similar:content_based:1277",
+  "path": "recipes/1277/similar?algorithm=content_based&k=12"
+ },
+ {
+  "name": "similar:content_based:1277:limited",
+  "path": "recipes/1277/similar?algorithm=content_based&maxDurationMinutes=45&maxKcal=700&exclude=garlic"
+ },
+ {
+  "name": "similar:content_based:135599",
+  "path": "recipes/135599/similar?algorithm=content_based&k=12"
+ },
+ {
+  "name": "similar:content_based:135599:limited",
+  "path": "recipes/135599/similar?algorithm=content_based&maxDurationMinutes=45&maxKcal=700&exclude=garlic"
+ },
+ {
+  "name": "similar:content_based:11",
+  "path": "recipes/11/similar?algorithm=content_based&k=12"
+ },
+ {
+  "name": "similar:content_based:11:limited",
+  "path": "recipes/11/similar?algorithm=content_based&maxDurationMinutes=45&maxKcal=700&exclude=garlic"
+ },
+ {
+  "name": "similar:hybrid:3821",
+  "path": "recipes/3821/similar?algorithm=hybrid&k=12"
+ },
+ {
+  "name": "similar:hybrid:3821:limited",
+  "path": "recipes/3821/similar?algorithm=hybrid&maxDurationMinutes=45&maxKcal=700&exclude=garlic"
+ },
+ {
+  "name": "similar:hybrid:1277",
+  "path": "recipes/1277/similar?algorithm=hybrid&k=12"
+ },
+ {
+  "name": "similar:hybrid:1277:limited",
+  "path": "recipes/1277/similar?algorithm=hybrid&maxDurationMinutes=45&maxKcal=700&exclude=garlic"
+ },
+ {
+  "name": "similar:hybrid:135599",
+  "path": "recipes/135599/similar?algorithm=hybrid&k=12"
+ },
+ {
+  "name": "similar:hybrid:135599:limited",
+  "path": "recipes/135599/similar?algorithm=hybrid&maxDurationMinutes=45&maxKcal=700&exclude=garlic"
+ },
+ {
+  "name": "similar:hybrid:11",
+  "path": "recipes/11/similar?algorithm=hybrid&k=12"
+ },
+ {
+  "name": "similar:hybrid:11:limited",
+  "path": "recipes/11/similar?algorithm=hybrid&maxDurationMinutes=45&maxKcal=700&exclude=garlic"
+ },
+ {
+  "name": "constraints:random:none",
+  "path": "recommendations/constraints",
+  "body": {
+   "algorithm": "random",
+   "k": 20
+  }
+ },
+ {
+  "name": "constraints:random:quick-light",
+  "path": "recommendations/constraints",
+  "body": {
+   "algorithm": "random",
+   "k": 20,
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   }
+  }
+ },
+ {
+  "name": "constraints:random:protein-rich",
+  "path": "recommendations/constraints",
+  "body": {
+   "algorithm": "random",
+   "k": 20,
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   },
+   "targets": {
+    "kcal": 600,
+    "protein": 35
+   }
+  }
+ },
+ {
+  "name": "constraints:random:impossible",
+  "path": "recommendations/constraints",
+  "body": {
+   "algorithm": "random",
+   "k": 20,
+   "constraints": {
+    "maxDurationMinutes": 5,
+    "kcal": {
+     "minimum": 900
+    },
+    "minServings": 50
+   }
+  }
+ },
+ {
+  "name": "constraints:random:portion-200",
+  "path": "recommendations/constraints",
+  "body": {
+   "algorithm": "random",
+   "k": 20,
+   "constraints": {
+    "portionGrams": 200,
+    "fat": {
+     "maximum": 20
+    }
+   }
+  }
+ },
+ {
+  "name": "constraints:top_rated:none",
+  "path": "recommendations/constraints",
+  "body": {
+   "algorithm": "top_rated",
+   "k": 20
+  }
+ },
+ {
+  "name": "constraints:top_rated:quick-light",
+  "path": "recommendations/constraints",
+  "body": {
+   "algorithm": "top_rated",
+   "k": 20,
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   }
+  }
+ },
+ {
+  "name": "constraints:top_rated:protein-rich",
+  "path": "recommendations/constraints",
+  "body": {
+   "algorithm": "top_rated",
+   "k": 20,
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   },
+   "targets": {
+    "kcal": 600,
+    "protein": 35
+   }
+  }
+ },
+ {
+  "name": "constraints:top_rated:impossible",
+  "path": "recommendations/constraints",
+  "body": {
+   "algorithm": "top_rated",
+   "k": 20,
+   "constraints": {
+    "maxDurationMinutes": 5,
+    "kcal": {
+     "minimum": 900
+    },
+    "minServings": 50
+   }
+  }
+ },
+ {
+  "name": "constraints:top_rated:portion-200",
+  "path": "recommendations/constraints",
+  "body": {
+   "algorithm": "top_rated",
+   "k": 20,
+   "constraints": {
+    "portionGrams": 200,
+    "fat": {
+     "maximum": 20
+    }
+   }
+  }
+ },
+ {
+  "name": "constraints:knowledge_based:none",
+  "path": "recommendations/constraints",
+  "body": {
+   "algorithm": "knowledge_based",
+   "k": 20
+  }
+ },
+ {
+  "name": "constraints:knowledge_based:quick-light",
+  "path": "recommendations/constraints",
+  "body": {
+   "algorithm": "knowledge_based",
+   "k": 20,
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   }
+  }
+ },
+ {
+  "name": "constraints:knowledge_based:protein-rich",
+  "path": "recommendations/constraints",
+  "body": {
+   "algorithm": "knowledge_based",
+   "k": 20,
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   },
+   "targets": {
+    "kcal": 600,
+    "protein": 35
+   }
+  }
+ },
+ {
+  "name": "constraints:knowledge_based:impossible",
+  "path": "recommendations/constraints",
+  "body": {
+   "algorithm": "knowledge_based",
+   "k": 20,
+   "constraints": {
+    "maxDurationMinutes": 5,
+    "kcal": {
+     "minimum": 900
+    },
+    "minServings": 50
+   }
+  }
+ },
+ {
+  "name": "constraints:knowledge_based:portion-200",
+  "path": "recommendations/constraints",
+  "body": {
+   "algorithm": "knowledge_based",
+   "k": 20,
+   "constraints": {
+    "portionGrams": 200,
+    "fat": {
+     "maximum": 20
+    }
+   }
+  }
+ },
+ {
+  "name": "pantry:unknown-algorithm",
+  "path": "recommendations/pantry",
+  "body": {
+   "ingredients": [
+    "egg"
+   ],
+   "algorithm": "nope"
+  }
+ },
+ {
+  "name": "weekly:none:null",
+  "path": "plans/weekly",
+  "body": {
+   "meals": 5,
+   "ratingWeight": null
+  }
+ },
+ {
+  "name": "weekly:none:0",
+  "path": "plans/weekly",
+  "body": {
+   "meals": 5,
+   "ratingWeight": 0
+  }
+ },
+ {
+  "name": "weekly:none:0.5",
+  "path": "plans/weekly",
+  "body": {
+   "meals": 5,
+   "ratingWeight": 0.5
+  }
+ },
+ {
+  "name": "weekly:quick-light:null",
+  "path": "plans/weekly",
+  "body": {
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   },
+   "meals": 5,
+   "ratingWeight": null
+  }
+ },
+ {
+  "name": "weekly:quick-light:0",
+  "path": "plans/weekly",
+  "body": {
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   },
+   "meals": 5,
+   "ratingWeight": 0
+  }
+ },
+ {
+  "name": "weekly:quick-light:0.5",
+  "path": "plans/weekly",
+  "body": {
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   },
+   "meals": 5,
+   "ratingWeight": 0.5
+  }
+ },
+ {
+  "name": "weekly:protein-rich:null",
+  "path": "plans/weekly",
+  "body": {
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   },
+   "targets": {
+    "kcal": 600,
+    "protein": 35
+   },
+   "meals": 5,
+   "ratingWeight": null
+  }
+ },
+ {
+  "name": "weekly:protein-rich:0",
+  "path": "plans/weekly",
+  "body": {
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   },
+   "targets": {
+    "kcal": 600,
+    "protein": 35
+   },
+   "meals": 5,
+   "ratingWeight": 0
+  }
+ },
+ {
+  "name": "weekly:protein-rich:0.5",
+  "path": "plans/weekly",
+  "body": {
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   },
+   "targets": {
+    "kcal": 600,
+    "protein": 35
+   },
+   "meals": 5,
+   "ratingWeight": 0.5
+  }
+ },
+ {
+  "name": "weekly:impossible:null",
+  "path": "plans/weekly",
+  "body": {
+   "constraints": {
+    "maxDurationMinutes": 5,
+    "kcal": {
+     "minimum": 900
+    },
+    "minServings": 50
+   },
+   "meals": 5,
+   "ratingWeight": null
+  }
+ },
+ {
+  "name": "weekly:impossible:0",
+  "path": "plans/weekly",
+  "body": {
+   "constraints": {
+    "maxDurationMinutes": 5,
+    "kcal": {
+     "minimum": 900
+    },
+    "minServings": 50
+   },
+   "meals": 5,
+   "ratingWeight": 0
+  }
+ },
+ {
+  "name": "weekly:impossible:0.5",
+  "path": "plans/weekly",
+  "body": {
+   "constraints": {
+    "maxDurationMinutes": 5,
+    "kcal": {
+     "minimum": 900
+    },
+    "minServings": 50
+   },
+   "meals": 5,
+   "ratingWeight": 0.5
+  }
+ },
+ {
+  "name": "weekly:portion-200:null",
+  "path": "plans/weekly",
+  "body": {
+   "constraints": {
+    "portionGrams": 200,
+    "fat": {
+     "maximum": 20
+    }
+   },
+   "meals": 5,
+   "ratingWeight": null
+  }
+ },
+ {
+  "name": "weekly:portion-200:0",
+  "path": "plans/weekly",
+  "body": {
+   "constraints": {
+    "portionGrams": 200,
+    "fat": {
+     "maximum": 20
+    }
+   },
+   "meals": 5,
+   "ratingWeight": 0
+  }
+ },
+ {
+  "name": "weekly:portion-200:0.5",
+  "path": "plans/weekly",
+  "body": {
+   "constraints": {
+    "portionGrams": 200,
+    "fat": {
+     "maximum": 20
+    }
+   },
+   "meals": 5,
+   "ratingWeight": 0.5
+  }
+ },
+ {
+  "name": "group:none:least_misery",
+  "path": "plans/group",
+  "body": {
+   "members": [
+    {
+     "name": "Ana",
+     "excludedIngredients": [
+      "peanut"
+     ],
+     "likedIngredient": "chicken"
+    },
+    {
+     "name": "Ben",
+     "excludedIngredients": [
+      "mushroom",
+      "olive"
+     ],
+     "likedRecipeId": 3821
+    },
+    {
+     "name": "Cai",
+     "likedIngredient": "tomato"
+    }
+   ],
+   "groupSize": 6,
+   "dishes": 3,
+   "aggregation": "least_misery"
+  }
+ },
+ {
+  "name": "group:none:average",
+  "path": "plans/group",
+  "body": {
+   "members": [
+    {
+     "name": "Ana",
+     "excludedIngredients": [
+      "peanut"
+     ],
+     "likedIngredient": "chicken"
+    },
+    {
+     "name": "Ben",
+     "excludedIngredients": [
+      "mushroom",
+      "olive"
+     ],
+     "likedRecipeId": 3821
+    },
+    {
+     "name": "Cai",
+     "likedIngredient": "tomato"
+    }
+   ],
+   "groupSize": 6,
+   "dishes": 3,
+   "aggregation": "average"
+  }
+ },
+ {
+  "name": "group:quick-light:least_misery",
+  "path": "plans/group",
+  "body": {
+   "members": [
+    {
+     "name": "Ana",
+     "excludedIngredients": [
+      "peanut"
+     ],
+     "likedIngredient": "chicken"
+    },
+    {
+     "name": "Ben",
+     "excludedIngredients": [
+      "mushroom",
+      "olive"
+     ],
+     "likedRecipeId": 3821
+    },
+    {
+     "name": "Cai",
+     "likedIngredient": "tomato"
+    }
+   ],
+   "groupSize": 6,
+   "dishes": 3,
+   "aggregation": "least_misery",
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   }
+  }
+ },
+ {
+  "name": "group:quick-light:average",
+  "path": "plans/group",
+  "body": {
+   "members": [
+    {
+     "name": "Ana",
+     "excludedIngredients": [
+      "peanut"
+     ],
+     "likedIngredient": "chicken"
+    },
+    {
+     "name": "Ben",
+     "excludedIngredients": [
+      "mushroom",
+      "olive"
+     ],
+     "likedRecipeId": 3821
+    },
+    {
+     "name": "Cai",
+     "likedIngredient": "tomato"
+    }
+   ],
+   "groupSize": 6,
+   "dishes": 3,
+   "aggregation": "average",
+   "constraints": {
+    "maxDurationMinutes": 30,
+    "kcal": {
+     "maximum": 600
+    }
+   }
+  }
+ },
+ {
+  "name": "group:protein-rich:least_misery",
+  "path": "plans/group",
+  "body": {
+   "members": [
+    {
+     "name": "Ana",
+     "excludedIngredients": [
+      "peanut"
+     ],
+     "likedIngredient": "chicken"
+    },
+    {
+     "name": "Ben",
+     "excludedIngredients": [
+      "mushroom",
+      "olive"
+     ],
+     "likedRecipeId": 3821
+    },
+    {
+     "name": "Cai",
+     "likedIngredient": "tomato"
+    }
+   ],
+   "groupSize": 6,
+   "dishes": 3,
+   "aggregation": "least_misery",
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   }
+  }
+ },
+ {
+  "name": "group:protein-rich:average",
+  "path": "plans/group",
+  "body": {
+   "members": [
+    {
+     "name": "Ana",
+     "excludedIngredients": [
+      "peanut"
+     ],
+     "likedIngredient": "chicken"
+    },
+    {
+     "name": "Ben",
+     "excludedIngredients": [
+      "mushroom",
+      "olive"
+     ],
+     "likedRecipeId": 3821
+    },
+    {
+     "name": "Cai",
+     "likedIngredient": "tomato"
+    }
+   ],
+   "groupSize": 6,
+   "dishes": 3,
+   "aggregation": "average",
+   "constraints": {
+    "protein": {
+     "minimum": 25
+    },
+    "excludedIngredients": [
+     "mushroom"
+    ]
+   }
+  }
+ },
+ {
+  "name": "group:impossible:least_misery",
+  "path": "plans/group",
+  "body": {
+   "members": [
+    {
+     "name": "Ana",
+     "excludedIngredients": [
+      "peanut"
+     ],
+     "likedIngredient": "chicken"
+    },
+    {
+     "name": "Ben",
+     "excludedIngredients": [
+      "mushroom",
+      "olive"
+     ],
+     "likedRecipeId": 3821
+    },
+    {
+     "name": "Cai",
+     "likedIngredient": "tomato"
+    }
+   ],
+   "groupSize": 6,
+   "dishes": 3,
+   "aggregation": "least_misery",
+   "constraints": {
+    "maxDurationMinutes": 5,
+    "kcal": {
+     "minimum": 900
+    },
+    "minServings": 50
+   }
+  }
+ },
+ {
+  "name": "group:impossible:average",
+  "path": "plans/group",
+  "body": {
+   "members": [
+    {
+     "name": "Ana",
+     "excludedIngredients": [
+      "peanut"
+     ],
+     "likedIngredient": "chicken"
+    },
+    {
+     "name": "Ben",
+     "excludedIngredients": [
+      "mushroom",
+      "olive"
+     ],
+     "likedRecipeId": 3821
+    },
+    {
+     "name": "Cai",
+     "likedIngredient": "tomato"
+    }
+   ],
+   "groupSize": 6,
+   "dishes": 3,
+   "aggregation": "average",
+   "constraints": {
+    "maxDurationMinutes": 5,
+    "kcal": {
+     "minimum": 900
+    },
+    "minServings": 50
+   }
+  }
+ },
+ {
+  "name": "group:portion-200:least_misery",
+  "path": "plans/group",
+  "body": {
+   "members": [
+    {
+     "name": "Ana",
+     "excludedIngredients": [
+      "peanut"
+     ],
+     "likedIngredient": "chicken"
+    },
+    {
+     "name": "Ben",
+     "excludedIngredients": [
+      "mushroom",
+      "olive"
+     ],
+     "likedRecipeId": 3821
+    },
+    {
+     "name": "Cai",
+     "likedIngredient": "tomato"
+    }
+   ],
+   "groupSize": 6,
+   "dishes": 3,
+   "aggregation": "least_misery",
+   "constraints": {
+    "portionGrams": 200,
+    "fat": {
+     "maximum": 20
+    }
+   }
+  }
+ },
+ {
+  "name": "group:portion-200:average",
+  "path": "plans/group",
+  "body": {
+   "members": [
+    {
+     "name": "Ana",
+     "excludedIngredients": [
+      "peanut"
+     ],
+     "likedIngredient": "chicken"
+    },
+    {
+     "name": "Ben",
+     "excludedIngredients": [
+      "mushroom",
+      "olive"
+     ],
+     "likedRecipeId": 3821
+    },
+    {
+     "name": "Cai",
+     "likedIngredient": "tomato"
+    }
+   ],
+   "groupSize": 6,
+   "dishes": 3,
+   "aggregation": "average",
+   "constraints": {
+    "portionGrams": 200,
+    "fat": {
+     "maximum": 20
+    }
+   }
+  }
+ }
+]

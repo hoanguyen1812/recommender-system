@@ -109,7 +109,7 @@ for (const [schemeIndex, colorScheme] of COLOR_SCHEMES.entries()) {
     }, testInfo) => {
       const recipeIndex = (testInfo.project.name === "mobile" ? 2 : 0) + schemeIndex;
       await page.addInitScript((key) => window.localStorage.setItem(key, "user"), ROLE_KEY);
-      await page.goto(`/recipes/${RECIPE_PAGE_IDS[recipeIndex]}`);
+      await page.goto(`/recipes/view?id=${RECIPE_PAGE_IDS[recipeIndex]}`);
       const recipe = page.getByRole("article");
       await clearEarlierRating(page, recipe);
       await rateFourStars(page, recipe);

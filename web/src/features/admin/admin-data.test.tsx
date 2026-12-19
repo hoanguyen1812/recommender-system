@@ -72,7 +72,7 @@ describe("AdminData", () => {
     renderWithProviders(<AdminData />);
 
     expect(await screen.findAllByText("58,424")).toHaveLength(2);
-    expect(screen.getByRole("link", { name: "Cheesy Chicken" })).toHaveAttribute("href", "/recipes/43911");
+    expect(screen.getByRole("link", { name: "Cheesy Chicken" })).toHaveAttribute("href", "/recipes/view?id=43911");
     const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(new Headers(init.headers).get(ROLE_HEADER)).toBe("admin");
 

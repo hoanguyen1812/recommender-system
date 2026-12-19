@@ -1,7 +1,7 @@
 export const PREVIEW_COPY = {
-  badge: "Preview data",
-  trigger: "About the preview data",
+  badge: "Preview",
+  trigger: "About this preview",
   title: "You're looking at a preview",
-  body: "Suggestions come from a small sample of real recipes and simplified versions of the methods, so you can try every page.",
-  next: "The full recommender, the whole recipe collection and the test results come in the next phase.",
+  body: "Suggestions come from all 58,424 real recipes, scored with simplified versions of the methods, so you can try every page.",
+  next: "The full recommender and the test results come in the next phase.",
 } as const;

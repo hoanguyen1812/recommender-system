@@ -20,6 +20,7 @@ import { getFridgeSettings, setFridgeSettings } from "@/features/fridge/fridge-s
 import { formatDateTime, formatInteger } from "@/lib/format";
 import { useDeleteSearch, useSavedSearches } from "@/lib/user-data/queries";
 import type { SavedSearch, SearchFilters } from "@/lib/user-data/schemas";
+import { recipeHref } from "@/lib/recipe-links";
 
 const copy = KITCHEN_COPY.searches;
 export const KITCHEN_SEARCH_COUNT = 20;
@@ -60,7 +61,7 @@ function OpenedRecipes({ search }: { search: SavedSearch }) {
         {search.opened.map((recipe) => (
           <li key={recipe.recipeId}>
             <Link
-              href={`/recipes/${recipe.recipeId}`}
+              href={recipeHref(recipe.recipeId)}
               className="text-primary underline-offset-4 hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               {recipe.recipeName}

@@ -1,5 +1,7 @@
 import type { Diet, FridgeBucket, FridgeSort, FridgeWeights } from "@/lib/api/schemas";
 
+import fridgeIngredients from "./fridge-ingredients.json";
+
 export interface ExampleFridge {
   id: string;
   label: string;
@@ -11,51 +13,9 @@ export interface QuickAddGroup {
   ingredients: string[];
 }
 
-export const EXAMPLE_FRIDGES: ExampleFridge[] = [
-  {
-    id: "breakfast",
-    label: "Breakfast basics",
-    ingredients: ["egg", "milk", "bread", "cheddar cheese", "bacon", "banana"],
-  },
-  {
-    id: "chicken",
-    label: "Leftover chicken",
-    ingredients: ["chicken", "rice", "onion", "garlic", "carrot", "soy sauce", "green onion", "broccoli"],
-  },
-  {
-    id: "vegetarian",
-    label: "Vegetarian staples",
-    ingredients: [
-      "tomato",
-      "onion",
-      "garlic",
-      "pasta",
-      "parmesan cheese",
-      "bell pepper",
-      "zucchini",
-      "black bean",
-      "lemon",
-      "basil",
-    ],
-  },
-];
+export const EXAMPLE_FRIDGES: ExampleFridge[] = fridgeIngredients.exampleFridges;
 
-export const QUICK_ADD_GROUPS: QuickAddGroup[] = [
-  {
-    label: "Dairy & eggs",
-    ingredients: ["egg", "milk", "cheddar cheese", "cream cheese", "sour cream", "parmesan cheese"],
-  },
-  {
-    label: "Vegetables",
-    ingredients: ["onion", "garlic", "tomato", "carrot", "potato", "bell pepper", "broccoli", "spinach"],
-  },
-  { label: "Meat & fish", ingredients: ["chicken", "ground beef", "bacon", "salmon", "shrimp"] },
-  { label: "Grains & pasta", ingredients: ["rice", "pasta", "bread", "flour tortilla"] },
-  {
-    label: "Tins & jars",
-    ingredients: ["tomato sauce", "black bean", "chicken broth", "soy sauce", "coconut milk", "peanut butter"],
-  },
-];
+export const QUICK_ADD_GROUPS: QuickAddGroup[] = fridgeIngredients.quickAddGroups;
 
 export const FRIDGE_COPY = {
   hero: {

@@ -16,6 +16,7 @@ import { useRecipe, useSimilarRecipes } from "@/lib/api/queries";
 import type { FridgeItem } from "@/lib/api/schemas";
 
 import { HaveChips, MatchBar, MissingChips } from "./fridge-match";
+import { recipeHref } from "@/lib/recipe-links";
 
 const copy = FRIDGE_COPY.drawer;
 const SIMILAR_COUNT = 4;
@@ -105,7 +106,7 @@ function SimilarSection({ recipeId }: { recipeId: number }) {
         {items.map((similar) => (
           <li key={similar.recipe.id}>
             <Link
-              href={`/recipes/${similar.recipe.id}`}
+              href={recipeHref(similar.recipe.id)}
               className="flex min-h-11 items-center justify-between gap-3 px-3 py-2 hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               <span className="font-medium">{similar.recipe.name}</span>
@@ -158,7 +159,7 @@ function DrawerBody({ item, fits }: { item: FridgeItem; fits: string[] }) {
       <StepsSection recipeId={recipe.id} />
       <SimilarSection recipeId={recipe.id} />
       <Button asChild variant="outline" className="self-start">
-        <Link href={`/recipes/${recipe.id}`}>
+        <Link href={recipeHref(recipe.id)}>
           <ExternalLink aria-hidden />
           {copy.openFull}
         </Link>

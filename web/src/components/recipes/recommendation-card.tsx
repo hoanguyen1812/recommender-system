@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { RecipeSummary } from "@/lib/api/schemas";
 import { formatInteger } from "@/lib/format";
 import { UI_COPY } from "@/content/ui";
+import { recipeHref } from "@/lib/recipe-links";
 
 interface RecommendationCardProps {
   recipe: RecipeSummary;
@@ -27,7 +28,7 @@ export function RecommendationCard({ recipe, rank, reasons = [], aside, children
         )}
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <CardTitle>
-            <Link href={`/recipes/${recipe.id}`} title={recipe.name} className="line-clamp-2 hover:underline">
+            <Link href={recipeHref(recipe.id)} title={recipe.name} className="line-clamp-2 hover:underline">
               {recipe.name}
             </Link>
           </CardTitle>

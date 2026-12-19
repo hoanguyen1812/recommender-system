@@ -1,0 +1,47 @@
+1:"$Sreact.fragment"
+2:"/__recsys_base__/_next/static/chunks/0fm3xjcears7m.js"
+3:"/__recsys_base__/_next/static/chunks/39sjh292hly_v.js"
+4:"/__recsys_base__/_next/static/chunks/0-fm7k2ru4qov.js"
+5:"/__recsys_base__/_next/static/chunks/0xl2xkk-833qv.js"
+6:"/__recsys_base__/_next/static/chunks/2jwo8xwh24-u6.js"
+7:"/__recsys_base__/_next/static/chunks/0yg_kcjmfu9xp.js"
+8:I[21584,["$2","$3","$4","$5","$6","$7"],"Providers"]
+9:I[4561,["$2","$3","$4","$5","$6","$7"],""]
+a:I[33570,["$2","$3","$4","$5","$6","$7"],"default"]
+b:I[66422,["$2","$3","$4","$5","$6","$7"],"SidebarNav"]
+c:I[27686,["$2","$3","$4","$5","$6","$7"],"MobileNav"]
+d:I[38956,["$2","$3","$4","$5","$6","$7"],"CommandMenu"]
+e:I[27441,["$2","$3","$4","$5","$6","$7"],"RoleSwitcher"]
+f:I[19403,["$2","$3","$4","$5","$6","$7"],"PreviewBadge"]
+10:I[91357,["$2","$3","$4","$5","$6","$7"],"ThemeToggle"]
+11:I[88287,["$2","$3","$4","$5","$6","$7"],"default"]
+12:I[74895,["$2","$3","$4","$5","$6","$7"],"default"]
+13:I[34267,["$2","$3","$4","$5","$6","$7"],"Toaster"]
+1f:"ViewportBoundary"
+20:I[51858,["$2","$3","$4","$5","$6","$7"],"$1f"]
+21:"MetadataBoundary"
+22:I[51858,["$2","$3","$4","$5","$6","$7"],"$21"]
+23:"$Sreact.suspense"
+:HL["/__recsys_base__/_next/static/chunks/2b38aodkuipd-.css","style"]
+15:X
+18:X
+18:C
+19:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","div",null,{"className":"mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between","children":[["$","div",null,{"className":"flex flex-col gap-1","children":[["$","h1",null,{"className":"text-page tracking-tight text-balance","children":"My kitchen"}],"$L1a"]}],"$undefined"]}],"$L1b"],["$L1c"],"$L1d"]}],"p":"$@1e","v":null,"s":"$15"}}]]
+16:[["children",{"s":"kitchen","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L11",null,{"parallelRouterKey":"children","template":["$","$L12",null,{}]}]]}],"p":"$@17","v":"$18","s":"$15"},"c":"$Q19"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/__recsys_base__/_next/static/chunks/2b38aodkuipd-.css","precedence":"next"}],["$","script","script-0",{"src":"/__recsys_base__/_next/static/chunks/0fm3xjcears7m.js","async":true}],["$","script","script-1",{"src":"/__recsys_base__/_next/static/chunks/39sjh292hly_v.js","async":true}],["$","script","script-2",{"src":"/__recsys_base__/_next/static/chunks/0-fm7k2ru4qov.js","async":true}],["$","script","script-3",{"src":"/__recsys_base__/_next/static/chunks/0xl2xkk-833qv.js","async":true}],["$","script","script-4",{"src":"/__recsys_base__/_next/static/chunks/2jwo8xwh24-u6.js","async":true}],["$","script","script-5",{"src":"/__recsys_base__/_next/static/chunks/0yg_kcjmfu9xp.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"-BLt4q_variable wCXc5G_variable","children":["$","body",null,{"className":"min-h-dvh bg-background font-sans text-foreground","children":["$","$L8",null,{"children":[["$","div",null,{"className":"flex min-h-dvh","children":[["$","aside",null,{"className":"sticky top-0 hidden h-dvh w-72 shrink-0 flex-col gap-8 border-r bg-sidebar px-4 py-5 md:flex","children":[["$","$L9",null,{"href":"/","className":"flex items-center gap-2 font-semibold tracking-tight","children":[["$","span",null,{"className":"flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground","children":["$","$La",null,{"icon":{"name":"chef-hat","size":24,"node":[["path",{"d":"M10 11v5","key":"urfl79"}],["path",{"d":"M14 11v5","key":"w9lfkh"}],["path",{"d":"M6 12.65c0-.457-.316-.844-.727-1.041A4 4 0 0 1 7.52 4.034a1.53 1.53 0 0 0 1.367-.547 4 4 0 0 1 6.225 0 1.53 1.53 0 0 0 1.367.547 4 4 0 0 1 2.248 7.575c-.411.197-.727.584-.727 1.04V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z","key":"mvt599"}],["path",{"d":"M6 16h12","key":"u522kt"}]]},"className":"size-4.5","aria-hidden":true}]}],["$","span",null,{"className":"leading-tight","children":["Recipe Recommender",["$","span",null,{"className":"block text-label font-normal text-muted-foreground","children":"Preview with all 58,424 recipes"}]]}]]}],["$","$Lb",null,{}]]}],["$","div",null,{"className":"flex min-w-0 flex-1 flex-col","children":[["$","header",null,{"className":"sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background/80 px-4 backdrop-blur md:px-8","children":[["$","$Lc",null,{}],["$","div",null,{"className":"min-w-0 flex-1 md:flex-none","children":["$","$Ld",null,{}]}],["$","div",null,{"className":"ml-auto flex shrink-0 items-center gap-1 sm:gap-2","children":[["$","$Le",null,{}],["$","$Lf",null,{}],["$","$L10",null,{}]]}]]}],["$","main",null,{"className":"mx-auto w-full max-w-7xl flex-1 px-4 py-8 md:px-8","children":["$","$L11",null,{"parallelRouterKey":"children","template":["$","$L12",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]]}],["$","$L13",null,{}]]}]}]}]]}],"p":"$@14","v":null,"s":"$15"},"c":"$Q16"},"h":{"r":["$","$1","h",{"children":[null,["$","$L20",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L22",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$23",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"My kitchen · Recipe Recommender"}],["$","meta","1",{"name":"description","content":"Your recent fridge searches and saved weekly plans, ready to reuse."}]]}]}],null]}],"$L24"]}],"p":"$@25","v":null,"s":"$15"}},"u":"$@26","b":"B-vBiL4P6AsDIDE_bHHY-"}
+27:"/__recsys_base__/_next/static/chunks/3ibqtonh-2yph.js"
+28:I[27618,["$2","$3","$4","$5","$6","$7","$27"],"MyKitchen"]
+29:I[51858,["$2","$3","$4","$5","$6","$7"],"OutletBoundary"]
+1a:["$","p",null,{"className":"max-w-prose text-pretty text-muted-foreground","children":"Your recent fridge searches and saved weekly plans, ready to reuse."}]
+1b:["$","$L28",null,{}]
+1c:["$","script","script-0",{"src":"/__recsys_base__/_next/static/chunks/3ibqtonh-2yph.js","async":true}]
+1d:["$","$L29",null,{"children":["$","$23",null,{"name":"Next.MetadataOutlet","children":"$@2a"}]}]
+24:["$","meta",null,{"name":"next-size-adjust","content":""}]
+15:300
+2a:null
+26:true
+15:C
+17:"$undefined"
+14:"$undefined"
+25:"$undefined"
+1e:"$undefined"

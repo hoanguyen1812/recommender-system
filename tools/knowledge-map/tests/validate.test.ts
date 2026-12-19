@@ -126,7 +126,7 @@ describe("the real knowledge map", () => {
 
   it("resolves static, dynamic and hash routes", () => {
     assert.equal(probe.routeExists("/"), true);
-    assert.equal(probe.routeExists("/recipes/42"), true);
+    assert.equal(probe.routeExists("/recipes/view?id=42"), true);
     assert.equal(probe.routeExists("/about#glossary"), true);
     assert.equal(probe.routeExists("/api/recipes/42/similar"), true);
     assert.equal(probe.routeExists("/no-such-page"), false);
